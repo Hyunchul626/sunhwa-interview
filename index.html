@@ -258,13 +258,27 @@
     .tip-item { background: #f1f5f9; border-radius: 10px; padding: 10px 12px; font-size: 13px; white-space: pre-line; }
     .tip-item strong { display: block; font-size: 12px; color: #475569; margin-bottom: 3px; }
 
-    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 720px) { .guide-grid { grid-template-columns: 1fr; } }
-    .guide-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
-    .guide-card h3 { font-size: 16px; font-weight: 800; color: var(--primary-deep); margin-bottom: 8px; }
-    .guide-card ul { padding-left: 18px; font-size: 14px; color: #334155; }
-    .guide-card li { margin-bottom: 6px; }
-
+    /* 나의 면접 일정표 폼 & 테이블 */
+    .my-plan-form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .my-plan-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.4fr 1fr 1.1fr 1.5fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .my-plan-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .my-plan-grid { grid-template-columns: 1fr; }
+    }
+    .table-scroll { overflow-x: auto; }
     .schedule-table {
       width: 100%;
       border-collapse: collapse;
@@ -288,7 +302,27 @@
       font-size: 12px;
       padding: 3px 8px;
       border-radius: 6px;
+      white-space: nowrap;
     }
+    .dday-pill.done { background: #f1f5f9; color: #64748b; }
+    .btn-del {
+      background: #fff;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-del:hover { background: #fef2f2; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .guide-card h3 { font-size: 16px; font-weight: 800; color: var(--primary-deep); margin-bottom: 8px; }
+    .guide-card ul { padding-left: 18px; font-size: 14px; color: #334155; }
+    .guide-card li { margin-bottom: 6px; }
 
     .checklist-item {
       display: flex;
@@ -366,7 +400,7 @@
 
 <main class="container">
   <section class="hero">
-    <div class="hero-sub">2027학년도 수시 면접 대비 · 선배 실제 복기 · 기출 질문 · 실전 타이머 연습실</div>
+    <div class="hero-sub">2027학년도 수시 면접 대비 · 선배 실제 복기 · 나의 면접 일정표 · 실전 타이머 연습실</div>
     <div class="hero-title">실전에 강한 선화인 면접 데이터 허브</div>
     <div class="kpi-grid">
       <div class="kpi-box">
@@ -442,7 +476,7 @@
   <section class="sec-block" id="workspaceAnchor">
     <nav class="tabs">
       <button class="tab-btn active" id="tab-reviews" onclick="switchTab('reviews', this)">대학별 · 선배 후기</button>
-      <button class="tab-btn" id="tab-schedule" onclick="switchTab('schedule', this)">2027 면접 일정표</button>
+      <button class="tab-btn" id="tab-schedule" onclick="switchTab('schedule', this)">내 면접 일정표 (D-Day)</button>
       <button class="tab-btn" id="tab-guide" onclick="switchTab('guide', this)">유형별 · 계열별 가이드</button>
       <button class="tab-btn" id="tab-practice" onclick="switchTab('practice', this)">실전 연습실 (타이머)</button>
       <button class="tab-btn" id="tab-checklist" onclick="switchTab('checklist', this)">면접 전 점검표</button>
@@ -468,47 +502,80 @@
       <div id="reviewList" class="review-list"></div>
     </div>
 
-    <!-- 2. 2027 면접 일정표 탭 -->
+    <!-- 2. 내 면접 일정표 탭 (학생 개인 브라우저 저장) -->
     <div id="panel-schedule" class="panel">
-      <div style="margin-bottom:12px; font-size:13px; color:var(--muted);">
-        * 2027학년도 수시 전형 주요 시기 로드맵입니다. 대학별 세부 고사일은 수시 모집요강 확정 후 순차 업데이트됩니다.
+      <div class="my-plan-form">
+        <div style="font-size:16px; font-weight:800; color:var(--primary-deep); margin-bottom:4px;">나의 지원 대학 면접 표 만들기</div>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          내가 지원한 대학(최대 6개 카드)의 면접 날짜와 유형을 입력하면 <strong>현재 스마트폰·PC 브라우저에 자동 저장</strong>되어 D-Day가 계산됩니다.
+        </div>
+        <div class="my-plan-grid">
+          <input type="text" id="myUnivInput" class="input" placeholder="대학명 (예: 경북대)" />
+          <input type="text" id="myDeptInput" class="input" placeholder="모집단위 (예: 간호학과)" />
+          <select id="myTypeInput" class="select">
+            <option value="학생부 기반">학생부 기반</option>
+            <option value="제시문 면접">제시문 면접</option>
+            <option value="교과 면접">교과 면접</option>
+            <option value="MMI 면접">MMI 면접</option>
+            <option value="면접 없음">면접 없음</option>
+          </select>
+          <input type="date" id="myDateInput" class="input" />
+          <input type="text" id="myNoteInput" class="input" placeholder="메모 (예: 오전 9시 입실)" />
+          <button type="button" class="btn btn-primary" onclick="addMySchedule()" style="white-space:nowrap; height:44px;">+ 추가</button>
+        </div>
       </div>
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th>시기 / 구분</th>
-            <th>주요 일정 및 내용</th>
-            <th>학생 실행 과제</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="dday-pill">2026.12 ~ 2027.02</span></td>
-            <td><strong>기출 탐색 및 희망 대학 전형 파악</strong></td>
-            <td>선배 복기 아카이브 열람, 희망 대학 면접 유무 및 반영비율 확인</td>
-          </tr>
-          <tr>
-            <td><span class="dday-pill">2027.03 ~ 07</span></td>
-            <td><strong>3학년 1학기 학생부 마감 및 탐구 심화</strong></td>
-            <td>교과 세특·창체 탐구 활동의 핵심 개념 정리 및 독서 기록 점검</td>
-          </tr>
-          <tr>
-            <td><span class="dday-pill">2027.09 초</span></td>
-            <td><strong>2027학년도 수시 원서 접수</strong></td>
-            <td>지원 대학 6개 카드별 면접 일정 중복 여부 확인 및 개인 일정표 작성</td>
-          </tr>
-          <tr>
-            <td><span class="dday-pill">2027.10 ~ 11</span></td>
-            <td><strong>수능 전·후 대학별 면접 고사 및 교내 모의면접</strong></td>
-            <td>1단계 합격 발표 직후 진학부·담임 실전 모의면접 신청(최소 2회 이상)</td>
-          </tr>
-          <tr>
-            <td><span class="dday-pill">면접 직후</span></td>
-            <td><strong>동대부속선화여고 면접 복기 제출</strong></td>
-            <td>기억이 생생한 면접 당일 진학부 설문 링크를 통해 후배용 복기 등록</td>
-          </tr>
-        </tbody>
-      </table>
+
+      <div class="table-scroll" style="margin-bottom:24px;">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>D-Day</th>
+              <th>면접일자</th>
+              <th>대학명</th>
+              <th>모집단위</th>
+              <th>면접유형</th>
+              <th>메모</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="myScheduleBody"></tbody>
+        </table>
+      </div>
+
+      <div style="font-size:15px; font-weight:800; color:var(--text); margin-bottom:10px;">2027학년도 수시 면접 연간 준비 로드맵</div>
+      <div class="table-scroll">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>시기 / 구분</th>
+              <th>주요 일정 및 내용</th>
+              <th>학생 실행 과제</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="dday-pill">2026.12 ~ 2027.02</span></td>
+              <td><strong>기출 탐색 및 희망 대학 전형 파악</strong></td>
+              <td>선배 복기 아카이브 열람, 희망 대학 면접 유무 및 반영비율 확인</td>
+            </tr>
+            <tr>
+              <td><span class="dday-pill">2027.03 ~ 07</span></td>
+              <td><strong>3학년 1학기 학생부 마감 및 탐구 심화</strong></td>
+              <td>교과 세특·창체 탐구 활동의 핵심 개념 정리 및 독서 기록 점검</td>
+            </tr>
+            <tr>
+              <td><span class="dday-pill">2027.09 초</span></td>
+              <td><strong>2027학년도 수시 원서 접수</strong></td>
+              <td>위 '나의 지원 대학 면접 표'에 6개 카드 면접 일정 입력 및 중복 여부 확인</td>
+            </tr>
+            <tr>
+              <td><span class="dday-pill">2027.10 ~ 11</span></td>
+              <td><strong>수능 전·후 대학별 면접 고사 및 교내 모의면접</strong></td>
+              <td>1단계 합격 발표 직후 진학부·담임 실전 모의면접 신청(최소 2회 이상)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- 3. 계열별 가이드 탭 -->
@@ -803,6 +870,7 @@
   let timerSeconds = 90;
   let remainingSeconds = 90;
   let timerInterval = null;
+  const MY_SCHEDULE_KEY = "sunhwa_my_interview_schedules_v1";
 
   function init() {
     document.getElementById("kpiTotal").textContent = ARCHIVE_REVIEWS.length + "건";
@@ -813,6 +881,86 @@
 
     renderChips();
     renderReviews();
+    renderMySchedules();
+  }
+
+  /* 나의 면접 일정표 (학생 개인 브라우저 저장) */
+  function loadMySchedules() {
+    try {
+      return JSON.parse(localStorage.getItem(MY_SCHEDULE_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveMySchedules(list) {
+    try {
+      localStorage.setItem(MY_SCHEDULE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+  function calcDDay(dateStr) {
+    if (!dateStr) return { text: "미정", done: false };
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const target = new Date(dateStr + "T00:00:00");
+    const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+    if (diff === 0) return { text: "D-DAY", done: false };
+    if (diff > 0) return { text: "D-" + diff, done: false };
+    return { text: "종료", done: true };
+  }
+  function addMySchedule() {
+    const univ = document.getElementById("myUnivInput").value.trim();
+    const dept = document.getElementById("myDeptInput").value.trim();
+    const type = document.getElementById("myTypeInput").value;
+    const date = document.getElementById("myDateInput").value;
+    const note = document.getElementById("myNoteInput").value.trim();
+
+    if (!univ) {
+      showToast("대학명을 입력해 주세요.");
+      return;
+    }
+    const list = loadMySchedules();
+    if (list.length >= 6) {
+      showToast("수시 지원 카드는 최대 6개까지 등록할 수 있습니다.");
+      return;
+    }
+    list.push({ id: Date.now(), univ, dept, type, date, note });
+    list.sort((a, b) => (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99"));
+    saveMySchedules(list);
+
+    document.getElementById("myUnivInput").value = "";
+    document.getElementById("myDeptInput").value = "";
+    document.getElementById("myDateInput").value = "";
+    document.getElementById("myNoteInput").value = "";
+    renderMySchedules();
+    showToast("내 면접 일정표에 추가되었습니다.");
+  }
+  function removeMySchedule(id) {
+    const list = loadMySchedules().filter(item => item.id !== id);
+    saveMySchedules(list);
+    renderMySchedules();
+    showToast("항목이 삭제되었습니다.");
+  }
+  function renderMySchedules() {
+    const tbody = document.getElementById("myScheduleBody");
+    const list = loadMySchedules();
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">아직 등록된 내 지원 대학이 없습니다. 위 입력칸에서 지원 대학을 추가해 보세요.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(item => {
+      const dd = calcDDay(item.date);
+      return `
+        <tr>
+          <td><span class="dday-pill ${dd.done ? "done" : ""}">${dd.text}</span></td>
+          <td style="white-space:nowrap;">${item.date || "-"}</td>
+          <td><strong>${item.univ}</strong></td>
+          <td>${item.dept || "-"}</td>
+          <td><span class="badge badge-type">${item.type}</span></td>
+          <td>${item.note || "-"}</td>
+          <td><button type="button" class="btn-del" onclick="removeMySchedule(${item.id})">삭제</button></td>
+        </tr>
+      `;
+    }).join("");
   }
 
   function renderChips() {
