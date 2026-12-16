@@ -172,7 +172,7 @@
       </div>
       <div class="nav-actions">
         <button type="button" class="btn-outline btn-sm" onclick="copyStudentShareUrl()">학생 공유 링크 복사</button>
-        <button type="button" id="teacherModeBtn" class="btn-teacher btn-sm" onclick="openTeacherAuthModal()">교사 관리 모드</button>
+        <button type="button" id="teacherModeBtn" class="btn-teacher btn-sm hidden" onclick="openTeacherAuthModal()">교사 관리 모드</button>
       </div>
     </div>
   </header>
@@ -252,8 +252,6 @@
         <span>새 내용보다 복장·준비물·블라인드 수칙을 점검해요.</span>
         <span style="color:#ea580c; font-weight:800; margin-top:8px;">면접 전 점검표 →</span>
       </button>
-    </div>
-  </section>
     </div>
   </section>
 
@@ -466,44 +464,27 @@ var ARCHIVE_STATE = {
 
   function loadBootstrapData(pin) {
     document.getElementById('loadingBox').classList.remove('hidden');
-    google.script.run
-      .withSuccessHandler(function(res) {
-        document.getElementById('loadingBox').classList.add('hidden');
-        if (!res || !res.ok) {
-          showToast('데이터를 불러오지 못했습니다.');
-          return;
-        }
-        ARCHIVE_STATE.isTeacher = Boolean(res.isTeacher);
-        ARCHIVE_STATE.teacherLabel = res.teacherLabel || '';
-        ARCHIVE_STATE.teacherPin = pin || '';
-        ARCHIVE_STATE.reviews = res.reviews || [];
-        ARCHIVE_STATE.schedules = res.schedules || [];
-        ARCHIVE_STATE.passages = res.passages || [];
-        ARCHIVE_STATE.externalReviews = [];
-        ARCHIVE_STATE.externalCount = res.externalCount || 0;
-        ARCHIVE_STATE.totalUnivCount = res.totalUnivCount || 0;
-        ARCHIVE_STATE.externalLoaded = false;
-        ARCHIVE_STATE.externalPageSize = 30;
-        ARCHIVE_STATE.showAllExtChips = false;
-        if (!ARCHIVE_STATE.reviewSourceMode) ARCHIVE_STATE.reviewSourceMode = 'school';
+    loadExternalArchiveScript(function() {
+      document.getElementById('loadingBox').classList.add('hidden');
+      ARCHIVE_STATE.isTeacher = false;
+      ARCHIVE_STATE.teacherLabel = '';
+      ARCHIVE_STATE.teacherPin = '';
+      updateTeacherUI();
+      applySyncedArchiveData();
 
-        updateTeacherUI();
-        updateHeroSummary();
-        populateYearFilter();
+      var qParams = new URLSearchParams(window.location.search || '');
+      var uParam = qParams.get('univ') || (INITIAL_PARAMS && INITIAL_PARAMS.univ) || '';
+      var tParam = qParams.get('track') || (INITIAL_PARAMS && INITIAL_PARAMS.track) || '';
+      var tabParam = qParams.get('tab') || (INITIAL_PARAMS && INITIAL_PARAMS.tab) || 'reviews';
 
-        if (INITIAL_PARAMS && INITIAL_PARAMS.univ) {
-          openUnivHub(INITIAL_PARAMS.univ);
-        } else if (INITIAL_PARAMS && INITIAL_PARAMS.track) {
-          openTrackDetail(INITIAL_PARAMS.track);
-        } else {
-          switchTab((INITIAL_PARAMS && INITIAL_PARAMS.tab) || 'reviews');
-        }
-      })
-      .withFailureHandler(function(err) {
-        document.getElementById('loadingBox').classList.add('hidden');
-        showToast('서버 통신 오류: ' + (err && err.message ? err.message : '확인 필요'));
-      })
-      .getInterviewBootstrapData(pin || '');
+      if (uParam) {
+        openUnivHub(uParam);
+      } else if (tParam) {
+        openTrackDetail(tParam);
+      } else {
+        switchTab(tabParam);
+      }
+    });
   }
 
   function updateHeroSummary() {
@@ -701,33 +682,8 @@ function copyStudentShareUrl() {
   }
 
   function saveSingleSchedule() {
-    var univ = document.getElementById('schUniv').value.trim();
-    var date = document.getElementById('schDate').value.trim();
-    if (!univ || !date) {
-      showToast('대학명과 면접일자는 필수입니다.');
-      return;
-    }
-    var item = [{
-      year: document.getElementById('schYear').value.trim() || '2027',
-      univ: univ,
-      major: document.getElementById('schMajor').value.trim() || '전 모집단위',
-      admissionType: document.getElementById('schAdmissionType').value,
-      detailType: document.getElementById('schDetailType').value.trim(),
-      interviewDate: date,
-      category: document.getElementById('schCategory').value,
-      note: document.getElementById('schNote').value.trim()
-    }];
     closeModal('scheduleAddModal');
-    google.script.run
-      .withSuccessHandler(function(res) {
-        if (res && res.ok) {
-          ARCHIVE_STATE.schedules = res.schedules || [];
-          updateHeroSummary();
-          renderSchedulesTab();
-          showToast('면접 일정이 등록되었습니다.');
-        }
-      })
-      .batchSaveInterviewSchedules(item, ARCHIVE_STATE.teacherPin);
+    showToast('학생 열람 전용 페이지입니다. 일정 등록은 온무실 NEXT 교사 포털에서 진행해 주세요.');
   }
 
   function requestDeleteSchedule(id) {
@@ -737,16 +693,7 @@ function copyStudentShareUrl() {
 
   function confirmDeleteSchedule(id) {
     ARCHIVE_STATE.pendingDeleteId = '';
-    google.script.run
-      .withSuccessHandler(function(res) {
-        if (res && res.ok) {
-          ARCHIVE_STATE.schedules = res.schedules || [];
-          updateHeroSummary();
-          renderSchedulesTab();
-          showToast('일정이 삭제되었습니다.');
-        }
-      })
-      .deleteInterviewSchedule(id, ARCHIVE_STATE.teacherPin);
+    showToast('학생 열람 전용 페이지입니다. 일정 삭제는 온무실 NEXT 교사 포털에서 진행해 주세요.');
   }
 
   /* 엑셀 양식(.xlsx) 다운로드 & 일괄 업로드 */
@@ -796,16 +743,7 @@ function copyStudentShareUrl() {
           showToast('업로드할 유효한 행이 없습니다.');
           return;
         }
-        google.script.run
-          .withSuccessHandler(function(res) {
-            if (res && res.ok) {
-              ARCHIVE_STATE.schedules = res.schedules || [];
-              updateHeroSummary();
-              renderSchedulesTab();
-              showToast('총 ' + res.count + '건의 면접 일정이 일괄 등록되었습니다.');
-            }
-          })
-          .batchSaveInterviewSchedules(items, ARCHIVE_STATE.teacherPin);
+        showToast('학생 열람 전용 페이지입니다. 엑셀 일괄 업로드는 온무실 NEXT 교사 포털에서 진행해 주세요.');
       } catch (err) {
         showToast('엑셀 파일 해석 중 오류가 발생했습니다.');
       }
@@ -911,34 +849,9 @@ function copyStudentShareUrl() {
     if (ARCHIVE_STATE.activeTab === 'schedules') renderSchedulesTab();
   }
 
-  loadBootstrapData = function(pin) {
-    document.getElementById('loadingBox').classList.remove('hidden');
-    loadExternalArchiveScript(function() {
-      document.getElementById('loadingBox').classList.add('hidden');
-      ARCHIVE_STATE.isTeacher = false;
-      ARCHIVE_STATE.teacherLabel = '';
-      ARCHIVE_STATE.teacherPin = '';
-      updateTeacherUI();
-      applySyncedArchiveData();
-
-      var qParams = new URLSearchParams(window.location.search || '');
-      var uParam = qParams.get('univ') || (INITIAL_PARAMS && INITIAL_PARAMS.univ) || '';
-      var tParam = qParams.get('track') || (INITIAL_PARAMS && INITIAL_PARAMS.track) || '';
-      var tabParam = qParams.get('tab') || (INITIAL_PARAMS && INITIAL_PARAMS.tab) || 'reviews';
-
-      if (uParam) {
-        openUnivHub(uParam);
-      } else if (tParam) {
-        openTrackDetail(tParam);
-      } else {
-        switchTab(tabParam);
-      }
-    });
-  };
-
   </script>
   <script>
-/* 4대 계열 표준 입시 가이드 데이터 */
+    /* 4대 계열 표준 입시 가이드 데이터 */
   var TRACK_GUIDE_DATA = {
     medical: {
       id: 'medical',
@@ -2056,7 +1969,7 @@ function copyStudentShareUrl() {
     html += '</div>';
     html += '<div class="review-card">';
     html += '  <h4 style="margin:0 0 6px;">학교 진학부 공식 기출 · 면접 가이드 자료실</h4>';
-    html += '  <p style="font-size:13.5px;color:var(--muted);margin:0;">실시간 공유 드라이브 폴더 열람 및 교사 일정 등록·업로드는 <strong>온무실 NEXT 교사 포털</strong>에서 이용하실 수 있으며, 학생용 포털은 최신 복기·일정·제시문·전국 기출 데이터를 제공합니다.</p>';
+    html += '  <p style="font-size:13.5px;color:var(--muted);margin:0;">실시간 공유 드라이브 폴더 열람 및 교사 일정 등록·업로드는 <strong>온무실 NEXT 교사 포털</strong>에서 이용하실 수 있으며, 학생용 포털은 최신 선배 복기·일정·제시문·전국 기출 데이터를 제공합니다.</p>';
     html += '</div>';
     container.innerHTML = html;
   }
