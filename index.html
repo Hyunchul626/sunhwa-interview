@@ -611,6 +611,80 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+    /* =========================================================
+   [모바일 & 태블릿 반응형 레이아웃 보정]
+   ========================================================= */
+@media (max-width: 900px) {
+  .topbar {
+    height: auto !important;
+    min-height: auto !important;
+    position: sticky !important;
+  }
+  .topbar-inner {
+    height: auto !important;
+    min-height: auto !important;
+    flex-wrap: wrap !important;
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+  .brand, .brand * {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+  }
+  .topbar nav, .topbar-nav, .nav-links, .nav-menu {
+    order: 3 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #f1f3f5 !important;
+    scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar, .topbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar nav a, .topbar nav button, .topbar-nav a, .topbar-nav button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    font-size: 13px !important;
+    padding: 6px 11px !important;
+  }
+  .hero, .hero-section {
+    padding-top: 24px !important;
+  }
+  .hero h1, .hero-title {
+    font-size: 24px !important;
+    line-height: 1.35 !important;
+    word-break: keep-all !important;
+  }
+  .search-box, .hero-search {
+    flex-direction: column !important;
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  .search-box input, .hero-search input {
+    width: 100% !important;
+    font-size: 16px !important;
+  }
+  .search-box button, .hero-search button {
+    width: 100% !important;
+    padding: 12px !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .search-box, .hero-search {
+    flex-direction: row !important;
+  }
+  .search-box button, .hero-search button {
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+}
   </style>
 </head>
 <body>
