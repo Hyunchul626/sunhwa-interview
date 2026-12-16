@@ -1,1978 +1,1343 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>동국대사범대학부속선화여자고등학교 진학 면접 아카이브</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  
-<style>
-:root {
-    --primary: #e86c00;        /* 동국 상징 오렌지 */
-    --primary-dark: #c25700;   /* 호버용 딥 오렌지 */
-    --primary-light: #fff7ed;  /* 연한 피치·오렌지 배경 */
-    --accent: #7c2d12;         /* 동국 딥 브라운·버건디 포인트 */
-    --bg: #fdfbf9;             /* 따뜻한 아이보리 톤 배경 */
-    --card: #ffffff;
-    --text: #1c1917;           /* 웜 다크 차콜 */
-    --muted: #78716c;
-    --border: #fed7aa;         /* 은은한 오렌지빛 테두리 */
-    --border-neutral: #e7e5e4;
-    --danger: #dc2626;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-  }
-  .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-  .hidden { display: none !important; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동대부속선화여고 진학 면접 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #E85D04;
+      --primary-dark: #C44900;
+      --primary-light: #FFF3EB;
+      --primary-border: #FFD3B6;
+      --navy: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --success: #059669;
+      --info: #2563EB;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
 
-  /* 상단 헤더 */
-  .top-nav { background: #fff; border-bottom: 1px solid var(--border-neutral); position: sticky; top: 0; z-index: 40; }
-  .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 10px; }
-  .brand-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .brand-badge { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #fed7aa; font-weight: 800; font-size: 12px; padding: 4px 11px; border-radius: 999px; }
-  .brand-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--text); }
-  .nav-actions { display: flex; gap: 8px; align-items: center; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-  /* 버튼 & 입력폼 (모바일 확대 방지를 위해 input/select 16px 고정) */
-  button, .file-label { font-family: inherit; cursor: pointer; border-radius: 8px; font-weight: 600; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-  .btn-sm { padding: 7px 12px; font-size: 13px; }
-  .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); padding: 9px 16px; font-size: 14px; }
-  .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border-neutral); padding: 9px 14px; font-size: 14px; }
-  .btn-outline:hover { background: var(--primary-light); border-color: #fdba74; color: var(--primary-dark); }
-  .btn-teacher { background: #fafaf9; color: #44403c; border: 1px solid #d6d3d1; }
-  .btn-teacher.active { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
-  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid transparent; }
-  .btn-danger-sm { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; padding: 4px 9px; font-size: 12px; }
-  .btn-danger-confirm { background: var(--danger); color: #fff; border: 1px solid var(--danger); padding: 4px 9px; font-size: 12px; }
-  .form-input, .form-select { font-size: 16px; padding: 9px 12px; border: 1px solid var(--border-neutral); border-radius: 8px; background: #fff; color: var(--text); width: 100%; }
-  .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(232, 108, 0, 0.14); }
+    /* ================= 상단 그룹형 내비게이션 ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #F48C06);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(232, 93, 4, 0.25);
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      font-weight: 500;
+    }
 
-  /* 히어로 섹션 (동국 딥 버건디 → 동국 오렌지 그라데이션) */
-  .hero-section {
-    background: linear-gradient(135deg, #4a1808 0%, #9a3412 48%, #d96200 100%);
-    color: #fff;
-    padding: 26px 0 30px;
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; }
-  .hero-sub { margin: 0 0 6px; font-size: 13px; color: #fed7aa; font-weight: 600; }
-  .hero-heading { margin: 0 0 16px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .stat-pills { display: flex; gap: 12px; flex-wrap: wrap; }
-  .stat-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,237,213,0.28); padding: 10px 16px; border-radius: 12px; min-width: 115px; backdrop-filter: blur(4px); }
-  .stat-label { display: block; font-size: 12px; color: #ffedd5; }
-  .stat-value { font-size: 20px; font-weight: 800; color: #fff; }
+    .nav-groups {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-group {
+      position: relative;
+    }
+    .nav-group-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .nav-group-btn:hover, .nav-group-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 200px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-group:hover .nav-dropdown {
+      display: flex;
+    }
+    .nav-dropdown button {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      transition: 0.15s;
+    }
+    .nav-dropdown button:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
 
-  .dday-hero-card { background: rgba(28, 12, 5, 0.32); border: 1px solid rgba(254, 215, 170, 0.35); border-radius: 14px; padding: 16px 18px; }
-  .dday-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .dday-tag { font-size: 12px; color: #fed7aa; font-weight: 600; }
-  .dday-badge { background: #fbbf24; color: #451a03; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
-  .dday-univ { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-  .dday-meta { font-size: 13px; color: #ffedd5; margin-bottom: 10px; }
-  .btn-dday-link { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 6px 12px; font-size: 12px; }
-  .btn-dday-link:hover { background: rgba(255,255,255,0.28); }
+    .sync-status {
+      font-size: 12px;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
 
-  /* 빠른 준비 일정 5종 스트립 */
-  .quick-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px; }
-  .quick-card { background: rgba(255,255,255,0.97); color: var(--text); border: 1px solid rgba(254,215,170,0.6); border-radius: 12px; padding: 12px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-  .quick-card:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 6px 16px rgba(67, 20, 7, 0.18); }
-  .q-step { font-size: 11px; font-weight: 800; color: var(--primary); }
-  .quick-card strong { font-size: 14px; font-weight: 800; }
-  .quick-card span:last-child { font-size: 12px; color: var(--muted); }
+    /* ================= 히어로 배너 & 통합 검색 ================= */
+    .hero {
+      background: linear-gradient(135deg, #FFF7F0 0%, #FFE8D6 55%, #FFFDFB 100%);
+      border-bottom: 1px solid var(--primary-border);
+      padding: 44px 20px 48px;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 15px;
+      color: var(--slate);
+      margin-bottom: 26px;
+    }
 
-  /* 교사 툴바 & 탭 네비게이션 */
-  .teacher-toolbar { background: #fff7ed; border-bottom: 1px solid #fed7aa; padding: 10px 0; }
-  .toolbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .teacher-pill { background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-  .teacher-who { font-size: 13px; color: #7c2d12; font-weight: 600; margin-left: 6px; }
-  .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-box {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 6px 8px 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(232, 93, 4, 0.12);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--navy);
+    }
+    .search-box button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      transition: 0.15s;
+    }
+    .search-box button:hover { background: var(--primary-dark); }
 
-  .tab-bar { background: #fff; border-bottom: 1px solid var(--border-neutral); overflow-x: auto; }
-  .tab-inner { display: flex; gap: 4px; }
-  .tab-btn { background: transparent; border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: 14px 16px; font-size: 15px; color: var(--muted); white-space: nowrap; }
-  .tab-btn:hover { color: var(--primary-dark); }
-  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 800; }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--primary-border);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .stat-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .stat-chip strong {
+      color: var(--primary);
+      font-weight: 800;
+      margin-left: 4px;
+    }
 
-  .main-content { padding: 22px 16px 60px; }
-  .loading-box { text-align: center; padding: 50px 20px; color: var(--muted); font-weight: 600; }
+    /* ================= 공통 섹션 레이아웃 ================= */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .section { margin-bottom: 44px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
-  /* 필터바 & 칩 */
-  .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .check-inline { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; background: #fff; border: 1px solid var(--border-neutral); border-radius: 8px; padding: 0 12px; }
-  .univ-chip-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .univ-chip { background: #fff; border: 1px solid var(--border-neutral); color: var(--text); padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-  .univ-chip:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-light); }
+    /* ================= 4대 면접 유형 카드 & 4대 계열 카드 ================= */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .grid-4 { grid-template-columns: 1fr; } }
 
-  /* 카드 & 테이블 */
-  .card-list { display: grid; gap: 14px; }
-  .review-card { background: #fff; border: 1px solid var(--border-neutral); border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04); }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .univ-link-btn { background: none; border: none; padding: 0; font-size: 17px; font-weight: 800; color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
-  .univ-link-btn:hover { color: var(--primary); }
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #f5f5f4; color: #44403c; }
-  .badge-cat { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #fed7aa; }
-  .badge-pass { background: #dcfce7; color: #166534; }
-  .q-list { margin: 10px 0; padding: 12px 14px; background: #fffaf5; border-radius: 10px; border-left: 4px solid var(--primary); }
-  .q-item { margin: 6px 0; font-size: 14.5px; font-weight: 600; }
-  .advice-box { font-size: 13.5px; color: #431407; background: #ffedd5; padding: 10px 12px; border-radius: 8px; margin-top: 8px; }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .feature-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+    .card-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-  .table-wrap { background: #fff; border: 1px solid var(--border-neutral); border-radius: 12px; overflow-x: auto; }
-  table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.data-table th { background: #fff7ed; color: #7c2d12; text-align: left; padding: 11px 12px; font-weight: 700; border-bottom: 1px solid #fed7aa; white-space: nowrap; }
-  table.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border-neutral); vertical-align: middle; }
+    /* ================= 아카이브 탐색기 (탭 & 필터 & 리스트) ================= */
+    .explorer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 6px 0;
+      gap: 4px;
+    }
+    .tab-btn {
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+      border-radius: 10px 10px 0 0;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
+    }
+    .filter-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #FAFAF9;
+    }
+    .filter-select, .filter-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--navy);
+    }
+    .filter-input { min-width: 220px; flex: 1; }
+    .reset-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      background: #E2E8F0;
+    }
 
-  /* 드릴다운 뷰 (계열 상세 & 대학 전용 허브) */
-  .drilldown-view { background: #fff; border: 1px solid var(--border-neutral); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
-  .drill-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-neutral); margin-bottom: 18px; }
-  .track-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
-  .panel-box { background: #fffaf5; border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; }
-  .freq-q-card { background: #fff; border: 1px solid var(--border-neutral); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .list-area {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .list-area { grid-template-columns: 1fr; } }
 
-  /* 실전 연습실 */
-  .practice-box { background: #fff; border: 1px solid var(--border-neutral); border-radius: 16px; padding: 24px; text-align: center; }
-  .timer-display { font-size: 52px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary); margin: 14px 0; }
-  .timer-display.warn { color: var(--danger); }
-  .practice-q-card { background: #fffaf5; border: 2px solid #fed7aa; border-radius: 14px; padding: 24px; margin: 18px 0; text-align: left; }
+    .record-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fff;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .record-card:hover {
+      border-color: var(--primary);
+      background: #FFFDFB;
+    }
+    .record-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-orange { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-navy { background: #E2E8F0; color: var(--navy); }
+    .badge-green { background: #DCFCE7; color: #166534; }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
 
-  /* 모달 & 토스트 */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 12px; }
-  .modal-box { background: #fff; border-radius: 16px; width: min(540px, 96vw); max-height: 90vh; overflow-y: auto; padding: 20px; }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .modal-head h3 { margin: 0; font-size: 18px; }
-  .modal-close { background: none; border: none; font-size: 18px; color: var(--muted); }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
-  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-  .toast-box { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #431407; color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: 0.2s; }
-  .toast-box.show { opacity: 1; }
+    .record-univ {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .record-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-  @media (max-width: 820px) {
-    .hero-grid, .track-split, .filter-bar, .form-grid { grid-template-columns: 1fr; }
-    .quick-strip { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media print {
-    .top-nav, .hero-section, .teacher-toolbar, .tab-bar, .exclude-on-print { display: none !important; }
-    .drilldown-view { border: none; padding: 0; }
-  }
+    .pagination {
+      padding: 16px 20px 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .page-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+    }
+    .page-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ================= 하단 5단계 준비 일정 ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 960px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+
+    /* ================= 상세 보기 모달 & 실전 타이머 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFBF7;
+    }
+    .modal-header h3 { font-size: 18px; font-weight: 800; }
+    .modal-close {
+      font-size: 22px;
+      color: var(--muted);
+      padding: 4px 8px;
+    }
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .detail-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+    .detail-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .timer-display {
+      font-size: 48px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary);
+      margin: 18px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div id="toastBox" class="toast-box"></div>
 
-  <!-- 상단 헤더 -->
-  <header class="top-nav">
-    <div class="container nav-inner">
-      <div class="brand-area" onclick="switchTab('reviews')">
-        <span class="brand-badge">동대부속선화여고 진학부</span>
-        <h1 class="brand-title">대학별 면접 아카이브</h1>
+  <!-- 1. 상단 그룹형 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="resetToHome()">
+        <div class="brand-badge">선화</div>
+        <div>
+          <span class="brand-title">선화여고 진학 면접 아카이브</span>
+          <span class="brand-sub">동국대사범대학부속선화여자고등학교 진학진로부</span>
+        </div>
       </div>
-      <div class="nav-actions">
-        <button type="button" class="btn-outline btn-sm" onclick="copyStudentShareUrl()">학생 공유 링크 복사</button>
-        <button type="button" id="teacherModeBtn" class="btn-teacher btn-sm hidden" onclick="openTeacherAuthModal()">교사 관리 모드</button>
+
+      <nav class="nav-groups">
+        <div class="nav-group">
+          <button class="nav-group-btn" onclick="switchTabAndScroll('archive')">🔍 찾기</button>
+          <div class="nav-dropdown">
+            <button onclick="switchTabAndScroll('archive')">선화여고 선배 면접 복기</button>
+            <button onclick="switchTabAndScroll('external')">전국 대학 기출·후기</button>
+            <button onclick="switchTabAndScroll('schedules')">대학별 면접 일정 (D-Day)</button>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" onclick="filterByCategory('학생부')">🎯 유형별 준비</button>
+          <div class="nav-dropdown">
+            <button onclick="filterByCategory('학생부')">학생부 기반 면접</button>
+            <button onclick="filterByCategory('교과')">교과·구술 면접</button>
+            <button onclick="filterByCategory('제시문')">제시문 활용 면접</button>
+            <button onclick="filterByCategory('MMI')">MMI (다중미니면접)</button>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" onclick="openSimulatorModal()">⏱️ 실전 연습실</button>
+          <div class="nav-dropdown">
+            <button onclick="openSimulatorModal()">실전 면접 타이머·랜덤 질문</button>
+            <button onclick="switchTabAndScroll('passages')">제시문 기출·모의 세트</button>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" onclick="scrollToSteps()">📚 자료실</button>
+          <div class="nav-dropdown">
+            <button onclick="scrollToSteps()">면접 5단계 준비 로드맵</button>
+            <button onclick="openFieldGuide('의약학')">계열별 면접 핵심 가이드</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sync-status" id="syncStatusBadge">
+        <span class="sync-dot"></span>
+        <span id="syncStatusText">인덱스 로딩 중...</span>
       </div>
     </div>
   </header>
 
-  <!-- 히어로 배너 & 요약 카드 -->
-  <section class="hero-section">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-main">
-          <p class="hero-sub">선배들의 실제 면접 복기 · 수시 면접 일정 · 4대 계열 전략 · 실전 타이머 연습실</p>
-          <h2 class="hero-heading">실전에 강한 선화인 면접 데이터 허브</h2>
-          <div class="stat-pills">
-            <div class="stat-pill">
-              <span class="stat-label">누적 면접 복기</span>
-              <strong id="statReviewCount" class="stat-value">0건</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">수록 대학 수</span>
-              <strong id="statUnivCount" class="stat-value">0개교</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">등록 면접 일정</span>
-              <strong id="statScheduleCount" class="stat-value">0건</strong>
-            </div>
-         </div>
-    </div>
+  <!-- 2. 히어로 배너 & 대학·학과 통합 검색 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🧡 동대부속선화여고 학생 전용 면접 데이터 허브</div>
+      <h1>선배들의 생생한 <span>면접 복기</span>와 기출을 한눈에</h1>
+      <p>지원 대학·학과·면접 유형을 검색하고 실전처럼 답변을 준비하세요.</p>
 
-    <!-- 가장 가까운 면접 D-Day 카드 -->
-    <div class="dday-hero-card" id="nearestDDayCard">
-      <div class="dday-card-top" style="margin-bottom:8px;">
-        <span class="dday-tag">가장 가까운 면접 일정</span>
-        <span id="nearestDDayCountBadge" class="dday-badge">일정 대기</span>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="heroSearchInput" placeholder="대학명, 학과명, 키워드 입력 (예: 동국대, 간호학과, 생명과학, 제시문)" onkeyup="if(event.key==='Enter') runHeroSearch()" />
+        <button onclick="runHeroSearch()">통합 검색</button>
       </div>
-      <div id="nearestDDayList" style="display:flex; flex-direction:column; gap:7px;">
-        <div id="nearestDDayTitle" class="dday-univ" style="font-size:15px;">등록된 예정 면접이 없습니다</div>
-        <div id="nearestDDayMeta" class="dday-meta">면접 일정 탭에서 전체 내역을 확인하세요.</div>
+
+      <div class="hero-stats">
+        <div class="stat-chip" onclick="switchTabAndScroll('archive')">선화여고 복기 <strong id="cntArchive">0</strong>건</div>
+        <div class="stat-chip" onclick="switchTabAndScroll('external')">전국 대학 기출·후기 <strong id="cntExternal">0</strong>건</div>
+        <div class="stat-chip" onclick="switchTabAndScroll('passages')">제시문 기출·모의 <strong id="cntPassages">0</strong>세트</div>
+        <div class="stat-chip" onclick="switchTabAndScroll('schedules')">면접 일정 <strong id="cntSchedules">0</strong>건</div>
       </div>
-      <button type="button" class="btn-dday-link" onclick="switchTab('schedules')" style="margin-top:10px;">전체 면접 일정표 보기 →</button>
-    </div>
-  </div>
-</section>
-
-<!-- 준비 일정: 면접까지 언제 무엇을 할까요? (기존 quick-strip 대체) -->
-<section class="container" style="margin-top: 24px; margin-bottom: 10px;">
-    <div style="font-size: 12px; font-weight: 800; color: #ea580c; margin-bottom: 4px;">준비 일정</div>
-    <h2 style="font-size: 21px; font-weight: 800; margin: 0 0 4px;">면접까지 언제 무엇을 할까요?</h2>
-    <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 14px;">원서 접수부터 면접 당일까지, 시기별로 할 일입니다.</p>
-
-    <div class="quick-strip" style="background:#fff; border:1px solid var(--border); border-radius:18px; padding:0; gap:0; overflow:hidden;">
-      <button type="button" class="quick-card" style="border:none; border-right:1px solid var(--border); border-radius:0; text-align:left; padding:18px 16px;" onclick="handleQuickJump('schedules')">
-        <span class="q-step" style="color:#ea580c;">원서 접수 직후</span>
-        <strong style="font-size:15px;">대학별 면접 일정 확인</strong>
-        <span>지원 대학별 면접 유무·유형·날짜를 한눈에 확인해요.</span>
-        <span style="color:#ea580c; font-weight:800; margin-top:8px;">면접 일정표 →</span>
-      </button>
-      <button type="button" class="quick-card" style="border:none; border-right:1px solid var(--border); border-radius:0; text-align:left; padding:18px 16px;" onclick="handleQuickJump('univSearch')">
-        <span class="q-step" style="color:#ea580c;">D-30</span>
-        <strong style="font-size:15px;">유형 확인·자료 읽기</strong>
-        <span>대학 페이지에서 전형별 면접 방식과 기출을 확인해요.</span>
-        <span style="color:#ea580c; font-weight:800; margin-top:8px;">대학별 찾기 →</span>
-      </button>
-      <button type="button" class="quick-card" style="border:none; border-right:1px solid var(--border); border-radius:0; text-align:left; padding:18px 16px;" onclick="handleQuickJump('practice')">
-        <span class="q-step" style="color:#ea580c;">D-20</span>
-        <strong style="font-size:15px;">예상 질문 직접 만들기</strong>
-        <span>학생부 문장으로 질문을 만들고 답변 틀을 짜요.</span>
-        <span style="color:#ea580c; font-weight:800; margin-top:8px;">연습실 →</span>
-      </button>
-      <button type="button" class="quick-card" style="border:none; border-right:1px solid var(--border); border-radius:0; text-align:left; padding:18px 16px;" onclick="handleQuickJump('reviews')">
-        <span class="q-step" style="color:#ea580c;">D-14 · D-7</span>
-        <strong style="font-size:15px;">모의면접 두 번</strong>
-        <span>선배 후기의 꼬리질문으로 실전처럼 연습해요.</span>
-        <span style="color:#ea580c; font-weight:800; margin-top:8px;">선배 후기 →</span>
-      </button>
-      <button type="button" class="quick-card" style="border:none; border-radius:0; text-align:left; padding:18px 16px;" onclick="handleQuickJump('checklist')">
-        <span class="q-step" style="color:#ea580c;">D-7부터</span>
-        <strong style="font-size:15px;">점검표만 보기</strong>
-        <span>새 내용보다 복장·준비물·블라인드 수칙을 점검해요.</span>
-        <span style="color:#ea580c; font-weight:800; margin-top:8px;">면접 전 점검표 →</span>
-      </button>
     </div>
   </section>
 
-  <!-- 교사 전용 관리 툴바 (교사 인증 시에만 노출) -->
-  <div id="teacherToolbar" class="teacher-toolbar hidden">
-    <div class="container toolbar-inner">
-      <div class="toolbar-status">
-        <span class="teacher-pill">교사 관리 모드 활성</span>
-        <span id="teacherLabelText" class="teacher-who"></span>
+  <main class="container">
+    <!-- 3. 4대 면접 유형 카드 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📌 4대 면접 유형별 바로가기</h2>
+          <p class="section-desc">카드를 클릭하면 해당 유형의 선배 복기와 기출 데이터를 즉시 필터링합니다.</p>
+        </div>
       </div>
-      <div class="toolbar-btns">
-        <button type="button" class="btn-primary btn-sm" onclick="openScheduleAddModal()">+ 면접 일정 단건 등록</button>
-        <button type="button" class="btn-outline btn-sm" onclick="downloadScheduleExcelTemplate()">일정 엑셀 양식(.xlsx)</button>
-        <label class="btn-outline btn-sm file-label">
-          엑셀 일괄 업로드
-          <input type="file" id="scheduleExcelInput" accept=".xlsx,.xls" onchange="handleScheduleExcelUpload(event)" hidden>
-        </label>
-        <button type="button" class="btn-ghost btn-sm" onclick="logoutTeacherMode()">학생 모드로 전환</button>
+      <div class="grid-4">
+        <div class="feature-card" onclick="filterByCategory('학생부')">
+          <div>
+            <div class="card-icon">📋</div>
+            <h3>학생부 기반 면접</h3>
+            <p>세특·창체·행특의 진위 여부와 탐구 깊이를 확인하는 서류 기반 일반 면접</p>
+          </div>
+          <span class="card-link">학생부 면접 자료 보기 →</span>
+        </div>
+        <div class="feature-card" onclick="filterByCategory('교과')">
+          <div>
+            <div class="card-icon">📐</div>
+            <h3>교과·구술 면접</h3>
+            <p>수학·과학·인문 교과 핵심 개념의 원리 이해도와 문제 해결 과정을 평가</p>
+          </div>
+          <span class="card-link">교과 면접 자료 보기 →</span>
+        </div>
+        <div class="feature-card" onclick="filterByCategory('제시문')">
+          <div>
+            <div class="card-icon">📖</div>
+            <h3>제시문 활용 면접</h3>
+            <p>주어진 제시문을 분석·비교하여 제한 시간 내 논리적 답변을 구성하는 면접</p>
+          </div>
+          <span class="card-link">제시문 기출·복기 보기 →</span>
+        </div>
+        <div class="feature-card" onclick="filterByCategory('MMI')">
+          <div>
+            <div class="card-icon">🩺</div>
+            <h3>MMI (다중미니면접)</h3>
+            <p>여러 면접실을 순환하며 인성·상황 대처·윤리적 판단력을 다각도로 평가</p>
+          </div>
+          <span class="card-link">MMI 사례 보기 →</span>
+        </div>
       </div>
+    </section>
+
+    <!-- 4. 4대 계열별 가이드 카드 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🧭 4대 특수·주요 계열별 면접 가이드</h2>
+          <p class="section-desc">계열 특화 평가 포인트와 빈출 질문 패턴을 확인하세요.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card" onclick="openFieldGuide('의약학')">
+          <div>
+            <div class="card-icon">⚕️</div>
+            <h3>의약학 계열</h3>
+            <p>의예·치의예·한의예·약학·수의예 MMI 및 생명윤리·과학 탐구 심층 평가</p>
+          </div>
+          <span class="card-link">의약학 가이드 열기 →</span>
+        </div>
+        <div class="feature-card" onclick="openFieldGuide('간호보건')">
+          <div>
+            <div class="card-icon">🏥</div>
+            <h3>간호·보건 계열</h3>
+            <p>간호·물리치료·임상병리 등 환자 공감 능력, 의료 윤리, 전공 기초 역량</p>
+          </div>
+          <span class="card-link">간호·보건 가이드 열기 →</span>
+        </div>
+        <div class="feature-card" onclick="openFieldGuide('교대사범')">
+          <div>
+            <div class="card-icon">🍎</div>
+            <h3>교대·사범 계열</h3>
+            <p>교직 적성·인성, 학생 생활지도 상황 대처, 미래 교육 이슈 논리력 평가</p>
+          </div>
+          <span class="card-link">교대·사범 가이드 열기 →</span>
+        </div>
+        <div class="feature-card" onclick="openFieldGuide('사관경찰군')">
+          <div>
+            <div class="card-icon">🎖️</div>
+            <h3>사관·경찰·군 관련</h3>
+            <p>국가관·안보관·공직 윤리, 집단토론 및 체력·인성 종합 심층 면접</p>
+          </div>
+          <span class="card-link">사관·경찰 가이드 열기 →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 통합 아카이브 탐색기 (경량 인덱스 즉시 렌더링 + 상세 지연 로딩) -->
+    <section class="section" id="explorerSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🗂️ 면접 데이터 통합 탐색기</h2>
+          <p class="section-desc" id="explorerSubtitle">목록은 즉시 표시되며, 카드를 클릭하면 전체 질문과 답변 복기가 열립니다.</p>
+        </div>
+      </div>
+
+      <div class="explorer-box">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tab-archive" onclick="switchTab('archive')">선화여고 선배 복기</button>
+          <button class="tab-btn" id="tab-external" onclick="switchTab('external')">전국 대학 기출·후기</button>
+          <button class="tab-btn" id="tab-passages" onclick="switchTab('passages')">제시문 기출·모의</button>
+          <button class="tab-btn" id="tab-schedules" onclick="switchTab('schedules')">대학별 면접 일정</button>
+        </div>
+
+        <div class="filter-bar">
+          <select class="filter-select" id="filterYear" onchange="applyFilters()">
+            <option value="">전체 연도</option>
+          </select>
+          <select class="filter-select" id="filterCategory" onchange="applyFilters()">
+            <option value="">전체 면접유형</option>
+            <option value="학생부">학생부</option>
+            <option value="교과">교과</option>
+            <option value="제시문">제시문</option>
+            <option value="MMI">MMI</option>
+          </select>
+          <input type="text" class="filter-input" id="filterKeyword" placeholder="대학명, 학과명, 질문 키워드 검색..." onkeyup="applyFilters()" />
+          <button class="reset-btn" onclick="resetFilters()">초기화</button>
+        </div>
+
+        <div class="list-area" id="recordListArea">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <div class="pagination" id="paginationArea"></div>
+      </div>
+    </section>
+
+    <!-- 6. 하단 5단계 준비 일정 로드맵 -->
+    <section class="section" id="stepsSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🗓️ 선화여고 면접 5단계 준비 로드맵</h2>
+          <p class="section-desc">1단계 서류 점검부터 5단계 파이널 실전 시뮬레이션까지 체계적으로 대비하세요.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 01 · D-30</span>
+          <h4>학생부 형광펜 분석</h4>
+          <p>3년간 세특·창체·행특에서 탐구 동기, 과정, 결과가 드러난 핵심 활동 10개를 추출합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 02 · D-21</span>
+          <h4>대학별 기출·복기 탐색</h4>
+          <p>선화여고 선배 복기와 대학별 선행학습영향평가 보고서로 출제 경향을 파악합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 03 · D-14</span>
+          <h4>예상 질문·꼬리질문 설계</h4>
+          <p>기본 질문 15개와 각 답변에 이어질 심화 꼬리질문 2단계까지 두괄식 구조로 정리합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 04 · D-7</span>
+          <h4>모의면접 & 영상 피드백</h4>
+          <p>담임·교과 선생님과의 모의면접을 촬영하여 시선, 말속도, 논리 비약을 교정합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 05 · D-1</span>
+          <h4>실전 타이머 최종 점검</h4>
+          <p>면접 당일 제한 시간(3분·5분·10분)에 맞춘 핵심 요약 답변과 입퇴실 태도를 점검합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    동국대학교사범대학부속선화여자고등학교 진학진로부 · 학생 개인정보 보호를 위해 성명은 마스킹 처리됩니다.
+  </footer>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">면접 복기 상세</h3>
+        <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
     </div>
   </div>
 
-  <!-- 메인 5개 탭 네비게이션 -->
-  <nav class="tab-bar">
-    <div class="container tab-inner">
-      <button type="button" class="tab-btn active" data-tab="reviews" onclick="switchTab('reviews')">🏫 선화여고 선배 복기</button>
-      <button type="button" class="tab-btn" data-tab="externalReviews" onclick="switchTab('externalReviews')">📚 전국 대학 후기</button>
-      <button type="button" class="tab-btn" data-tab="passages" onclick="switchTab('passages')">📝 제시문 기출·모의</button>
-      <button type="button" class="tab-btn" data-tab="schedules" onclick="switchTab('schedules')">면접 일정 (D-Day)</button>
-      <button type="button" class="tab-btn" data-tab="guides" onclick="switchTab('guides')">유형별 · 계열별 가이드</button>
-      <button type="button" class="tab-btn" data-tab="practice" onclick="switchTab('practice')">실전 연습실</button>
-      <button type="button" class="tab-btn" data-tab="resources" onclick="switchTab('resources')">참고자료 · 공식 기출</button>
-    </div>
-  </nav>
-
-  <!-- 메인 콘텐츠 컨테이너 -->
-  <main class="container main-content">
-    <div id="loadingBox" class="loading-box">면접 데이터를 불러오는 중입니다...</div>
-
-    <!-- 드릴다운 뷰 1: 계열 상세 뷰 (가이드 보기 클릭 시 오픈) -->
-    <section id="viewTrackDetail" class="drilldown-view hidden"></section>
-
-    <!-- 드릴다운 뷰 2: 대학 전용 허브 페이지 (대학 칩/대학명 클릭 시 오픈) -->
-    <section id="viewUnivHub" class="drilldown-view hidden"></section>
-
-    <!-- 탭 1: 대학별 · 선배 후기 -->
-    <section id="tab-reviews" class="tab-panel">
-      <div class="filter-bar">
-        <input type="text" id="reviewSearchInput" class="form-input" placeholder="대학명, 모집단위(학과), 기출 키워드 검색..." oninput="renderReviewsTab()">
-        <select id="reviewCategoryFilter" class="form-select" onchange="renderReviewsTab()">
-          <option value="">면접유형 전체</option>
-          <option value="학생부">학생부</option>
-          <option value="교과">교과</option>
-          <option value="제시문">제시문</option>
-          <option value="MMI">MMI</option>
-          <option value="기타">기타</option>
-        </select>
-        <select id="reviewYearFilter" class="form-select" onchange="renderReviewsTab()">
-          <option value="">입시연도 전체</option>
-        </select>
-      </div>
-     <div id="univChipCloud" class="univ-chip-cloud"></div>
-     <div id="reviewListContainer" class="card-list"></div>
-    </section>
-
-    
-    <!-- 탭 1-B: 전국 대학 후기 (외부기출DB) -->
-    <section id="tab-externalReviews" class="tab-panel hidden"></section>
-
-    <!-- 탭 1-C: 제시문 기출·모의 (제시문면접DB) -->
-    <section id="tab-passages" class="tab-panel hidden"></section>
-
-    <!-- 탭 2: 면접 일정 (D-Day) -->
-    <section id="tab-schedules" class="tab-panel hidden">
-      <div class="filter-bar">
-        <input type="text" id="scheduleSearchInput" class="form-input" placeholder="대학명, 모집단위, 세부전형명 검색..." oninput="renderSchedulesTab()">
-        <select id="scheduleCategoryFilter" class="form-select" onchange="renderSchedulesTab()">
-          <option value="">면접유형 전체</option>
-          <option value="학생부">학생부</option>
-          <option value="교과">교과</option>
-          <option value="제시문">제시문</option>
-          <option value="MMI">MMI</option>
-          <option value="기타">기타</option>
-        </select>
-        <label class="check-inline">
-          <input type="checkbox" id="scheduleUpcomingOnly" onchange="renderSchedulesTab()"> 예정 일정만 보기
-        </label>
-      </div>
-      <div id="scheduleTableContainer" class="table-wrap"></div>
-    </section>
-
-    <!-- 탭 3: 유형별 · 계열별 가이드 -->
-    <section id="tab-guides" class="tab-panel hidden"></section>
-
-    <!-- 탭 4: 실전 연습실 -->
-    <section id="tab-practice" class="tab-panel hidden"></section>
-
-    <!-- 탭 5: 참고자료 · 공식 기출 -->
-    <section id="tab-resources" class="tab-panel hidden"></section>
-  </main>
-
-  <!-- 모달 1: 교사 관리 모드 인증 -->
-  <div id="teacherAuthModal" class="modal-backdrop hidden">
+  <!-- 실전 연습실 타이머 & 랜덤 질문 모달 -->
+  <div class="modal-backdrop" id="simulatorModal" onclick="if(event.target===this) closeModal('simulatorModal')">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>교사 관리 모드 인증</h3>
-        <button type="button" class="modal-close" onclick="closeModal('teacherAuthModal')">✕</button>
+      <div class="modal-header">
+        <h3>⏱️ 실전 면접 연습실 (타이머 & 랜덤 기출)</h3>
+        <button class="modal-close" onclick="closeModal('simulatorModal')">✕</button>
       </div>
       <div class="modal-body">
-        <p class="modal-desc">면접 일정 등록·삭제 및 엑셀 일괄 업로드를 위해 교사 인증번호를 입력해 주세요.</p>
-        <input type="password" id="teacherPinInput" class="form-input" placeholder="인증번호 입력" onkeydown="if(event.key==='Enter') submitTeacherPin()">
-        <div class="modal-foot">
-          <button type="button" class="btn-outline" onclick="closeModal('teacherAuthModal')">취소</button>
-          <button type="button" class="btn-primary" onclick="submitTeacherPin()">인증하기</button>
+        <div style="text-align:center; font-size:13px; color:var(--muted);">실제 면접과 동일한 제한 시간을 설정하고 랜덤 기출 질문에 답해보세요.</div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div class="timer-controls">
+          <button class="btn-outline" onclick="setTimerSeconds(180)">3분 설정</button>
+          <button class="btn-outline" onclick="setTimerSeconds(300)">5분 설정</button>
+          <button class="btn-outline" onclick="setTimerSeconds(600)">10분 설정</button>
+          <button class="btn-primary" id="timerToggleBtn" onclick="toggleTimer()">시작</button>
+          <button class="btn-outline" onclick="resetTimer()">초기화</button>
+        </div>
+        <div class="detail-block" id="randomQuestionBox">
+          <span class="detail-label">🎲 랜덤 기출 질문 연습</span>
+          <div id="randomQuestionText">아래 [새 질문 뽑기] 버튼을 누르면 선화여고 복기 및 전국 기출에서 랜덤 질문이 출제됩니다.</div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn-primary" onclick="pickRandomQuestion()">🎲 새 기출 질문 뽑기</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 모달 2: 면접 일정 단건 등록 -->
-  <div id="scheduleAddModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>면접 일정 단건 등록</h3>
-        <button type="button" class="modal-close" onclick="closeModal('scheduleAddModal')">✕</button>
-      </div>
-      <div class="modal-body form-grid">
-        <label>입시연도 <input type="text" id="schYear" class="form-input" value="2027"></label>
-        <label>대학명 * <input type="text" id="schUniv" class="form-input" placeholder="예: 경북대학교"></label>
-        <label>모집단위(계열) <input type="text" id="schMajor" class="form-input" placeholder="예: 의예과 / 전 모집단위"></label>
-        <label>전형유형
-          <select id="schAdmissionType" class="form-select">
-            <option value="학생부종합">학생부종합</option>
-            <option value="학생부교과">학생부교과</option>
-            <option value="논술/실기">논술/실기</option>
-            <option value="기타">기타</option>
-          </select>
-        </label>
-        <label>세부전형명 <input type="text" id="schDetailType" class="form-input" placeholder="예: 일반학생전형"></label>
-        <label>면접일자 * <input type="date" id="schDate" class="form-input"></label>
-        <label>면접유형
-          <select id="schCategory" class="form-select">
-            <option value="학생부">학생부</option>
-            <option value="교과">교과</option>
-            <option value="제시문">제시문</option>
-            <option value="MMI">MMI</option>
-            <option value="기타">기타</option>
-          </select>
-        </label>
-        <label>비고(유의사항) <input type="text" id="schNote" class="form-input" placeholder="예: 제시문 준비 10분 / 블라인드 면접"></label>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn-outline" onclick="closeModal('scheduleAddModal')">취소</button>
-        <button type="button" class="btn-primary" onclick="saveSingleSchedule()">일정 저장</button>
-      </div>
-    </div>
-  </div>
+  <!-- 1단계: 초경량 인덱스 우선 동기 로드 (1초 이내 화면 렌더링) -->
+  <script src="interview_index.js"></script>
 
   <script>
-    var INITIAL_PARAMS = { mode: 'student', tab: 'reviews', univ: '', track: '' };
-  </script>
-  <script>
-var ARCHIVE_STATE = {
-    isTeacher: false,
-    teacherLabel: '',
-    teacherPin: '',
-    reviews: [],
-    schedules: [],
-    activeTab: 'reviews',
-    selectedUniv: '',
-    selectedTrack: '',
-    practiceUnivFilter: '',
-    practiceCategoryFilter: '',
-    practicePool: [],
-    practiceIndex: 0,
-    favorites: [],
-    timerSeconds: 180,
-    timerRemaining: 180,
-    timerInterval: null,
-    pendingDeleteId: ''
-  };
+    // ================= 전역 상태 및 지연 로딩 관리 =================
+    const STATE = {
+      currentTab: 'archive',
+      currentPage: 1,
+      pageSize: 12,
+      fullDataLoaded: false,
+      fullDataLoading: false,
+      fullDataCallbacks: []
+    };
 
-  window.addEventListener('DOMContentLoaded', function() {
-    try {
-      var savedFav = localStorage.getItem('sh_interview_favs');
-      if (savedFav) ARCHIVE_STATE.favorites = JSON.parse(savedFav) || [];
-    } catch (e) {}
-
-    var savedPin = sessionStorage.getItem('sh_teacher_pin') || '';
-    if (INITIAL_PARAMS && INITIAL_PARAMS.mode === 'teacher' && !savedPin) {
-      openTeacherAuthModal();
-    }
-    loadBootstrapData(savedPin);
-  });
-
-  function showToast(msg) {
-    var box = document.getElementById('toastBox');
-    box.textContent = msg;
-    box.classList.add('show');
-    setTimeout(function() { box.classList.remove('show'); }, 2600);
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function loadBootstrapData(pin) {
-    document.getElementById('loadingBox').classList.remove('hidden');
-    loadExternalArchiveScript(function() {
-      document.getElementById('loadingBox').classList.add('hidden');
-      ARCHIVE_STATE.isTeacher = false;
-      ARCHIVE_STATE.teacherLabel = '';
-      ARCHIVE_STATE.teacherPin = '';
-      updateTeacherUI();
-      applySyncedArchiveData();
-
-      var qParams = new URLSearchParams(window.location.search || '');
-      var uParam = qParams.get('univ') || (INITIAL_PARAMS && INITIAL_PARAMS.univ) || '';
-      var tParam = qParams.get('track') || (INITIAL_PARAMS && INITIAL_PARAMS.track) || '';
-      var tabParam = qParams.get('tab') || (INITIAL_PARAMS && INITIAL_PARAMS.tab) || 'reviews';
-
-      if (uParam) {
-        openUnivHub(uParam);
-      } else if (tParam) {
-        openTrackDetail(tParam);
-      } else {
-        switchTab(tabParam);
+    // 2단계: 상세 데이터(interview_external_data.js) 비동기 지연 로딩 함수
+    function ensureFullDataLoaded(callback) {
+      if (STATE.fullDataLoaded && window.ARCHIVE_DATA) {
+        if (callback) callback();
+        return;
       }
-    });
-  }
+      if (callback) STATE.fullDataCallbacks.push(callback);
+      if (STATE.fullDataLoading) return;
 
-  function updateHeroSummary() {
-    var reviews = ARCHIVE_STATE.reviews;
-    var schedules = ARCHIVE_STATE.schedules;
-    var univCnt = ARCHIVE_STATE.totalUnivCount || 0;
-  if (!univCnt) {
-    var univSet = {};
-    for (var i = 0; i < reviews.length; i++) {
-      if (reviews[i].univ) univSet[reviews[i].univ] = true;
-    }
-    for (var j = 0; j < schedules.length; j++) {
-      if (schedules[j].univ) univSet[schedules[j].univ] = true;
-    }
-    univCnt = Object.keys(univSet).length;
-  }
-  var totalArchiveCnt = reviews.length + (ARCHIVE_STATE.externalCount || 0) + (ARCHIVE_STATE.passages ? ARCHIVE_STATE.passages.length : 0);
-  document.getElementById('statReviewCount').textContent = totalArchiveCnt + '건';
-  document.getElementById('statUnivCount').textContent = univCnt + '개교';
-  document.getElementById('statScheduleCount').textContent = schedules.length + '건';
-
-    // 가장 가까운 미래 면접 D-Day 최대 3개 찾기 (균형 잡힌 3행 카드)
-  var upcoming = [];
-  for (var k = 0; k < schedules.length; k++) {
-    var s = schedules[k];
-    if (s.dDay !== null && s.dDay >= 0) {
-      upcoming.push(s);
-    }
-  }
-  upcoming.sort(function(a, b) { return a.dDay - b.dDay; });
-  var top3 = upcoming.slice(0, 3);
-  var countBadge = document.getElementById('nearestDDayCountBadge');
-  var listEl = document.getElementById('nearestDDayList');
-
-  if (top3.length > 0) {
-    if (countBadge) countBadge.textContent = '임박 ' + top3.length + '건';
-    if (listEl) {
-      listEl.innerHTML = top3.map(function(item, idx) {
-        var badgeTxt = item.dDay === 0 ? 'D-DAY' : ('D-' + item.dDay);
-        var isFirst = (idx === 0);
-        var rowBg = isFirst ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.07)';
-        var badgeBg = isFirst ? '#facc15' : '#fde68a';
-        return '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:' + rowBg + '; border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:8px 11px;">' +
-          '<div style="min-width:0; flex:1;">' +
-            '<div style="font-size:14px; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' +
-              escapeHtml(item.univ) + ' · ' + escapeHtml(item.major || '전 모집단위') +
-            '</div>' +
-            '<div style="font-size:11.5px; color:rgba(255,255,255,0.82); margin-top:2px;">' +
-              escapeHtml(item.interviewDate) + ' | ' + escapeHtml(item.admissionType) + ' (' + escapeHtml(item.category) + ')' +
-            '</div>' +
-          '</div>' +
-          '<span style="background:' + badgeBg + '; color:#713f12; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:900; white-space:nowrap; flex-shrink:0;">' + badgeTxt + '</span>' +
-        '</div>';
-      }).join('');
-    }
-  } else {
-    if (countBadge) countBadge.textContent = '예정 없음';
-    if (listEl) {
-      listEl.innerHTML =
-        '<div class="dday-univ" style="font-size:15px;">예정된 면접 일정이 없습니다</div>' +
-        '<div class="dday-meta">면접 일정 탭에서 전체 내역을 확인할 수 있습니다.</div>';
-    }
-  }
-}
-
-  function populateYearFilter() {
-    var sel = document.getElementById('reviewYearFilter');
-    var years = {};
-    for (var i = 0; i < ARCHIVE_STATE.reviews.length; i++) {
-      if (ARCHIVE_STATE.reviews[i].year) years[ARCHIVE_STATE.reviews[i].year] = true;
-    }
-    var sorted = Object.keys(years).sort().reverse();
-    var html = '<option value="">입시연도 전체</option>';
-    for (var j = 0; j < sorted.length; j++) {
-      html += '<option value="' + escapeHtml(sorted[j]) + '">' + escapeHtml(sorted[j]) + '학년도</option>';
-    }
-    sel.innerHTML = html;
-  }
-
-  /* 교사 인증 & 모드 전환 */
-  function openTeacherAuthModal() {
-    if (ARCHIVE_STATE.isTeacher) {
-      showToast('이미 교사 관리 모드가 활성화되어 있습니다.');
-      return;
-    }
-    document.getElementById('teacherPinInput').value = '';
-    document.getElementById('teacherAuthModal').classList.remove('hidden');
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
-  }
-
-  function submitTeacherPin() {
-    var pin = document.getElementById('teacherPinInput').value.trim();
-    if (!pin) {
-      showToast('인증번호를 입력해 주세요.');
-      return;
-    }
-    closeModal('teacherAuthModal');
-    sessionStorage.setItem('sh_teacher_pin', pin);
-    loadBootstrapData(pin);
-  }
-
-  function logoutTeacherMode() {
-    sessionStorage.removeItem('sh_teacher_pin');
-    ARCHIVE_STATE.isTeacher = false;
-    ARCHIVE_STATE.teacherPin = '';
-    updateTeacherUI();
-    renderSchedulesTab();
-    showToast('학생 열람 모드로 전환되었습니다.');
-  }
-
-  function updateTeacherUI() {
-    var bar = document.getElementById('teacherToolbar');
-    var btn = document.getElementById('teacherModeBtn');
-    if (ARCHIVE_STATE.isTeacher) {
-      bar.classList.remove('hidden');
-      btn.classList.add('active');
-      btn.textContent = '교사 모드 ON';
-      document.getElementById('teacherLabelText').textContent = '(' + ARCHIVE_STATE.teacherLabel + ')';
-    } else {
-      bar.classList.add('hidden');
-      btn.classList.remove('active');
-      btn.textContent = '교사 관리 모드';
-    }
-  }
-
-function copyStudentShareUrl() {
-    var publicUrl = 'https://hyunchul626.github.io/sunhwa-interview/';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(publicUrl).then(function() {
-        showToast('학생 공유용 공식 URL이 클립보드에 복사되었습니다.');
-      }).catch(function() {
-        prompt('아래 학생 공유용 URL을 복사해 주세요:', publicUrl);
-      });
-    } else {
-      prompt('아래 학생 공유용 URL을 복사해 주세요:', publicUrl);
-    }
-  }
-
-  /* 메인 탭 전환 */
-  function switchTab(tabName) {
-    ARCHIVE_STATE.activeTab = tabName;
-    document.getElementById('viewTrackDetail').classList.add('hidden');
-    document.getElementById('viewUnivHub').classList.add('hidden');
-
-    var btns = document.querySelectorAll('.tab-btn');
-    for (var i = 0; i < btns.length; i++) {
-      if (btns[i].getAttribute('data-tab') === tabName) {
-        btns[i].classList.add('active');
-      } else {
-        btns[i].classList.remove('active');
-      }
-    }
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var j = 0; j < panels.length; j++) {
-      panels[j].classList.add('hidden');
-    }
-    var target = document.getElementById('tab-' + tabName);
-    if (target) target.classList.remove('hidden');
-
-    if (tabName === 'reviews') {
-    ARCHIVE_STATE.reviewSourceMode = 'school';
-    document.getElementById('tab-reviews').classList.remove('hidden');
-    renderReviewsTab();
-   } else if (tabName === 'externalReviews') {
-    ARCHIVE_STATE.reviewSourceMode = 'external';
-    ARCHIVE_STATE.externalPageSize = 30;
-    document.getElementById('tab-reviews').classList.remove('hidden');
-    loadExternalArchiveScript(function() {
-      applySyncedArchiveData();
-      ARCHIVE_STATE.reviewSourceMode = 'external';
-      renderReviewsTab();
-    });
-  } else if (tabName === 'passages') {
-    ARCHIVE_STATE.reviewSourceMode = 'passage';
-    document.getElementById('tab-reviews').classList.remove('hidden');
-    renderReviewsTab();
-  }
-    else if (tabName === 'schedules') renderSchedulesTab();
-    else if (tabName === 'guides') renderGuidesTab();
-    else if (tabName === 'practice') renderPracticeTab();
-    else if (tabName === 'resources') renderResourcesTab();
-  }
-
-  /* 교사용 일정 단건 등록 & 인라인 2단계 삭제 */
-  function openScheduleAddModal() {
-    document.getElementById('schUniv').value = '';
-    document.getElementById('schMajor').value = '';
-    document.getElementById('schDetailType').value = '';
-    document.getElementById('schDate').value = '';
-    document.getElementById('schNote').value = '';
-    document.getElementById('scheduleAddModal').classList.remove('hidden');
-  }
-
-  function saveSingleSchedule() {
-    closeModal('scheduleAddModal');
-    showToast('학생 열람 전용 페이지입니다. 일정 등록은 온무실 NEXT 교사 포털에서 진행해 주세요.');
-  }
-
-  function requestDeleteSchedule(id) {
-    ARCHIVE_STATE.pendingDeleteId = id;
-    renderSchedulesTab();
-  }
-
-  function confirmDeleteSchedule(id) {
-    ARCHIVE_STATE.pendingDeleteId = '';
-    showToast('학생 열람 전용 페이지입니다. 일정 삭제는 온무실 NEXT 교사 포털에서 진행해 주세요.');
-  }
-
-  /* 엑셀 양식(.xlsx) 다운로드 & 일괄 업로드 */
-  function downloadScheduleExcelTemplate() {
-    if (typeof XLSX === 'undefined') {
-      showToast('엑셀 라이브러리를 불러오는 중입니다.');
-      return;
-    }
-    var sampleRows = [
-      ['입시연도', '대학명', '모집단위(계열)', '전형유형', '세부전형명', '면접일자', '면접유형', '비고(유의사항)'],
-      ['2027', '경북대학교', '의예과', '학생부종합', '일반학생전형', '2026-11-28', 'MMI', '상황·인성 다중미니면접'],
-      ['2027', '동국대학교(서울)', '전 모집단위', '학생부종합', 'Do Dream', '2026-12-05', '학생부', '서류기반 10분 내외']
-    ];
-    var wb = XLSX.utils.book_new();
-    var ws = XLSX.utils.aoa_to_sheet(sampleRows);
-    XLSX.utils.book_append_sheet(wb, ws, '면접일정양식');
-    XLSX.writeFile(wb, '선화여고_면접일정_일괄등록양식.xlsx');
-  }
-
-  function handleScheduleExcelUpload(e) {
-    var file = e.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(evt) {
-      try {
-        var wb = XLSX.read(evt.target.result, { type: 'array' });
-        var sheet = wb.Sheets[wb.SheetNames[0]];
-        var rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-        var items = [];
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          var univ = String(r['대학명'] || '').trim();
-          if (!univ) continue;
-          items.push({
-            year: String(r['입시연도'] || '2027').trim(),
-            univ: univ,
-            major: String(r['모집단위(계열)'] || r['모집단위'] || '전 모집단위').trim(),
-            admissionType: String(r['전형유형'] || '학생부종합').trim(),
-            detailType: String(r['세부전형명'] || '').trim(),
-            interviewDate: String(r['면접일자'] || '').trim(),
-            category: String(r['면접유형'] || '학생부').trim(),
-            note: String(r['비고(유의사항)'] || r['비고'] || '').trim()
-          });
+      STATE.fullDataLoading = true;
+      const script = document.createElement('script');
+      script.src = 'interview_external_data.js?v=' + Date.now();
+      script.onload = function () {
+        STATE.fullDataLoaded = true;
+        STATE.fullDataLoading = false;
+        while (STATE.fullDataCallbacks.length > 0) {
+          const cb = STATE.fullDataCallbacks.shift();
+          try { cb(); } catch (e) { console.error(e); }
         }
-        e.target.value = '';
-        if (!items.length) {
-          showToast('업로드할 유효한 행이 없습니다.');
+        // 상세 데이터가 로드되면 현재 화면도 최신 데이터 기준으로 갱신
+        renderCurrentList();
+      };
+      script.onerror = function () {
+        STATE.fullDataLoading = false;
+        console.warn('상세 데이터 파일 로드 실패');
+      };
+      document.body.appendChild(script);
+    }
+
+    // 초기 부팅: 경량 인덱스만으로 즉시 UI 렌더링 후 백그라운드 프리로드
+    window.addEventListener('DOMContentLoaded', function () {
+      const idx = window.INTERVIEW_INDEX;
+      if (idx) {
+        document.getElementById('syncStatusText').textContent = '최근 동기화: ' + (idx.updatedAt || '완료');
+        document.getElementById('cntArchive').textContent = idx.counts?.archive ?? 0;
+        document.getElementById('cntExternal').textContent = idx.counts?.external ?? 0;
+        document.getElementById('cntPassages').textContent = idx.counts?.passages ?? 0;
+        document.getElementById('cntSchedules').textContent = idx.counts?.schedules ?? 0;
+        populateYearFilter();
+        renderCurrentList();
+        // 초기 화면 표시 0.5초 후 상세 데이터를 조용히 백그라운드 로딩
+        setTimeout(() => ensureFullDataLoaded(), 500);
+      } else {
+        // 인덱스 파일이 아직 없을 경우 기존 데이터 파일 직접 로드
+        ensureFullDataLoaded(function () {
+          document.getElementById('syncStatusText').textContent = '데이터 로드 완료';
+          document.getElementById('cntArchive').textContent = (window.ARCHIVE_DATA || []).length;
+          document.getElementById('cntExternal').textContent = (window.EXTERNAL_ARCHIVE_DATA || []).length;
+          document.getElementById('cntPassages').textContent = (window.PASSAGE_ARCHIVE_DATA || []).length;
+          document.getElementById('cntSchedules').textContent = (window.PUBLIC_SCHEDULES || []).length;
+          populateYearFilter();
+          renderCurrentList();
+        });
+      }
+    });
+
+    function populateYearFilter() {
+      const idx = window.INTERVIEW_INDEX;
+      const years = new Set();
+      (idx?.archiveMeta || window.ARCHIVE_DATA || []).forEach(x => x.year && years.add(String(x.year)));
+      (idx?.externalMeta || window.EXTERNAL_ARCHIVE_DATA || []).forEach(x => x.year && years.add(String(x.year)));
+      const sel = document.getElementById('filterYear');
+      Array.from(years).sort((a, b) => b.localeCompare(a)).forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y + '학년도';
+        sel.appendChild(opt);
+      });
+    }
+
+    // ================= 내비게이션 & 검색 제어 =================
+    function resetToHome() {
+      resetFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      STATE.currentTab = tabName;
+      STATE.currentPage = 1;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // 제시문 탭은 상세 데이터에 본문이 있으므로 즉시 로드 보장
+      if (tabName === 'passages' && !STATE.fullDataLoaded) {
+        ensureFullDataLoaded(() => renderCurrentList());
+      } else {
+        renderCurrentList();
+      }
+    }
+
+    function switchTabAndScroll(tabName) {
+      switchTab(tabName);
+      document.getElementById('explorerSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterByCategory(cat) {
+      document.getElementById('filterCategory').value = cat;
+      switchTabAndScroll('archive');
+    }
+
+    function runHeroSearch() {
+      const q = document.getElementById('heroSearchInput').value.trim();
+      document.getElementById('filterKeyword').value = q;
+      switchTabAndScroll('archive');
+    }
+
+    function resetFilters() {
+      document.getElementById('filterYear').value = '';
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterKeyword').value = '';
+      document.getElementById('heroSearchInput').value = '';
+      STATE.currentPage = 1;
+      renderCurrentList();
+    }
+
+    function applyFilters() {
+      STATE.currentPage = 1;
+      renderCurrentList();
+    }
+
+    function scrollToSteps() {
+      document.getElementById('stepsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ================= 목록 필터링 & 페이지네이션 렌더링 =================
+    function getActiveDataset() {
+      const idx = window.INTERVIEW_INDEX;
+      if (STATE.currentTab === 'archive') {
+        return STATE.fullDataLoaded && window.ARCHIVE_DATA ? window.ARCHIVE_DATA : (idx?.archiveMeta || []);
+      }
+      if (STATE.currentTab === 'external') {
+        return STATE.fullDataLoaded && window.EXTERNAL_ARCHIVE_DATA ? window.EXTERNAL_ARCHIVE_DATA : (idx?.externalMeta || []);
+      }
+      if (STATE.currentTab === 'passages') {
+        return window.PASSAGE_ARCHIVE_DATA || [];
+      }
+      if (STATE.currentTab === 'schedules') {
+        return window.PUBLIC_SCHEDULES || idx?.schedules || [];
+      }
+      return [];
+    }
+
+    function renderCurrentList() {
+      const rawList = getActiveDataset();
+      const yearVal = document.getElementById('filterYear').value;
+      const catVal = document.getElementById('filterCategory').value;
+      const kwVal = document.getElementById('filterKeyword').value.trim().toLowerCase();
+
+      const filtered = rawList.filter(item => {
+        if (yearVal && String(item.year || '') !== yearVal) return false;
+        const itemCat = item.category || item.type || '';
+        if (catVal && itemCat.indexOf(catVal) === -1) return false;
+        if (kwVal) {
+          const hay = JSON.stringify(item).toLowerCase();
+          if (hay.indexOf(kwVal) === -1) return false;
+        }
+        return true;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / STATE.pageSize));
+      if (STATE.currentPage > totalPages) STATE.currentPage = totalPages;
+      const start = (STATE.currentPage - 1) * STATE.pageSize;
+      const slice = filtered.slice(start, start + STATE.pageSize);
+
+      const area = document.getElementById('recordListArea');
+      if (slice.length === 0) {
+        area.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--muted);">
+          조건에 일치하는 면접 자료가 없습니다. 검색어나 필터를 초기화해 보세요.
+        </div>`;
+        document.getElementById('paginationArea').innerHTML = '';
+        return;
+      }
+
+      area.innerHTML = slice.map(item => renderCardHtml(item)).join('');
+      renderPagination(totalPages);
+    }
+
+    function renderCardHtml(item) {
+      if (STATE.currentTab === 'archive') {
+        return `
+          <div class="record-card" onclick="openDetailModal('archive', '${escapeAttr(item.id)}')">
+            <div class="record-top">
+              <div class="badge-row">
+                <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
+                <span class="badge badge-navy">${escapeHtml(item.category || '학생부')}</span>
+                ${item.result ? `<span class="badge badge-green">${escapeHtml(item.result)}</span>` : ''}
+              </div>
+              <span class="record-meta">${escapeHtml(item.studentName || '선화졸업생')}</span>
+            </div>
+            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '')}</div>
+            <div class="record-meta">${escapeHtml(item.admissionType || '')} ${item.detailType ? '(' + escapeHtml(item.detailType) + ')' : ''}</div>
+          </div>`;
+      }
+      if (STATE.currentTab === 'external') {
+        return `
+          <div class="record-card" onclick="openDetailModal('external', '${escapeAttr(item.id)}')">
+            <div class="record-top">
+              <div class="badge-row">
+                <span class="badge badge-blue">${escapeHtml(item.region || '전국')}</span>
+                <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
+                <span class="badge badge-navy">${escapeHtml(item.category || '학생부')}</span>
+              </div>
+            </div>
+            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '')}</div>
+            <div class="record-meta">${escapeHtml(item.admissionType || '')}</div>
+          </div>`;
+      }
+      if (STATE.currentTab === 'passages') {
+        return `
+          <div class="record-card" onclick="openDetailModal('passages', '${escapeAttr(item.id)}')">
+            <div class="record-top">
+              <div class="badge-row">
+                <span class="badge badge-orange">${escapeHtml(item.type || '기출문제')}</span>
+                <span class="badge badge-navy">${escapeHtml(item.track || '공통')}</span>
+              </div>
+              <span class="record-meta">${escapeHtml(item.source || '')}</span>
+            </div>
+            <div class="record-univ">${escapeHtml(item.univ)} 제시문 세트</div>
+            <div class="record-meta">${escapeHtml((item.passage || '').slice(0, 75))}...</div>
+          </div>`;
+      }
+      // schedules
+      const dDayBadge = item.dDay === null || item.dDay === undefined
+        ? ''
+        : (item.dDay === 0 ? 'D-Day' : (item.dDay > 0 ? 'D-' + item.dDay : '종료'));
+      return `
+        <div class="record-card">
+          <div class="record-top">
+            <div class="badge-row">
+              <span class="badge badge-orange">${escapeHtml(item.interviewDate || '일정미정')}</span>
+              ${dDayBadge ? `<span class="badge badge-green">${dDayBadge}</span>` : ''}
+              <span class="badge badge-navy">${escapeHtml(item.category || '면접')}</span>
+            </div>
+          </div>
+          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '전 모집단위')}</div>
+          <div class="record-meta">${escapeHtml(item.admissionType || '')} ${item.note ? '· ' + escapeHtml(item.note) : ''}</div>
+        </div>`;
+    }
+
+    function renderPagination(totalPages) {
+      const area = document.getElementById('paginationArea');
+      if (totalPages <= 1) { area.innerHTML = ''; return; }
+      let html = `<button class="page-btn" ${STATE.currentPage === 1 ? 'disabled' : ''} onclick="goPage(${STATE.currentPage - 1})">이전</button>`;
+      const startP = Math.max(1, STATE.currentPage - 2);
+      const endP = Math.min(totalPages, startP + 4);
+      for (let p = startP; p <= endP; p++) {
+        html += `<button class="page-btn ${p === STATE.currentPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
+      }
+      html += `<button class="page-btn" ${STATE.currentPage === totalPages ? 'disabled' : ''} onclick="goPage(${STATE.currentPage + 1})">다음</button>`;
+      area.innerHTML = html;
+    }
+
+    function goPage(p) {
+      STATE.currentPage = p;
+      renderCurrentList();
+      document.getElementById('explorerSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ================= 상세 보기 모달 (필요 시 즉시 상세 JS 로드) =================
+    function openDetailModal(type, id) {
+      document.getElementById('detailModalTitle').textContent = '상세 자료 불러오는 중...';
+      document.getElementById('detailModalBody').innerHTML = '<div style="padding:30px; text-align:center;">상세 복기 데이터를 불러오고 있습니다...</div>';
+      document.getElementById('detailModal').classList.add('open');
+
+      ensureFullDataLoaded(function () {
+        if (type === 'archive') {
+          const item = (window.ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
+          if (!item) return;
+          document.getElementById('detailModalTitle').textContent = `${item.univ} · ${item.major} (${item.year}학년도)`;
+          document.getElementById('detailModalBody').innerHTML = `
+            <div class="detail-block">
+              <span class="detail-label">📌 기본 정보</span>
+              전형: ${escapeHtml(item.admissionType)} ${item.detailType ? '(' + escapeHtml(item.detailType) + ')' : ''} | 유형: ${escapeHtml(item.category)} | 복기자: ${escapeHtml(item.studentName)} | 결과: ${escapeHtml(item.result || '-')}
+            </div>
+            ${item.method ? `<div class="detail-block"><span class="detail-label">🕒 면접 진행 방식</span>${escapeHtml(item.method)}</div>` : ''}
+            ${item.q1 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 1</span>${escapeHtml(item.q1)}</div>` : ''}
+            ${item.q2 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 2</span>${escapeHtml(item.q2)}</div>` : ''}
+            ${item.q3 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 3</span>${escapeHtml(item.q3)}</div>` : ''}
+            ${item.answerSummary ? `<div class="detail-block"><span class="detail-label">💡 선배 답변 요지 및 복기</span>${escapeHtml(item.answerSummary)}</div>` : ''}
+            ${item.atmosphere ? `<div class="detail-block"><span class="detail-label">👀 면접관 반응 및 분위기</span>${escapeHtml(item.atmosphere)}</div>` : ''}
+            ${item.advice ? `<div class="detail-block"><span class="detail-label">🧡 후배를 위한 조언</span>${escapeHtml(item.advice)}</div>` : ''}
+          `;
+        } else if (type === 'external') {
+          const item = (window.EXTERNAL_ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
+          if (!item) return;
+          document.getElementById('detailModalTitle').textContent = `${item.univ} · ${item.major} (${item.year}학년도)`;
+          document.getElementById('detailModalBody').innerHTML = `
+            <div class="detail-block">
+              <span class="detail-label">📌 전형 정보</span>
+              권역: ${escapeHtml(item.region)} | 전형: ${escapeHtml(item.admissionType)} | 유형: ${escapeHtml(item.category)} | ${escapeHtml(item.metaInfo || '')}
+            </div>
+            ${item.procedure ? `<div class="detail-block"><span class="detail-label">📋 진행 절차 및 유의사항</span>${escapeHtml(item.procedure)}</div>` : ''}
+            <div class="detail-block"><span class="detail-label">💬 질문 및 답변 복기</span>${escapeHtml(item.qaText)}</div>
+            ${item.advice ? `<div class="detail-block"><span class="detail-label">💡 후배 당부 팁</span>${escapeHtml(item.advice)}</div>` : ''}
+          `;
+        } else if (type === 'passages') {
+          const item = (window.PASSAGE_ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
+          if (!item) return;
+          document.getElementById('detailModalTitle').textContent = `${item.univ} 제시문 기출·모의 (${item.track})`;
+          document.getElementById('detailModalBody').innerHTML = `
+            <div class="detail-block"><span class="detail-label">📖 제시문</span>${escapeHtml(item.passage)}</div>
+            <div class="detail-block"><span class="detail-label">❓ 논제 및 질문</span>${escapeHtml(item.questions)}</div>
+            ${item.keywords ? `<div class="detail-block"><span class="detail-label">🔑 핵심 키워드</span>${escapeHtml(item.keywords)}</div>` : ''}
+            ${item.modelAnswer ? `<div class="detail-block"><span class="detail-label">✅ 모범 답안 요지</span>${escapeHtml(item.modelAnswer)}</div>` : ''}
+          `;
+        }
+      });
+    }
+
+    function openFieldGuide(field) {
+      const guides = {
+        '의약학': {
+          title: '⚕️ 의약학 계열 면접 핵심 가이드',
+          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 생명윤리 딜레마(연명의료, AI 진단 책임, 유전자 편집 등)에 대한 균형 잡힌 시각\n• 다중미니면접(MMI) 상황 제시형 문항에서 환자·보호자·동료 의료진 간 갈등 조율 능력\n• 생명과학·화학 세특 탐구 내용의 과학적 원리 검증</div>
+                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>찬반 한쪽만 단정 짓기보다 양측의 가치를 모두 짚은 뒤, 환자의 안전과 의료 윤리 원칙에 근거해 최선의 대안을 제시하세요.</div>`
+        },
+        '간호보건': {
+          title: '🏥 간호·보건 계열 면접 핵심 가이드',
+          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 간호·보건 전문직으로서의 소명 의식, 공감 능력, 팀워크(협업 태도)\n• 임상 현장의 우선순위 판단(응급도·환자 권리·감염 예방 원칙)\n• 보건의료 정책 및 최신 의료 기술 변화에 대한 관심</div>
+                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>학교생활 중 봉사·동아리·모둠 활동에서 타인을 배려하고 갈등을 해결했던 구체적 경험을 연결하면 설득력이 높아집니다.</div>`
+        },
+        '교대사범': {
+          title: '🍎 교대·사범 계열 면접 핵심 가이드',
+          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 예비 교사로서의 교육관, 학생의 다양성과 성장 가능성에 대한 신뢰\n• 교실 내 갈등(학업 부진, 교우 관계, 디지털 기기 사용, AI 활용 윤리) 지도 방안\n• 교과 전문성과 수업 설계 역량</div>
+                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>학생을 처벌·통제 대상으로 보지 않고, 원인 진단 → 공감적 대화 → 맞춤형 지원 → 학급 공동체 회복의 단계로 답변하세요.</div>`
+        },
+        '사관경찰군': {
+          title: '🎖️ 사관·경찰·군 관련 계열 면접 핵심 가이드',
+          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 확고한 국가관·안보관·헌법 가치 및 공직자로서의 청렴성과 책임감\n• 위기 상황에서의 결단력, 희생정신, 조직 내 소통과 리더십\n• 지원 동기의 진정성과 일관성</div>
+                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>시사·안보 이슈에 대해 감정적 표현을 자제하고, 헌법적 원칙과 공동체 안전이라는 명확한 기준을 세워 간결하게 답변하세요.</div>`
+        }
+      };
+      const g = guides[field];
+      if (!g) return;
+      document.getElementById('detailModalTitle').textContent = g.title;
+      document.getElementById('detailModalBody').innerHTML = g.body;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // ================= 실전 연습실 타이머 & 랜덤 질문 =================
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function openSimulatorModal() {
+      document.getElementById('simulatorModal').classList.add('open');
+      ensureFullDataLoaded();
+    }
+
+    function setTimerSeconds(sec) {
+      stopTimer();
+      timerSeconds = sec;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        document.getElementById('timerToggleBtn').textContent = '일시정지';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            stopTimer();
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('timerToggleBtn').textContent = '시작';
+    }
+
+    function resetTimer() {
+      setTimerSeconds(300);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function pickRandomQuestion() {
+      ensureFullDataLoaded(function () {
+        const pool = [];
+        (window.ARCHIVE_DATA || []).forEach(r => {
+          if (r.q1) pool.push(`[${r.univ} · ${r.major}] ${r.q1}`);
+          if (r.q2) pool.push(`[${r.univ} · ${r.major}] ${r.q2}`);
+        });
+        (window.EXTERNAL_ARCHIVE_DATA || []).forEach(e => {
+          if (e.qaText) pool.push(`[${e.univ} · ${e.major}] ${e.qaText.split('\n')[0]}`);
+        });
+        if (pool.length === 0) {
+          document.getElementById('randomQuestionText').textContent = '등록된 질문 데이터가 없습니다.';
           return;
         }
-        showToast('학생 열람 전용 페이지입니다. 엑셀 일괄 업로드는 온무실 NEXT 교사 포털에서 진행해 주세요.');
-      } catch (err) {
-        showToast('엑셀 파일 해석 중 오류가 발생했습니다.');
-      }
-    };
-    reader.readAsArrayBuffer(file);
-  }
-
-  // GitHub Pages 정적 호스팅 전용 데이터 로더 (interview_external_data.js 연동)
-  function loadExternalArchiveScript(onDone) {
-    if (window.ARCHIVE_DATA || window.EXTERNAL_ARCHIVE_DATA || window.PASSAGE_ARCHIVE_DATA || window.PUBLIC_SCHEDULES) {
-      if (typeof onDone === 'function') onDone();
-      return;
-    }
-    var existing = document.getElementById('sunhwaExternalDataScript');
-    if (existing) {
-      existing.addEventListener('load', function() { if (typeof onDone === 'function') onDone(); });
-      return;
-    }
-    var s = document.createElement('script');
-    s.id = 'sunhwaExternalDataScript';
-    s.src = './interview_external_data.js?v=' + Date.now();
-    s.async = true;
-    s.onload = function() { if (typeof onDone === 'function') onDone(); };
-    s.onerror = function() {
-      showToast('interview_external_data.js 파일을 불러오지 못했습니다.');
-      if (typeof onDone === 'function') onDone();
-    };
-    document.body.appendChild(s);
-  }
-
-  function applySyncedArchiveData() {
-    var rawReviews = Array.isArray(window.ARCHIVE_DATA) ? window.ARCHIVE_DATA : [];
-    var rawSchedules = Array.isArray(window.PUBLIC_SCHEDULES) ? window.PUBLIC_SCHEDULES : [];
-    var rawPassages = Array.isArray(window.PASSAGE_ARCHIVE_DATA) ? window.PASSAGE_ARCHIVE_DATA : [];
-    var rawExternals = Array.isArray(window.EXTERNAL_ARCHIVE_DATA) ? window.EXTERNAL_ARCHIVE_DATA : [];
-
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    ARCHIVE_STATE.reviews = rawReviews.map(function(r, idx) {
-      return {
-        id: r.id || ('REV_' + (idx + 1)),
-        year: String(r.year || r.gradYear || '').trim(),
-        gradYear: String(r.gradYear || r.year || '').trim(),
-        studentName: r.studentName || '선화졸업생',
-        univ: String(r.univ || '').trim(),
-        major: String(r.major || '').trim(),
-        admissionType: String(r.admissionType || '').trim(),
-        detailType: String(r.detailType || '').trim(),
-        interviewDate: String(r.interviewDate || '').trim(),
-        method: String(r.method || '').trim(),
-        category: String(r.category || '학생부').trim(),
-        q1: String(r.q1 || '').trim(),
-        q2: String(r.q2 || '').trim(),
-        q3: String(r.q3 || '').trim(),
-        answerSummary: String(r.answerSummary || '').trim(),
-        atmosphere: String(r.atmosphere || '').trim(),
-        advice: String(r.advice || '').trim(),
-        result: String(r.result || '').trim()
-      };
-    });
-
-    ARCHIVE_STATE.schedules = rawSchedules.map(function(s, idx) {
-      var dateStr = String(s.interviewDate || '').trim();
-      var dDayVal = (typeof s.dDay === 'number') ? s.dDay : (function(dStr) {
-        if (!dStr) return null;
-        var parts = dStr.split('-');
-        if (parts.length !== 3) return null;
-        var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        target.setHours(0, 0, 0, 0);
-        return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-      })(dateStr);
-      return {
-        id: s.id || ('SCH_' + (idx + 1)),
-        year: String(s.year || '').trim(),
-        univ: String(s.univ || '').trim(),
-        major: String(s.major || '').trim(),
-        admissionType: String(s.admissionType || '').trim(),
-        detailType: String(s.detailType || '').trim(),
-        interviewDate: dateStr,
-        dDay: dDayVal,
-        category: String(s.category || '학생부').trim(),
-        note: String(s.note || '').trim(),
-        writer: String(s.writer || '').trim()
-      };
-    });
-
-    ARCHIVE_STATE.passages = rawPassages;
-    ARCHIVE_STATE.externalReviews = rawExternals;
-    ARCHIVE_STATE.externalCount = rawExternals.length;
-    ARCHIVE_STATE.externalLoaded = true;
-
-    var univSet = {};
-    ARCHIVE_STATE.reviews.forEach(function(r) { if (r.univ) univSet[r.univ] = true; });
-    ARCHIVE_STATE.schedules.forEach(function(s) { if (s.univ) univSet[s.univ] = true; });
-    ARCHIVE_STATE.passages.forEach(function(p) { if (p.univ) univSet[p.univ] = true; });
-    ARCHIVE_STATE.externalReviews.forEach(function(e) { if (e.univ) univSet[e.univ] = true; });
-    ARCHIVE_STATE.totalUnivCount = Object.keys(univSet).length;
-
-    updateHeroSummary();
-    populateYearFilter();
-    renderReviewsTab();
-    if (ARCHIVE_STATE.activeTab === 'schedules') renderSchedulesTab();
-  }
-
-  </script>
-  <script>
-    /* 4대 계열 표준 입시 가이드 데이터 */
-  var TRACK_GUIDE_DATA = {
-    medical: {
-      id: 'medical',
-      title: '의약학 계열 (의예·치의예·한의예·약학·수의예)',
-      badge: 'MMI · 제시문 · 생명윤리',
-      keywords: ['의예', '의학', '치의', '한의', '약학', '수의'],
-      summary: '단순 전공 지식보다 의료 윤리, 딜레마 상황 판단, 공감 능력, 과학적 탐구 과정의 진실성을 집중 검증합니다.',
-      points: [
-        'MMI(다중미니면접): 각 방마다 주어진 상황 제시문을 2~3분 내 읽고 핵심 쟁점·입장·대안을 구조화해 답변해야 합니다.',
-        '생명윤리·의료정책: 연명의료, 인공지능 의료, 필수의료 쏠림, 동물실험 윤리 등 찬반이 나뉘는 주제는 양측 근거를 모두 짚은 뒤 본인 기준을 제시하세요.',
-        '생기부 심화 실험: 탐구 보고서에서 사용한 변인 통제, 한계점, 후속 탐구 아이디어를 꼬리질문에 대비해 정리해 두세요.'
-      ],
-      checklist: [
-        '지원 대학 MMI 방 개수 및 방당 소요 시간(준비/면접) 확인',
-        '생명과학·화학 세특 실험의 원리와 오차 원인 1분 요약 연습',
-        '최근 1년 주요 보건의료 이슈 3가지에 대한 찬반 논거 정리'
-      ],
-      sampleQuestions: [
-        '응급실 병상이 1개뿐인 상황에서 위중도가 비슷한 두 환자가 동시에 도착했다면 어떤 기준으로 우선순위를 정하겠습니까?',
-        '학생부 탐구에서 설계한 실험의 가장 큰 한계점은 무엇이었고, 이를 보완한다면 어떻게 재설계하겠습니까?',
-        '신약 개발 과정에서 동물실험의 윤리적 문제와 인류 건강 증진 사이의 균형점을 어떻게 찾겠습니까?'
-      ]
-    },
-    nursing: {
-      id: 'nursing',
-      title: '간호 · 보건 계열 (간호·물리치료·임상병리·작업치료)',
-      badge: '인성 · 협업 · 돌봄윤리',
-      keywords: ['간호', '보건', '물리치료', '임상병리', '작업치료', '방사선', '치위생'],
-      summary: '환자 안전과 인권 존중, 의료진 간 협업 태도, 현장 스트레스 상황에서의 대처 역량을 중점적으로 평가합니다.',
-      points: [
-        '환자 안전과 원칙 준수: 바쁜 임상 현장에서 투약 오류나 감염 관리 수칙을 위반할 유혹이 생겼을 때 원칙을 지키는 태도가 핵심입니다.',
-        '다학제 팀워크: 의사·간호사·보호자 간 의견 충돌 상황에서 경청과 명확한 의사소통으로 갈등을 조율하는 경험을 연결하세요.',
-        '보건 이슈 이해: 초고령사회 돌봄, 간호법 및 지역사회 통합돌봄, 환자 개인정보 보호에 대한 기본 인식을 갖추어야 합니다.'
-      ],
-      checklist: [
-        '지원 동기에서 막연한 봉사심을 넘어 구체적 보건 전문성 강조하기',
-        '동아리·학급 활동 중 갈등 해결 및 협업 사례 2가지 구조화',
-        '환자 인권 및 의료 안전 수칙 관련 딜레마 질문 답변 연습'
-      ],
-      sampleQuestions: [
-        '선배 간호사가 바쁘다는 이유로 투약 전 환자 확인 절차를 생략하자고 한다면 어떻게 행동하겠습니까?',
-        '고령화 사회에서 간호사(또는 보건의료인)가 병원 밖 지역사회에서 수행해야 할 가장 중요한 역할은 무엇이라고 생각합니까?',
-        '팀 프로젝트 중 무임승차하는 팀원이 있었을 때 본인이 취한 행동과 그 결과를 말씀해 주세요.'
-      ]
-    },
-    education: {
-      id: 'education',
-      title: '교대 · 사범 계열 (초등교육·중등교과교육·유아·특수교육)',
-      badge: '교직관 · 수업혁신 · 에듀테크',
-      keywords: ['교육', '교대', '사범', '초등', '유아', '특수', '국어교육', '수학교육', '영어교육'],
-      summary: '예비 교사로서의 교육 철학, 학생 다양성 존중, 기초학력 보장 및 AI·디지털 기반 수업 설계 역량을 확인합니다.',
-      points: [
-        '교직관과 학생 이해: 학업 성취도가 낮거나 학교 적응에 어려움을 겪는 학생을 어떻게 기다리고 지원할 것인지 구체적 방안을 제시하세요.',
-        '에듀테크와 AI 활용 교육: AI 디지털교과서, 생성형 AI 활용 수업에서 교사의 고유한 역할(정서적 지지·비판적 사고 안내)을 강조하세요.',
-        '교권과 학부모 소통: 교육공동체(학생·교사·학부모) 간 신뢰 회복과 합리적 소통 원칙을 균형 있게 설명해야 합니다.'
-      ],
-      checklist: [
-        '멘토링·또래학습·수업 발표 활동에서 깨달은 나만의 교육 철학 정리',
-        '지원 교과(또는 초등교육)의 최신 교육과정 핵심 키워드 확인',
-        '교실 내 갈등(학교폭력·학습 무기력) 대처 시나리오 연습'
-      ],
-      sampleQuestions: [
-        'AI가 지식을 대신 설명해 주는 시대에 교실 수업에서 교사가 반드시 해야 할 역할은 무엇이라고 생각합니까?',
-        '수업 시간에 전혀 참여하지 않고 엎드려 자는 학생이 있다면 교사로서 어떤 순서로 다가가겠습니까?',
-        '학생부 멘토링 활동에서 배움이 느린 친구를 도우며 가장 어려웠던 점과 해결 방법을 말씀해 주세요.'
-      ]
-    },
-    military: {
-      id: 'military',
-      title: '사관 · 경찰 · 군 관련 계열 (사관학교·경찰대·군사학과)',
-      badge: '국가관 · 안보관 · 리더십',
-      keywords: ['사관', '경찰', '군사', '국방', '해병', '안보'],
-      summary: '투철한 국가관·안보관·공직 윤리, 위기 상황에서의 결단력, 조직의 명예와 규율을 지키는 리더십을 검증합니다.',
-      points: [
-        '국가관과 안보 현실 인식: 한반도 안보 환경, 사이버·우주 안보 등 변화하는 위협 요인과 정예 장교·경찰의 사명을 명확히 밝히세요.',
-        '공직 윤리와 청렴성: 개인의 이익이나 사적 친분보다 규정과 공익을 우선시하는 도덕적 기준이 흔들림 없어야 합니다.',
-        '집단 리더십과 팔로워십: 체력·규율 훈련이나 학생회·운동부 활동에서 구성원을 이끌고 책임을 완수한 경험을 제시하세요.'
-      ],
-      checklist: [
-        '지원 학교(육·해·공·국간사·경찰대)의 인재상 및 핵심 가치 숙지',
-        '최근 안보·치안 주요 이슈(드론·사이버·마약·스토킹 등) 의견 정리',
-        '압박 꼬리질문에도 흔들리지 않는 단정하고 명확한 두괄식 태도 연습'
-      ],
-      sampleQuestions: [
-        '지휘관의 명령이 현장 상황과 맞지 않거나 부당하다고 판단될 때 장교(또는 경찰관)로서 어떻게 대처하겠습니까?',
-        '현대 안보·치안 환경에서 첨단 과학기술(AI·드론·사이버) 도입이 갖는 기회와 위험 요인을 설명해 보세요.',
-        '공동의 목표를 달성하기 위해 개인의 손해를 감수했던 경험이 있다면 구체적으로 말씀해 주세요.'
-      ]
-    }
-  };
-
-  /* 1. 상단 빠른 준비 일정 5종 카드 딥링크 점프 */
-  function handleQuickJump(target) {
-    if (target === 'schedules') {
-      switchTab('schedules');
-    } else if (target === 'univSearch') {
-      switchTab('reviews');
-      var inp = document.getElementById('reviewSearchInput');
-      if (inp) { inp.focus(); }
-      showToast('대학명 또는 모집단위를 입력해 검색하세요.');
-    } else if (target === 'reviews') {
-      switchTab('reviews');
-    } else if (target === 'practice') {
-      switchTab('practice');
-    } else if (target === 'checklist') {
-      switchTab('guides');
-      setTimeout(function() {
-        var el = document.getElementById('preInterviewChecklistSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    }
-  }
-
-  /* 2. 탭 1: 대학별 · 선배 후기 렌더링 (투트랙: 선화여고 복기 / 제시문 기출 / 경북진학센터 자료집) */
-  function switchReviewSourceMode(mode) {
-    ARCHIVE_STATE.reviewSourceMode = mode || 'school';
-    renderReviewsTab();
-  }
-
-  function togglePassageAnswer(idx) {
-    var el = document.getElementById('passageAnsBox_' + idx);
-    if (!el) return;
-    el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
-  }
-
-  function renderReviewsTab() {
-    var mode = ARCHIVE_STATE.reviewSourceMode || 'school';
-    var schoolList = ARCHIVE_STATE.reviews || [];
-    var passageList = ARCHIVE_STATE.passages || [];
-    var externalList = ARCHIVE_STATE.externalReviews || [];
-
-    var keyword = (document.getElementById('reviewSearchInput').value || '').trim().toLowerCase();
-    var cat = document.getElementById('reviewCategoryFilter').value;
-    var year = document.getElementById('reviewYearFilter').value;
-    var chipBox = document.getElementById('univChipCloud');
-    var box = document.getElementById('reviewListContainer');
-
-    // [트랙 B] 자연계 제시문 구술 기출·모의문제 렌더링
-    if (mode === 'passage') {
-      if (chipBox) chipBox.innerHTML = '';
-      var pFiltered = passageList.filter(function(p) {
-        if (keyword) {
-          var hay = [p.univ, p.track, p.source, p.passage, p.questions, p.keywords].join(' ').toLowerCase();
-          if (hay.indexOf(keyword) === -1) return false;
-        }
-        return true;
-      });
-      if (!pFiltered.length) {
-        box.innerHTML = '<div class="review-card" style="text-align:center;color:var(--muted);">등록된 제시문 면접 문항이 없습니다. 스프레드시트 <code>제시문면접DB</code> 시트에 문항을 추가해 주세요.</div>';
-        return;
-      }
-      box.innerHTML = pFiltered.map(function(p, idx) {
-        return '<article class="review-card">' +
-          '<div class="card-head">' +
-            '<div>' +
-              '<span class="badge badge-cat" style="margin-right:6px;">' + escapeHtml(p.type || '기출문제') + '</span>' +
-              '<strong style="font-size:16.5px;">' + escapeHtml(p.univ) + ' · ' + escapeHtml(p.track) + '</strong>' +
-              '<div style="font-size:12.5px;color:var(--muted);margin-top:3px;">출처: ' + escapeHtml(p.source) + '</div>' +
-            '</div>' +
-            '<button type="button" class="btn-outline btn-sm" onclick="togglePassageAnswer(' + idx + ')">💡 핵심 키워드 · 모범답안 펼치기</button>' +
-          '</div>' +
-          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65;white-space:pre-line;margin-bottom:10px;">' +
-            '<strong>[제시문 요약]</strong>\n' + escapeHtml(p.passage) +
-          '</div>' +
-          '<div class="q-list" style="white-space:pre-line;font-size:14px;font-weight:700;color:#0f172a;">' +
-            escapeHtml(p.questions) +
-          '</div>' +
-          '<div id="passageAnsBox_' + idx + '" style="display:none;margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65;white-space:pre-line;">' +
-            (p.keywords ? '<div style="margin-bottom:6px;color:#b45309;"><strong>🔑 핵심 키워드:</strong> ' + escapeHtml(p.keywords) + '</div>' : '') +
-            '<div><strong>✅ 풀이과정 및 모범답안 요지:</strong>\n' + escapeHtml(p.modelAnswer) + '</div>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-      return;
-    }
-
- // [트랙 C] 경북진학지원센터 전국 자료집 렌더링 (칩 접기 + 30건 페이지네이션 적용)
-    if (mode === 'external') {
-      var extUnivCounts = {};
-      for (var ei = 0; ei < externalList.length; ei++) {
-        var eu = externalList[ei].univ;
-        if (eu) extUnivCounts[eu] = (extUnivCounts[eu] || 0) + 1;
-      }
-      var extUnivNames = Object.keys(extUnivCounts).sort(function(a, b) { return extUnivCounts[b] - extUnivCounts[a]; });
-      if (chipBox) {
-        var visibleChips = ARCHIVE_STATE.showAllExtChips ? extUnivNames : extUnivNames.slice(0, 14);
-        var chipStr = visibleChips.map(function(uName) {
-          var safeU = escapeHtml(uName).replace(/'/g, "\\'");
-          var activeChip = (keyword === uName.toLowerCase()) ? ' style="background:var(--primary);color:#fff;border-color:var(--primary);"' : '';
-          return '<button type="button" class="univ-chip"' + activeChip + ' onclick="document.getElementById(\'reviewSearchInput\').value=\'' + safeU + '\';ARCHIVE_STATE.externalPageSize=30;renderReviewsTab();">' +
-            escapeHtml(uName) + ' (' + extUnivCounts[uName] + ')</button>';
-        }).join('');
-        if (extUnivNames.length > 14) {
-          chipStr += '<button type="button" class="univ-chip" style="background:#f1f5f9;font-weight:800;" onclick="ARCHIVE_STATE.showAllExtChips=!ARCHIVE_STATE.showAllExtChips;renderReviewsTab();">' +
-            (ARCHIVE_STATE.showAllExtChips ? '접기 ▲' : '+ 전체 ' + extUnivNames.length + '개교 보기') + '</button>';
-        }
-        if (keyword) {
-          chipStr += '<button type="button" class="univ-chip" style="background:#fee2e2;color:#991b1b;" onclick="document.getElementById(\'reviewSearchInput\').value=\'\';ARCHIVE_STATE.externalPageSize=30;renderReviewsTab();">필터 초기화 ✕</button>';
-        }
-        chipBox.innerHTML = chipStr;
-      }
-
-      var eFiltered = externalList.filter(function(item) {
-        if (cat && item.category !== cat) return false;
-        if (year && item.year !== year) return false;
-        if (keyword) {
-          var hay = [item.region, item.univ, item.major, item.admissionType, item.qaText, item.advice].join(' ').toLowerCase();
-          if (hay.indexOf(keyword) === -1) return false;
-        }
-        return true;
-      });
-      if (!eFiltered.length) {
-        box.innerHTML = '<div class="review-card" style="text-align:center;color:var(--muted);">조건에 일치하는 외부 자료집 데이터가 없습니다.</div>';
-        return;
-      }
-
-      var pageSize = ARCHIVE_STATE.externalPageSize || 30;
-      var shownList = eFiltered.slice(0, pageSize);
-      var cardsHtml = shownList.map(function(item) {
-        return '<article class="review-card">' +
-          '<div class="card-head">' +
-            '<div>' +
-              (item.region ? '<span class="badge" style="margin-right:6px;">' + escapeHtml(item.region) + '</span>' : '') +
-              '<strong style="font-size:16.5px;color:var(--primary);">' + escapeHtml(item.univ) + '</strong>' +
-              '<span style="font-weight:700;margin-left:8px;">' + escapeHtml(item.major) + '</span>' +
-              '<div style="font-size:13px;color:var(--muted);margin-top:3px;">' +
-                escapeHtml(item.year) + '학년도 · ' + escapeHtml(item.admissionType) +
-                (item.metaInfo ? ' · ' + escapeHtml(item.metaInfo) : '') + ' · 경북진학지원센터 자료집</div>' +
-            '</div>' +
-            '<span class="badge badge-cat">' + escapeHtml(item.category || '학생부') + '</span>' +
-          '</div>' +
-          (item.procedure ? '<div style="font-size:12.5px;color:#475569;background:#f8fafc;padding:8px 10px;border-radius:8px;margin-bottom:8px;white-space:pre-line;"><strong>진행절차·유의사항:</strong> ' + escapeHtml(item.procedure) + '</div>' : '') +
-          '<div class="q-list" style="white-space:pre-line;font-size:13.5px;line-height:1.6;">' + escapeHtml(item.qaText) + '</div>' +
-          (item.advice ? '<div class="advice-box" style="white-space:pre-line;"><strong>후배 당부 팁:</strong> ' + escapeHtml(item.advice) + '</div>' : '') +
-        '</article>';
-      }).join('');
-
-      if (eFiltered.length > pageSize) {
-        cardsHtml += '<div style="text-align:center;margin-top:12px;">' +
-          '<button type="button" class="btn-outline" onclick="ARCHIVE_STATE.externalPageSize+=30;renderReviewsTab();">' +
-          '더 보기 (' + shownList.length + ' / ' + eFiltered.length + '건) ▼</button></div>';
-      }
-      box.innerHTML = cardsHtml;
-      return;
-    }
-
-    // [트랙 A] 기본: 선화여고 졸업생 복기 렌더링
-    var univCounts = {};
-    for (var i = 0; i < schoolList.length; i++) {
-      var u = schoolList[i].univ;
-      if (u) univCounts[u] = (univCounts[u] || 0) + 1;
-    }
-    var univNames = Object.keys(univCounts).sort(function(a, b) {
-      return univCounts[b] - univCounts[a];
-    });
-    var chipHtml = '';
-    for (var c = 0; c < univNames.length; c++) {
-      var uName = univNames[c];
-      chipHtml += '<button type="button" class="univ-chip" onclick="openUnivHub(\'' + escapeHtml(uName).replace(/'/g, "\\'") + '\')">' +
-        escapeHtml(uName) + ' (' + univCounts[uName] + ')</button>';
-    }
-    if (chipBox) chipBox.innerHTML = chipHtml;
-
-    var filtered = [];
-    for (var j = 0; j < schoolList.length; j++) {
-      var r = schoolList[j];
-      if (cat && r.category !== cat) continue;
-      if (year && r.year !== year) continue;
-      if (keyword) {
-        var hay = [r.univ, r.major, r.admissionType, r.detailType, r.q1, r.q2, r.q3, r.advice].join(' ').toLowerCase();
-        if (hay.indexOf(keyword) === -1) continue;
-      }
-      filtered.push(r);
-    }
-
-    if (!filtered.length) {
-      box.innerHTML = '<div class="review-card" style="text-align:center;color:var(--muted);">조건에 일치하는 면접 복기 데이터가 없습니다.</div>';
-      return;
-    }
-
-    var html = '';
-    for (var k = 0; k < filtered.length; k++) {
-      var item = filtered[k];
-      var safeUniv = escapeHtml(item.univ).replace(/'/g, "\\'");
-      html += '<article class="review-card">';
-      html += '  <div class="card-head">';
-      html += '    <div>';
-      html += '      <button type="button" class="univ-link-btn" onclick="openUnivHub(\'' + safeUniv + '\')">' + escapeHtml(item.univ) + '</button>';
-      html += '      <span style="font-weight:700;margin-left:8px;">' + escapeHtml(item.major) + '</span>';
-      html += '      <div style="font-size:13px;color:var(--muted);margin-top:3px;">' +
-                     escapeHtml(item.year) + '학년도 · ' + escapeHtml(item.admissionType) +
-                     (item.detailType ? ' (' + escapeHtml(item.detailType) + ')' : '') +
-                     ' · ' + escapeHtml(item.studentName) + ' 선배</div>';
-      html += '    </div>';
-      html += '    <div style="display:flex;gap:6px;flex-wrap:wrap;">';
-      html += '      <span class="badge badge-cat">' + escapeHtml(item.category || '학생부') + '</span>';
-      if (item.result) {
-        html += '    <span class="badge badge-pass">' + escapeHtml(item.result) + '</span>';
-      }
-      html += '    </div>';
-      html += '  </div>';
-
-      html += '  <div class="q-list">';
-      if (item.q1) html += '<div class="q-item">Q1. ' + escapeHtml(item.q1) + '</div>';
-      if (item.q2) html += '<div class="q-item">Q2. ' + escapeHtml(item.q2) + '</div>';
-      if (item.q3) html += '<div class="q-item">Q3. ' + escapeHtml(item.q3) + '</div>';
-      html += '  </div>';
-
-      if (item.answerSummary) {
-        html += '<div style="font-size:13.5px;margin-top:8px;"><strong>답변 요지:</strong> ' + escapeHtml(item.answerSummary) + '</div>';
-      }
-      if (item.advice || item.atmosphere) {
-        html += '<div class="advice-box"><strong>면접 분위기 · 후배 조언:</strong> ' +
-          escapeHtml([item.atmosphere, item.advice].filter(Boolean).join(' / ')) + '</div>';
-      }
-      html += '</article>';
-    }
-    box.innerHTML = html;
-  }
-
-  /* 3. 탭 2: 면접 일정 (D-Day) 렌더링 */
-  function renderSchedulesTab() {
-    var keyword = (document.getElementById('scheduleSearchInput').value || '').trim().toLowerCase();
-    var cat = document.getElementById('scheduleCategoryFilter').value;
-    var upcomingOnly = document.getElementById('scheduleUpcomingOnly').checked;
-
-    var list = [];
-    for (var i = 0; i < ARCHIVE_STATE.schedules.length; i++) {
-      var s = ARCHIVE_STATE.schedules[i];
-      if (cat && s.category !== cat) continue;
-      if (upcomingOnly && (s.dDay === null || s.dDay < 0)) continue;
-      if (keyword) {
-        var hay = [s.univ, s.major, s.admissionType, s.detailType, s.note].join(' ').toLowerCase();
-        if (hay.indexOf(keyword) === -1) continue;
-      }
-      list.push(s);
-    }
-
-    var wrap = document.getElementById('scheduleTableContainer');
-    if (!list.length) {
-      wrap.innerHTML = '<div style="padding:36px;text-align:center;color:var(--muted);">등록된 면접 일정이 없습니다.</div>';
-      return;
-    }
-
-    var html = '<table class="data-table"><thead><tr>' +
-      '<th>D-Day</th><th>면접일자</th><th>대학명</th><th>모집단위</th><th>전형</th><th>면접유형</th><th>비고(유의사항)</th>' +
-      (ARCHIVE_STATE.isTeacher ? '<th>관리</th>' : '') +
-      '</tr></thead><tbody>';
-
-    for (var j = 0; j < list.length; j++) {
-      var row = list[j];
-      var dBadge = '-';
-      if (row.dDay !== null) {
-        if (row.dDay === 0) dBadge = '<span class="badge" style="background:#fef3c7;color:#92400e;">D-DAY</span>';
-        else if (row.dDay > 0) dBadge = '<span class="badge badge-cat">D-' + row.dDay + '</span>';
-        else dBadge = '<span class="badge">종료</span>';
-      }
-      var safeUniv = escapeHtml(row.univ).replace(/'/g, "\\'");
-      html += '<tr>';
-      html += '<td>' + dBadge + '</td>';
-      html += '<td style="white-space:nowrap;font-weight:600;">' + escapeHtml(row.interviewDate) + '</td>';
-      html += '<td><button type="button" class="univ-link-btn" style="font-size:14px;" onclick="openUnivHub(\'' + safeUniv + '\')">' + escapeHtml(row.univ) + '</button></td>';
-      html += '<td>' + escapeHtml(row.major) + '</td>';
-      html += '<td>' + escapeHtml(row.admissionType) + (row.detailType ? ' · ' + escapeHtml(row.detailType) : '') + '</td>';
-      html += '<td><span class="badge">' + escapeHtml(row.category) + '</span></td>';
-      html += '<td>' + escapeHtml(row.note) + '</td>';
-
-      if (ARCHIVE_STATE.isTeacher) {
-        if (ARCHIVE_STATE.pendingDeleteId === row.id) {
-          html += '<td style="white-space:nowrap;"><button type="button" class="btn-danger-confirm" onclick="confirmDeleteSchedule(\'' + escapeHtml(row.id) + '\')">삭제 확정</button> ' +
-            '<button type="button" class="btn-outline btn-sm" style="padding:3px 7px;font-size:12px;" onclick="requestDeleteSchedule(\'\')">취소</button></td>';
-        } else {
-          html += '<td><button type="button" class="btn-danger-sm" onclick="requestDeleteSchedule(\'' + escapeHtml(row.id) + '\')">삭제</button></td>';
-        }
-      }
-      html += '</tr>';
-    }
-    html += '</tbody></table>';
-    wrap.innerHTML = html;
-  }
-
-  /* 4. 탭 3: 유형별 · 계열별 가이드 (4대 계열 카드 + 면접 전 점검표) */
-  function renderGuidesTab() {
-    var trackKeys = ['medical', 'nursing', 'education', 'military'];
-    var html = '<h3 style="margin:0 0 12px;font-size:18px;">4대 특수·전문 계열 심층 면접 가이드</h3>';
-    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:26px;">';
-
-    for (var i = 0; i < trackKeys.length; i++) {
-      var t = TRACK_GUIDE_DATA[trackKeys[i]];
-      html += '<div class="review-card" style="display:flex;flex-direction:column;justify-content:space-between;">';
-      html += '  <div>';
-      html += '    <span class="badge badge-cat" style="margin-bottom:8px;">' + escapeHtml(t.badge) + '</span>';
-      html += '    <h4 style="margin:4px 0 8px;font-size:16px;">' + escapeHtml(t.title) + '</h4>';
-      html += '    <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">' + escapeHtml(t.summary) + '</p>';
-      html += '  </div>';
-      html += '  <button type="button" class="btn-primary btn-sm" onclick="openTrackDetail(\'' + t.id + '\')">가이드 보기 →</button>';
-      html += '</div>';
-    }
-    html += '</div>';
-
-    // 면접 유형별 핵심 전략
-    html += '<h3 style="margin:0 0 12px;font-size:18px;">면접 유형별 핵심 답변 구조</h3>';
-    html += '<div class="track-split">';
-    html += '  <div class="panel-box"><strong>① 학생부(서류) 기반 면접</strong><p style="font-size:13.5px;margin:8px 0 0;">활동 동기(15초) → 탐구 과정·역할(30초) → 배우고 성장한 점·진로 연계(15초)의 1분 두괄식 프레임으로 답변하세요.</p></div>';
-    html += '  <div class="panel-box"><strong>② 제시문 · 교과 · MMI 면접</strong><p style="font-size:13.5px;margin:8px 0 0;">결론(입장) 먼저 선언 → 제시문 근거 인용(2가지) → 반론 고려 및 보완책 순서로 논리적 일관성을 유지하세요.</p></div>';
-    html += '</div>';
-
-    // STEP 5 딥링크 목적지: 면접 전 최종 점검표
-    html += '<div id="preInterviewChecklistSection" class="review-card" style="border-left:4px solid var(--accent);">';
-    html += '  <h3 style="margin:0 0 10px;font-size:17px;">면접 전날 · 당일 최종 점검표 (STEP 5)</h3>';
-    html += '  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;">';
-    html += '    <li><strong>블라인드 규정 준수:</strong> 교복 착용 금지 여부 확인, 답변 중 출신 고교명(선화여고)·부모 직업·실명 언급 절대 금지</li>';
-    html += '    <li><strong>수험표·신분증 지참:</strong> 고사장 입실 마감 시간 30분 전 도착 및 전자기기(스마트워치 포함) 전원 차단 제출</li>';
-    html += '    <li><strong>생기부 핵심 키워드 5개:</strong> 1·2·3학년 창체·세특 중 가장 자신 있는 탐구 5가지를 40초 요약 카드로 정리</li>';
-    html += '  </ul>';
-    html += '</div>';
-
-    document.getElementById('tab-guides').innerHTML = html;
-  }
-
-  /* 5. 드릴다운 뷰 1: 4대 계열 상세 뷰 (좌측 핵심 포인트 + 우측 해당 대학 칩 + 하단 자주 나오는 질문·즐겨찾기·복사) */
-  function openTrackDetail(trackId) {
-    var t = TRACK_GUIDE_DATA[trackId] || TRACK_GUIDE_DATA.medical;
-    ARCHIVE_STATE.selectedTrack = t.id;
-
-    // 관련 대학 자동 추출 (일정DB + 복기DB 키워드 매칭)
-    var matchedUnivs = {};
-    var allSources = ARCHIVE_STATE.reviews.concat(ARCHIVE_STATE.schedules);
-    for (var i = 0; i < allSources.length; i++) {
-      var item = allSources[i];
-      var targetText = (item.univ + ' ' + item.major + ' ' + item.category).toLowerCase();
-      for (var k = 0; k < t.keywords.length; k++) {
-        if (targetText.indexOf(t.keywords[k]) !== -1 && item.univ) {
-          matchedUnivs[item.univ] = true;
-          break;
-        }
-      }
-    }
-    var univList = Object.keys(matchedUnivs).sort();
-
-    var html = '<div class="drill-header">';
-    html += '  <div><span class="badge badge-cat">' + escapeHtml(t.badge) + '</span><h2 style="margin:6px 0 0;font-size:21px;">' + escapeHtml(t.title) + '</h2></div>';
-    html += '  <button type="button" class="btn-outline btn-sm" onclick="switchTab(\'guides\')">← 계열 목록으로 돌아가기</button>';
-    html += '</div>';
-
-    html += '<div class="track-split">';
-    // 좌측: 계열 핵심 포인트 & 점검표
-    html += '  <div class="panel-box">';
-    html += '    <h4 style="margin:0 0 10px;color:var(--primary);">계열 핵심 평가 포인트</h4>';
-    html += '    <ul style="margin:0 0 14px;padding-left:18px;font-size:14px;">';
-    for (var p = 0; p < t.points.length; p++) {
-      html += '    <li style="margin-bottom:8px;">' + escapeHtml(t.points[p]) + '</li>';
-    }
-    html += '    </ul>';
-    html += '    <h4 style="margin:0 0 8px;color:var(--accent);">지원자 필수 점검표</h4>';
-    html += '    <ul style="margin:0;padding-left:18px;font-size:13.5px;">';
-    for (var c = 0; c < t.checklist.length; c++) {
-      html += '    <li style="margin-bottom:5px;">✔ ' + escapeHtml(t.checklist[c]) + '</li>';
-    }
-    html += '    </ul>';
-    html += '  </div>';
-
-    // 우측: 면접이 있는 대학 자동 필터링 칩
-    html += '  <div class="panel-box">';
-    html += '    <h4 style="margin:0 0 8px;">관련 면접 일정 · 복기 보유 대학 (' + univList.length + '개교)</h4>';
-    html += '    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">대학을 클릭하면 해당 대학 전용 허브(일정·선배 복기·기출)로 바로 이동합니다.</p>';
-    if (univList.length) {
-      html += '  <div class="univ-chip-cloud">';
-      for (var u = 0; u < univList.length; u++) {
-        var safeU = escapeHtml(univList[u]).replace(/'/g, "\\'");
-        html += '  <button type="button" class="univ-chip" onclick="openUnivHub(\'' + safeU + '\')">' + escapeHtml(univList[u]) + ' →</button>';
-      }
-      html += '  </div>';
-    } else {
-      html += '  <div style="font-size:13.5px;color:var(--muted);padding:16px;background:#fff;border-radius:8px;">현재 DB에 등록된 해당 계열 대학 데이터가 아직 없습니다. 전체 후기 탭에서 대학명을 검색해 보세요.</div>';
-    }
-    html += '  </div>';
-    html += '</div>';
-
-    // 하단: 자주 나오는 질문 카드 + 즐겨찾기 + 복사
-    html += '<h4 style="margin:0 0 10px;font-size:16px;">자주 출제되는 핵심 연습 질문</h4>';
-    for (var q = 0; q < t.sampleQuestions.length; q++) {
-      var qText = t.sampleQuestions[q];
-      var isFav = ARCHIVE_STATE.favorites.indexOf(qText) !== -1;
-      var safeQ = escapeHtml(qText).replace(/'/g, "\\'");
-      html += '<div class="freq-q-card">';
-      html += '  <div style="font-weight:700;font-size:14.5px;margin-bottom:10px;">Q' + (q + 1) + '. ' + escapeHtml(qText) + '</div>';
-      html += '  <div style="display:flex;gap:8px;">';
-      html += '    <button type="button" class="btn-outline btn-sm" onclick="toggleFavoriteQuestion(\'' + safeQ + '\', \'' + t.id + '\')">' + (isFav ? '★ 즐겨찾기됨' : '☆ 즐겨찾기') + '</button>';
-      html += '    <button type="button" class="btn-outline btn-sm" onclick="copyQuestionText(\'' + safeQ + '\')">질문 복사</button>';
-      html += '  </div>';
-      html += '</div>';
-    }
-
-    var viewEl = document.getElementById('viewTrackDetail');
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var x = 0; x < panels.length; x++) panels[x].classList.add('hidden');
-    document.getElementById('viewUnivHub').classList.add('hidden');
-    viewEl.innerHTML = html;
-    viewEl.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function toggleFavoriteQuestion(qText, trackId) {
-    var idx = ARCHIVE_STATE.favorites.indexOf(qText);
-    if (idx === -1) {
-      ARCHIVE_STATE.favorites.push(qText);
-      showToast('즐겨찾기에 추가되었습니다.');
-    } else {
-      ARCHIVE_STATE.favorites.splice(idx, 1);
-      showToast('즐겨찾기에서 해제되었습니다.');
-    }
-    try {
-      localStorage.setItem('sh_interview_favs', JSON.stringify(ARCHIVE_STATE.favorites));
-    } catch (e) {}
-    if (trackId) openTrackDetail(trackId);
-  }
-
-  function copyQuestionText(qText) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(qText).then(function() {
-        showToast('질문이 클립보드에 복사되었습니다.');
-      });
-    }
-  }
-
-  /* 6. 드릴다운 뷰 2: 대학 전용 허브 페이지 (일정 + 선배 복기 + '이 대학 질문으로 연습 →' 연동) */
-  function openUnivHub(univName) {
-    ARCHIVE_STATE.selectedUniv = univName;
-    var uSchedules = [];
-    for (var i = 0; i < ARCHIVE_STATE.schedules.length; i++) {
-      if (ARCHIVE_STATE.schedules[i].univ === univName) uSchedules.push(ARCHIVE_STATE.schedules[i]);
-    }
-    var uReviews = [];
-    for (var j = 0; j < ARCHIVE_STATE.reviews.length; j++) {
-      if (ARCHIVE_STATE.reviews[j].univ === univName) uReviews.push(ARCHIVE_STATE.reviews[j]);
-    }
-
-    var safeUniv = escapeHtml(univName).replace(/'/g, "\\'");
-    var admissionsSearchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(univName + ' 입학처 선행학습영향평가보고서');
-
-    var html = '<div class="drill-header">';
-    html += '  <div>';
-    html += '    <span class="badge badge-cat">대학 전용 면접 허브</span>';
-    html += '    <h2 style="margin:6px 0 0;font-size:22px;">' + escapeHtml(univName) + '</h2>';
-    html += '  </div>';
-    html += '  <div class="exclude-on-print" style="display:flex;gap:8px;flex-wrap:wrap;">';
-    html += '    <a href="' + admissionsSearchUrl + '" target="_blank" rel="noopener" class="btn-outline btn-sm" style="text-decoration:none;">입학처 · 기출 검색 ↗</a>';
-    html += '    <button type="button" class="btn-outline btn-sm" onclick="window.print()">인쇄하기</button>';
-    html += '    <button type="button" class="btn-primary btn-sm" onclick="startPracticeForUniv(\'' + safeUniv + '\')">이 대학 질문으로 연습 →</button>';
-    html += '    <button type="button" class="btn-ghost btn-sm" onclick="switchTab(\'reviews\')">← 목록으로</button>';
-    html += '  </div>';
-    html += '</div>';
-
-    // 섹션 A: 수시 면접 일정 표
-    html += '<h3 style="font-size:16px;margin:0 0 10px;">1. 등록된 면접 일정 (' + uSchedules.length + '건)</h3>';
-    if (uSchedules.length) {
-      html += '<div class="table-wrap" style="margin-bottom:22px;"><table class="data-table"><thead><tr><th>D-Day</th><th>면접일자</th><th>모집단위</th><th>전형</th><th>유형</th><th>유의사항</th></tr></thead><tbody>';
-      for (var s = 0; s < uSchedules.length; s++) {
-        var sc = uSchedules[s];
-        var dTxt = sc.dDay === null ? '-' : (sc.dDay === 0 ? 'D-DAY' : (sc.dDay > 0 ? 'D-' + sc.dDay : '종료'));
-        html += '<tr><td><strong>' + dTxt + '</strong></td><td>' + escapeHtml(sc.interviewDate) + '</td><td>' + escapeHtml(sc.major) + '</td><td>' + escapeHtml(sc.admissionType) + '</td><td>' + escapeHtml(sc.category) + '</td><td>' + escapeHtml(sc.note) + '</td></tr>';
-      }
-      html += '</tbody></table></div>';
-    } else {
-      html += '<div class="panel-box" style="margin-bottom:22px;font-size:13.5px;color:var(--muted);">이 대학의 등록된 면접 일정이 없습니다.</div>';
-    }
-
-    // 섹션 B: 선화여고 선배 면접 복기 및 기출 질문
-    html += '<h3 style="font-size:16px;margin:0 0 10px;">2. 선화여고 선배 면접 복기 및 기출 질문 (' + uReviews.length + '건)</h3>';
-    if (uReviews.length) {
-      html += '<div class="card-list">';
-      for (var r = 0; r < uReviews.length; r++) {
-        var rv = uReviews[r];
-        html += '<div class="panel-box">';
-        html += '  <div style="display:flex;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">';
-        html += '    <strong>' + escapeHtml(rv.year) + '학년도 · ' + escapeHtml(rv.major) + ' (' + escapeHtml(rv.admissionType) + ')</strong>';
-        html += '    <span class="badge badge-cat">' + escapeHtml(rv.category) + '</span>';
-        html += '  </div>';
-        if (rv.q1) html += '<div class="q-item">Q1. ' + escapeHtml(rv.q1) + '</div>';
-        if (rv.q2) html += '<div class="q-item">Q2. ' + escapeHtml(rv.q2) + '</div>';
-        if (rv.q3) html += '<div class="q-item">Q3. ' + escapeHtml(rv.q3) + '</div>';
-        if (rv.advice) html += '<div class="advice-box"><strong>후배 조언:</strong> ' + escapeHtml(rv.advice) + '</div>';
-        html += '</div>';
-      }
-      html += '</div>';
-    } else {
-      html += '<div class="panel-box" style="font-size:13.5px;color:var(--muted);">아직 등록된 선배 면접 복기가 없습니다.</div>';
-    }
-
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var x = 0; x < panels.length; x++) panels[x].classList.add('hidden');
-    document.getElementById('viewTrackDetail').classList.add('hidden');
-    var hubEl = document.getElementById('viewUnivHub');
-    hubEl.innerHTML = html;
-    hubEl.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  /* 7. '이 대학 질문으로 연습 →' 클릭 시 실전 연습실 탭으로 이동하며 대학 자동 세팅 */
-  function startPracticeForUniv(univName) {
-    ARCHIVE_STATE.practiceUnivFilter = univName;
-    ARCHIVE_STATE.practiceCategoryFilter = '';
-    switchTab('practice');
-    showToast(univName + ' 기출 질문으로 실전 연습실이 세팅되었습니다.');
-  }
-
- /* 8. 탭 4: 실전 연습실 (영석고 스타일 4대 모드: 질문뽑기·내학생부질문생성·내질문모음·점검표) */
-  var COMMON_INTERVIEW_QUESTIONS = [
-    { type: '공통 질문', univ: '공통', major: '전 계열', year: '필수', question: '우리 대학과 해당 학과에 지원하게 된 구체적인 동기와 입학 후 학업 계획을 말씀해 주세요.', advice: '지원동기(15초) → 고교 탐색 노력(30초) → 대학 교육과정 연계(15초) 순서로 답변하세요.' },
-    { type: '공통 질문', univ: '공통', major: '전 계열', year: '필수', question: '고등학교 3년 동안 가장 의미 있었던 탐구 활동 하나와 그 과정에서 겪은 어려움을 어떻게 극복했는지 말해 보세요.', advice: '단순 결과 나열보다 문제 발생 원인과 해결 과정에서의 본인 역할을 강조하세요.' },
-    { type: '공통 질문', univ: '공통', major: '전 계열', year: '필수', question: '공동체(학급·동아리·모둠활동)에서 의견 충돌이나 갈등이 발생했을 때 본인이 취한 행동과 결과를 설명해 주세요.', advice: '경청 → 공정한 기준 제시 → 합의 도출의 구체적 장면을 한 가지 제시하세요.' },
-    { type: '공통 질문', univ: '공통', major: '전 계열', year: '필수', question: '본인의 학습법에서 가장 큰 장점과 보완해야 할 단점은 무엇이며, 대학 진학 후 어떻게 개선할 계획인가요?', advice: '단점을 솔직히 인정하되 현재 실천 중인 구체적 보완 방안을 함께 제시하세요.' },
-    { type: '공통 질문', univ: '공통', major: '전 계열', year: '필수', question: '마지막으로 면접관에게 꼭 하고 싶은 말이나 못다 한 이야기가 있다면 30초 내로 말씀해 주세요.', advice: '생기부 핵심 키워드와 전공 열정을 한 문장으로 압축해 마무리하세요.' }
-  ];
-
-  function renderPracticeTab() {
-    var mode = ARCHIVE_STATE.practiceMode || 'draw';
-    var favCount = (ARCHIVE_STATE.favorites || []).length;
-    var checkState = loadPracticeChecklistState();
-    var checkedCount = Object.keys(checkState).filter(function(k) { return checkState[k]; }).length;
-
-    var html = '<div style="margin-bottom:16px;">';
-    html += '  <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:4px;">실전 연습</div>';
-    html += '  <h2 style="margin:0 0 4px;font-size:22px;font-weight:800;">연습실</h2>';
-    html += '  <p style="margin:0;font-size:14px;color:var(--muted);">질문을 고르고, 시간을 재며 소리 내어 답하고, 막힌 질문은 모아 다시 연습하세요.</p>';
-    html += '</div>';
-
-    // 상단 4개 서브 모드 카드
-    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:20px;">';
-    html += renderPracticeModeBtn('draw', '💬', '질문 뽑아 답하기', '질문을 뽑아 시간 재며 답해요', mode === 'draw');
-    html += renderPracticeModeBtn('saenggibu', '📝', '내 학생부로 질문 만들기', '내 활동으로 예상 질문 만들기', mode === 'saenggibu');
-    html += renderPracticeModeBtn('saved', '★', '내 질문 모음 <span class="badge badge-cat" style="margin-left:4px;">' + favCount + '</span>', '★ 표시한 질문 다시 보기', mode === 'saved');
-    html += renderPracticeModeBtn('checklist', '✔', '면접 전 점검표 <span style="font-size:12px;color:var(--muted);">(' + checkedCount + '/12)</span>', 'D-7부터 당일까지 확인할 것', mode === 'checklist');
-    html += '</div>';
-
-    html += '<div id="practiceSubContent"></div>';
-    document.getElementById('tab-practice').innerHTML = html;
-
-    if (mode === 'draw') renderPracticeDrawView();
-    else if (mode === 'saenggibu') renderPracticeSaenggibuView();
-    else if (mode === 'saved') renderPracticeSavedView();
-    else if (mode === 'checklist') renderPracticeChecklistView();
-  }
-
-  function renderPracticeModeBtn(id, icon, titleHtml, sub, active) {
-    var borderStyle = active ? 'border:2px solid var(--primary);background:#fffaf5;' : 'border:1px solid var(--border);background:#fff;';
-    return '<button type="button" onclick="switchPracticeMode(\'' + id + '\')" style="' + borderStyle + 'border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;">' +
-      '<span style="font-size:18px;background:#fff7ed;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + icon + '</span>' +
-      '<div><div style="font-size:14.5px;font-weight:800;color:var(--text);">' + titleHtml + '</div>' +
-      '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">' + sub + '</div></div></button>';
-  }
-
-  function switchPracticeMode(mode) {
-    ARCHIVE_STATE.practiceMode = mode;
-    renderPracticeTab();
-  }
-
-  /* 서브뷰 1: 질문 뽑아 답하기 (좌측 질문·답변구조 + 우측 타이머) */
-  function renderPracticeDrawView() {
-    var univSet = {};
-    for (var i = 0; i < ARCHIVE_STATE.reviews.length; i++) {
-      if (ARCHIVE_STATE.reviews[i].univ) univSet[ARCHIVE_STATE.reviews[i].univ] = true;
-    }
-    var univList = Object.keys(univSet).sort();
-    var univOpts = '<option value="">모든 대학</option>';
-    for (var u = 0; u < univList.length; u++) {
-      var sel = (ARCHIVE_STATE.practiceUnivFilter === univList[u]) ? ' selected' : '';
-      univOpts += '<option value="' + escapeHtml(univList[u]) + '"' + sel + '>' + escapeHtml(univList[u]) + '</option>';
-    }
-
-    var qCat = ARCHIVE_STATE.practiceCategoryFilter || '';
-    var kw = ARCHIVE_STATE.practiceKeywordFilter || '';
-
-    var html = '<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;">';
-
-    // 좌측 카드
-    html += '<div class="review-card">';
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:10px;"><span class="badge badge-cat" style="margin-right:6px;">1</span>어떤 질문으로 연습할까요?</div>';
-    html += '  <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:18px;">';
-    html += '    <select id="pracCatSel" class="form-select" onchange="updatePracticePool()">';
-    html += '      <option value=""' + (qCat === '' ? ' selected' : '') + '>전체 질문</option>';
-    html += '      <option value="공통"' + (qCat === '공통' ? ' selected' : '') + '>공통 질문 (지원동기·장단점 등)</option>';
-    html += '      <option value="학생부"' + (qCat === '학생부' ? ' selected' : '') + '>학생부 기반 면접 기출</option>';
-    html += '      <option value="교과"' + (qCat === '교과' ? ' selected' : '') + '>교과 면접 기출</option>';
-    html += '      <option value="후기"' + (qCat === '후기' ? ' selected' : '') + '>선배 후기에서 나온 질문</option>';
-    html += '      <option value="즐겨찾기"' + (qCat === '즐겨찾기' ? ' selected' : '') + '>내 질문 모음 (★)</option>';
-    html += '    </select>';
-    html += '    <select id="pracUnivSel" class="form-select" onchange="updatePracticePool()">' + univOpts + '</select>';
-    html += '    <input type="text" id="pracKwInput" class="form-input" value="' + escapeHtml(kw) + '" placeholder="학과·키워드 (선택)" oninput="updatePracticePool()">';
-    html += '  </div>';
-
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:10px;"><span class="badge badge-cat" style="margin-right:6px;">2</span>질문을 읽고 소리 내어 답하세요</div>';
-    html += '  <div id="practiceQuestionBox" style="background:#fffaf5;border:1px solid #fed7aa;border-radius:14px;padding:18px;margin-bottom:18px;"></div>';
-
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:10px;"><span class="badge badge-cat" style="margin-right:6px;">3</span>답변은 이 순서로</div>';
-    html += '  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">';
-    html += '    <div class="panel-box" style="padding:10px;"><strong style="color:var(--primary);font-size:12.5px;">① 결론 먼저</strong><div style="font-size:12px;color:var(--muted);margin-top:3px;">답을 한 문장으로</div></div>';
-    html += '    <div class="panel-box" style="padding:10px;"><strong style="color:var(--primary);font-size:12.5px;">② 근거·경험</strong><div style="font-size:12px;color:var(--muted);margin-top:3px;">학생부 속 장면 하나</div></div>';
-    html += '    <div class="panel-box" style="padding:10px;"><strong style="color:var(--primary);font-size:12.5px;">③ 배운 점</strong><div style="font-size:12px;color:var(--muted);margin-top:3px;">생각·행동의 변화</div></div>';
-    html += '    <div class="panel-box" style="padding:10px;"><strong style="color:var(--primary);font-size:12.5px;">④ 연결</strong><div style="font-size:12px;color:var(--muted);margin-top:3px;">전공·앞으로의 계획</div></div>';
-    html += '  </div>';
-    html += '</div>';
-
-    // 우측 타이머 카드
-    html += '<div class="review-card" style="text-align:center;">';
-    html += '  <div style="text-align:left;font-size:13px;font-weight:800;color:var(--primary);margin-bottom:6px;">타이머</div>';
-    html += '  <div id="practiceTimerDisplay" class="timer-display" style="font-size:48px;margin:10px 0;">01:00</div>';
-    html += '  <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">';
-    html += '    <button type="button" class="btn-outline btn-sm" onclick="changeTimerPreset(30)">30초</button>';
-    html += '    <button type="button" class="btn-outline btn-sm" onclick="changeTimerPreset(60)">1분</button>';
-    html += '    <button type="button" class="btn-outline btn-sm" onclick="changeTimerPreset(90)">1분 30초</button>';
-    html += '    <button type="button" class="btn-outline btn-sm" onclick="changeTimerPreset(120)">2분</button>';
-    html += '  </div>';
-    html += '  <div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px;">';
-    html += '    <button type="button" class="btn-primary" style="flex:1;" onclick="startPracticeTimer()">시작</button>';
-    html += '    <button type="button" class="btn-outline" style="flex:1;" onclick="pausePracticeTimer()">멈춤</button>';
-    html += '    <button type="button" class="btn-outline" onclick="resetPracticeTimer()">↺</button>';
-    html += '  </div>';
-    html += '  <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);justify-content:center;margin-bottom:12px;cursor:pointer;">';
-    html += '    <input type="checkbox" id="autoStartTimerChk" ' + (ARCHIVE_STATE.autoStartTimer ? 'checked' : '') + ' onchange="ARCHIVE_STATE.autoStartTimer=this.checked"> 질문을 뽑으면 바로 시작';
-    html += '  </label>';
-    html += '  <div style="text-align:left;font-size:12.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);padding-top:10px;">';
-    html += '    학생부·교과 면접 답변은 보통 <strong>1분 안팎</strong>이에요.<br>제시문·MMI는 대학이 정한 시간에 맞춰 연습하세요.<br>휴대폰으로 녹음해 다시 들으면 말버릇이 보여요.';
-    html += '  </div>';
-    html += '</div>';
-
-    html += '</div>';
-    document.getElementById('practiceSubContent').innerHTML = html;
-
-    if (!ARCHIVE_STATE.timerSeconds) ARCHIVE_STATE.timerSeconds = 60;
-    ARCHIVE_STATE.timerRemaining = ARCHIVE_STATE.timerSeconds;
-    updateTimerText();
-    updatePracticePool();
-  }
-
-  function updatePracticePool() {
-    var cEl = document.getElementById('pracCatSel');
-    var uEl = document.getElementById('pracUnivSel');
-    var kEl = document.getElementById('pracKwInput');
-    if (!cEl) return;
-
-    var cVal = cEl.value;
-    var uVal = uEl.value;
-    var kVal = (kEl.value || '').trim().toLowerCase();
-    ARCHIVE_STATE.practiceCategoryFilter = cVal;
-    ARCHIVE_STATE.practiceUnivFilter = uVal;
-    ARCHIVE_STATE.practiceKeywordFilter = kVal;
-
-    var pool = [];
-    if (cVal === '즐겨찾기') {
-      var favs = ARCHIVE_STATE.favorites || [];
-      for (var f = 0; f < favs.length; f++) {
-        pool.push({ univ: '내 질문 모음', major: '즐겨찾기', year: '★', category: '저장질문', question: favs[f], advice: '' });
-      }
-    } else {
-      if (!cVal || cVal === '공통') {
-        for (var m = 0; m < COMMON_INTERVIEW_QUESTIONS.length; m++) {
-          pool.push(COMMON_INTERVIEW_QUESTIONS[m]);
-        }
-      }
-      if (cVal !== '공통') {
-        for (var i = 0; i < ARCHIVE_STATE.reviews.length; i++) {
-          var r = ARCHIVE_STATE.reviews[i];
-          if (uVal && r.univ !== uVal) continue;
-          if (cVal === '학생부' && r.category !== '학생부') continue;
-          if (cVal === '교과' && r.category !== '교과') continue;
-          var qs = [r.q1, r.q2, r.q3];
-          for (var q = 0; q < qs.length; q++) {
-            if (qs[q]) {
-              pool.push({
-                univ: r.univ,
-                major: r.major,
-                year: r.year,
-                category: r.category || '후기',
-                question: qs[q],
-                advice: r.advice
-              });
-            }
-          }
-        }
-      }
-    }
-
-    if (kVal) {
-      pool = pool.filter(function(item) {
-        return (item.univ + ' ' + item.major + ' ' + item.question).toLowerCase().indexOf(kVal) !== -1;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById('randomQuestionText').textContent = picked;
       });
     }
 
-    ARCHIVE_STATE.practicePool = pool;
-    ARCHIVE_STATE.practiceIndex = 0;
-    renderCurrentPracticeQuestion();
-  }
-
-  function nextRandomPracticeQuestion() {
-    var pool = ARCHIVE_STATE.practicePool;
-    if (!pool.length) return;
-    ARCHIVE_STATE.practiceIndex = Math.floor(Math.random() * pool.length);
-    resetPracticeTimer();
-    renderCurrentPracticeQuestion();
-    if (ARCHIVE_STATE.autoStartTimer) startPracticeTimer();
-  }
-
-  function renderCurrentPracticeQuestion() {
-    var box = document.getElementById('practiceQuestionBox');
-    if (!box) return;
-    var pool = ARCHIVE_STATE.practicePool || [];
-    if (!pool.length) {
-      box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">선택한 조건에 해당하는 질문이 없습니다. 필터를 변경해 보세요.</div>';
-      return;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
-    var item = pool[ARCHIVE_STATE.practiceIndex % pool.length];
-    var isFav = (ARCHIVE_STATE.favorites || []).indexOf(item.question) !== -1;
-    var safeQ = escapeHtml(item.question).replace(/'/g, "\\'");
-
-    var html = '<div style="font-size:19px;font-weight:800;line-height:1.55;color:var(--text);margin-bottom:12px;">' + escapeHtml(item.question) + '</div>';
-    html += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;">';
-    html += '  <strong>' + escapeHtml(item.univ) + '</strong>';
-    html += '  <span class="badge badge-cat">' + escapeHtml(item.category) + '</span>';
-    html += '  <span>' + escapeHtml(item.major) + ' (' + escapeHtml(item.year) + ')</span>';
-    html += '</div>';
-    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-    html += '  <button type="button" class="btn-primary" onclick="nextRandomPracticeQuestion()">새 질문 뽑기</button>';
-    html += '  <button type="button" class="btn-outline" onclick="toggleFavoriteInPractice(\'' + safeQ + '\')">' + (isFav ? '★ 내 질문 모음에 담김' : '★ 내 질문 모음에 담기') + '</button>';
-    html += '</div>';
-    box.innerHTML = html;
-  }
-
-  function toggleFavoriteInPractice(qText) {
-    var idx = ARCHIVE_STATE.favorites.indexOf(qText);
-    if (idx === -1) {
-      ARCHIVE_STATE.favorites.push(qText);
-      showToast('내 질문 모음(★)에 담았습니다.');
-    } else {
-      ARCHIVE_STATE.favorites.splice(idx, 1);
-      showToast('내 질문 모음에서 제외했습니다.');
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'");
     }
-    try { localStorage.setItem('sh_interview_favs', JSON.stringify(ARCHIVE_STATE.favorites)); } catch (e) {}
-    renderPracticeTab();
-  }
-
-  /* 서브뷰 2: 내 학생부로 질문 만들기 */
-  function renderPracticeSaenggibuView() {
-    var defaultText = '2학년 화학Ⅱ 시간에 뇌부종 치료에 고장액을 쓰는 이유를 삼투압 개념으로 정리하여 발표함.\n수학Ⅰ 시간에 인슐린 농도 변화를 지수함수와 로그함수로 모델링하는 탐구를 수행함.\n동아리에서 교내 급식 잔반 문제를 설문조사로 분석하고 개선 캠페인을 기획함.';
-    var savedText = ARCHIVE_STATE.saenggibuDraftText || defaultText;
-    var savedMajor = ARCHIVE_STATE.saenggibuDraftMajor || '';
-
-    var html = '<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;margin-bottom:20px;">';
-    html += '<div class="review-card">';
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:4px;"><span class="badge badge-cat" style="margin-right:6px;">1</span>학생부 문장을 한 줄에 하나씩 붙여 넣으세요</div>';
-    html += '  <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">세특·창체·동아리 기록 중 면접에서 물어볼 만한 문장을 고르세요. 입력한 글은 이 기기에만 남습니다.</div>';
-    html += '  <textarea id="sgbTextarea" class="form-input" rows="5" style="line-height:1.6;margin-bottom:14px;">' + escapeHtml(savedText) + '</textarea>';
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:8px;"><span class="badge badge-cat" style="margin-right:6px;">2</span>지원 학과를 쓰고 질문을 만드세요</div>';
-    html += '  <div style="display:flex;gap:8px;flex-wrap:wrap;">';
-    html += '    <input type="text" id="sgbMajorInput" class="form-input" style="flex:1;min-width:200px;" value="' + escapeHtml(savedMajor) + '" placeholder="지원 학과 (예: 간호학과)">';
-    html += '    <button type="button" class="btn-primary" onclick="generateSaenggibuQuestions()">예상 질문 만들기</button>';
-    html += '  </div>';
-    html += '</div>';
-
-    html += '<div class="review-card" style="background:#fffaf5;">';
-    html += '  <div style="font-weight:800;font-size:14px;color:var(--primary);margin-bottom:8px;">질문이 만들어지는 방식</div>';
-    html += '  <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">면접관은 학생부 한 줄을 보고 이 순서로 묻습니다. 넣은 문장마다 여섯 종류의 질문을 만들어요.</div>';
-    html += '  <ol style="margin:0 0 10px;padding-left:18px;font-size:13px;line-height:1.7;">';
-    html += '    <li><strong>계기</strong> — 왜 이 주제를?</li>';
-    html += '    <li><strong>개념</strong> — 핵심 개념을 내 말로</li>';
-    html += '    <li><strong>과정·역할</strong> — 내가 한 일과 어려움</li>';
-    html += '    <li><strong>한계·개선</strong> — 다시 한다면?</li>';
-    html += '    <li><strong>전공 연결</strong> — 전공과 어떻게 이어지나</li>';
-    html += '    <li><strong>확장</strong> — 다른 상황에 적용하면?</li>';
-    html += '  </ol>';
-    html += '  <div style="font-size:12px;color:var(--muted);">자동으로 만든 질문이라 어색할 수 있어요. 내 활동에 맞게 고쳐 쓰고, 답이 막히는 질문부터 연습하세요.</div>';
-    html += '</div>';
-    html += '</div>';
-
-    html += '<div id="sgbResultArea"></div>';
-    document.getElementById('practiceSubContent').innerHTML = html;
-    generateSaenggibuQuestions(true);
-  }
-
-  function extractCoreKeyword(line) {
-    var m = line.match(/([가-힣A-Za-z0-9]{2,12})(?:\s*개념|\s*원리|\s*현상|\s*문제|\s*모델링|\s*실험|\s*탐구|\s*분석|\s*법칙)/);
-    if (m && m[1]) return m[1];
-    var words = line.replace(/[.,()·]/g, ' ').split(/\s+/).filter(function(w) { return w.length >= 2 && w.length <= 10; });
-    return words.length > 2 ? words[2] : (words[0] || '핵심 개념');
-  }
-
-  function generateSaenggibuQuestions(silent) {
-    var ta = document.getElementById('sgbTextarea');
-    var mj = document.getElementById('sgbMajorInput');
-    if (!ta) return;
-    var raw = ta.value || '';
-    var major = (mj.value || '').trim();
-    ARCHIVE_STATE.saenggibuDraftText = raw;
-    ARCHIVE_STATE.saenggibuDraftMajor = major;
-
-    var lines = raw.split(/\n+/).map(function(s) { return s.trim(); }).filter(Boolean);
-    var resArea = document.getElementById('sgbResultArea');
-    if (!lines.length) {
-      resArea.innerHTML = '<div class="review-card" style="text-align:center;color:var(--muted);">학생부 문장을 한 줄 이상 입력해 주세요.</div>';
-      return;
-    }
-
-    var groups = [];
-    var allGenerated = [];
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i];
-      var kw = extractCoreKeyword(line);
-      var majorText = major ? major : '지원 전공';
-      var qs = [
-        { tag: '계기', text: '이 주제를 고른 계기는 무엇인가요? 왜 하필 이 활동이었나요?' },
-        { tag: '개념', text: '‘' + kw + '’이(가) 무엇인지, 처음 듣는 친구에게 설명하듯 말해 보세요.' },
-        { tag: '과정·역할', text: '이 탐구 과정에서 본인이 직접 맡은 역할과 가장 어려웠던 점은 무엇이었나요?' },
-        { tag: '한계·개선', text: '이 활동에서 아쉬웠던 한계점은 무엇이며, 다시 탐구한다면 어떻게 보완하겠습니까?' },
-        { tag: '전공 연결', text: '이 탐구 경험이 ' + majorText + '에서 배우는 내용과 어떻게 연결된다고 생각하나요?' },
-        { tag: '확장', text: '이 활동에서 얻은 결론을 실제 사회나 다른 문제 상황에 적용한다면 어떤 방안을 제안할 수 있나요?' }
-      ];
-      groups.push({ line: line, qs: qs });
-      for (var q = 0; q < qs.length; q++) allGenerated.push(qs[q].text);
-    }
-    ARCHIVE_STATE.lastGeneratedSaenggibuQs = allGenerated;
-
-    var html = '<div style="margin-bottom:14px;">';
-    html += '  <div style="font-weight:800;font-size:15px;margin-bottom:10px;"><span class="badge badge-cat" style="margin-right:6px;">3</span>활동 ' + groups.length + '개에서 예상 질문 ' + allGenerated.length + '개를 만들었어요</div>';
-    html += '  <div style="display:flex;gap:8px;flex-wrap:wrap;">';
-    html += '    <button type="button" class="btn-primary" onclick="practiceGeneratedQuestions()">이 질문들로 타이머 연습하기 →</button>';
-    html += '    <button type="button" class="btn-outline" onclick="saveAllGeneratedToFav()">★ 모두 내 질문 모음에 담기</button>';
-    html += '    <button type="button" class="btn-outline" onclick="copyAllGeneratedQs()">복사하기</button>';
-    html += '  </div>';
-    html += '</div>';
-
-    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">';
-    for (var g = 0; g < groups.length; g++) {
-      var grp = groups[g];
-      html += '<div class="review-card">';
-      html += '  <div style="font-weight:800;font-size:15px;margin-bottom:4px;">활동 ' + (g + 1) + ' 예상 질문</div>';
-      html += '  <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">' + escapeHtml(grp.line) + '</div>';
-      for (var k = 0; k < grp.qs.length; k++) {
-        var qObj = grp.qs[k];
-        var isFav = (ARCHIVE_STATE.favorites || []).indexOf(qObj.text) !== -1;
-        var safeQ = escapeHtml(qObj.text).replace(/'/g, "\\'");
-        html += '<div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">';
-        html += '  <div style="font-size:13.5px;"><span class="badge badge-cat" style="margin-right:6px;">' + qObj.tag + '</span>' + escapeHtml(qObj.text) + '</div>';
-        html += '  <button type="button" class="btn-outline btn-sm" style="padding:3px 8px;flex-shrink:0;" onclick="toggleFavFromSgb(\'' + safeQ + '\')">' + (isFav ? '★' : '☆') + '</button>';
-        html += '</div>';
-      }
-      html += '</div>';
-    }
-    html += '</div>';
-    resArea.innerHTML = html;
-    if (!silent) showToast('예상 질문 ' + allGenerated.length + '개가 생성되었습니다.');
-  }
-
-  function toggleFavFromSgb(qText) {
-    var idx = ARCHIVE_STATE.favorites.indexOf(qText);
-    if (idx === -1) ARCHIVE_STATE.favorites.push(qText);
-    else ARCHIVE_STATE.favorites.splice(idx, 1);
-    try { localStorage.setItem('sh_interview_favs', JSON.stringify(ARCHIVE_STATE.favorites)); } catch (e) {}
-    renderPracticeTab();
-  }
-
-  function saveAllGeneratedToFav() {
-    var list = ARCHIVE_STATE.lastGeneratedSaenggibuQs || [];
-    for (var i = 0; i < list.length; i++) {
-      if (ARCHIVE_STATE.favorites.indexOf(list[i]) === -1) ARCHIVE_STATE.favorites.push(list[i]);
-    }
-    try { localStorage.setItem('sh_interview_favs', JSON.stringify(ARCHIVE_STATE.favorites)); } catch (e) {}
-    renderPracticeTab();
-    showToast('생성된 질문 전체를 내 질문 모음(★)에 담았습니다.');
-  }
-
-  function practiceGeneratedQuestions() {
-    saveAllGeneratedToFav();
-    ARCHIVE_STATE.practiceCategoryFilter = '즐겨찾기';
-    ARCHIVE_STATE.practiceMode = 'draw';
-    renderPracticeTab();
-  }
-
-  function copyAllGeneratedQs() {
-    var list = ARCHIVE_STATE.lastGeneratedSaenggibuQs || [];
-    if (!list.length) return;
-    var text = list.map(function(q, i) { return (i + 1) + '. ' + q; }).join('\n');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function() { showToast('예상 질문 목록이 복사되었습니다.'); });
-    }
-  }
-
-  /* 서브뷰 3: 내 질문 모음 (★) */
-  function renderPracticeSavedView() {
-    var favs = ARCHIVE_STATE.favorites || [];
-    var container = document.getElementById('practiceSubContent');
-    if (!favs.length) {
-      container.innerHTML = '<div class="review-card" style="text-align:center;padding:42px 20px;color:var(--muted);">' +
-        '<div style="font-weight:700;margin-bottom:6px;">아직 모은 질문이 없어요.</div>' +
-        '<div style="font-size:13.5px;">대학 페이지·기출·후기·연습 화면에서 질문 옆 ★를 누르면 여기에 모입니다.</div></div>';
-      return;
-    }
-    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">';
-    html += '  <strong>저장된 내 질문 (' + favs.length + '개)</strong>';
-    html += '  <button type="button" class="btn-primary btn-sm" onclick="practiceGeneratedQuestions()">모은 질문으로 타이머 연습 →</button>';
-    html += '</div>';
-    for (var i = 0; i < favs.length; i++) {
-      var safeQ = escapeHtml(favs[i]).replace(/'/g, "\\'");
-      html += '<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">';
-      html += '  <div style="font-weight:700;font-size:14.5px;">★ ' + escapeHtml(favs[i]) + '</div>';
-      html += '  <button type="button" class="btn-danger-sm" onclick="toggleFavoriteInPractice(\'' + safeQ + '\')">삭제</button>';
-      html += '</div>';
-    }
-    container.innerHTML = html;
-  }
-
-  /* 서브뷰 4: 면접 전 점검표 (12개 항목) */
-  var PRE_CHECKLIST_ITEMS = [
-    { d: 'D-7', text: '지원 대학의 면접 방식(개별/집단/녹화/MMI)과 시간 다시 확인' },
-    { d: 'D-7', text: '예상 질문 20개 만들고 1분 답변 연습' },
-    { d: 'D-7', text: '모의면접 1회 이상 — 녹화해서 말버릇 점검' },
-    { d: 'D-3', text: '학생부 전체 다시 읽기, 활동 카드 3장 최종 점검' },
-    { d: 'D-3', text: '지원동기·마지막 할 말 30초 버전 완성' },
-    { d: 'D-1', text: '고사장 위치·이동 시간·입실 시간 확인 (입학처 공지)' },
-    { d: 'D-1', text: '수험표·신분증·필기구 챙기기, 학교 마크 없는 단정한 사복 준비 (교복 착용 금지)' },
-    { d: 'D-1', text: '새로운 내용 넣지 말고 점검표만 보기, 일찍 자기' },
-    { d: '당일', text: '여유 있게 도착, 휴대폰·스마트워치 전원 끄고 제출' },
-    { d: '당일', text: '이름·학교명 말하지 않기 (블라인드)' },
-    { d: '당일', text: '질문을 끝까지 듣고, 결론부터, 모르면 솔직하게' },
-    { d: '당일', text: '면접 뒤 받은 질문을 기록해 두기 — 후배에게 큰 자료가 됩니다' }
-  ];
-
-  function loadPracticeChecklistState() {
-    try { return JSON.parse(localStorage.getItem('sh_interview_chk12') || '{}'); } catch (e) { return {}; }
-  }
-
-  function togglePracticeChecklist(idx) {
-    var st = loadPracticeChecklistState();
-    st[idx] = !st[idx];
-    try { localStorage.setItem('sh_interview_chk12', JSON.stringify(st)); } catch (e) {}
-    renderPracticeTab();
-  }
-
-  function renderPracticeChecklistView() {
-    var st = loadPracticeChecklistState();
-    var done = 0;
-    for (var i = 0; i < PRE_CHECKLIST_ITEMS.length; i++) if (st[i]) done++;
-
-    var html = '<div class="review-card" style="max-width:760px;">';
-    html += '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">';
-    html += '    <strong style="font-size:17px;">면접 전 점검표</strong>';
-    html += '    <span style="font-size:13px;color:var(--muted);font-weight:700;">' + done + ' / ' + PRE_CHECKLIST_ITEMS.length + ' 완료</span>';
-    html += '  </div>';
-    for (var j = 0; j < PRE_CHECKLIST_ITEMS.length; j++) {
-      var item = PRE_CHECKLIST_ITEMS[j];
-      var isDone = !!st[j];
-      html += '<label style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;">';
-      html += '  <input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="togglePracticeChecklist(' + j + ')" style="width:17px;height:17px;accent-color:var(--primary);">';
-      html += '  <span class="badge badge-cat" style="min-width:44px;text-align:center;">' + item.d + '</span>';
-      html += '  <span style="font-size:14px;' + (isDone ? 'text-decoration:line-through;color:var(--muted);' : '') + '">' + escapeHtml(item.text) + '</span>';
-      html += '</label>';
-    }
-    html += '  <div style="font-size:12px;color:var(--muted);margin-top:12px;">체크 표시는 이 기기에만 저장돼요.</div>';
-    html += '</div>';
-    document.getElementById('practiceSubContent').innerHTML = html;
-  }
-
-  function changeTimerPreset(sec) {
-    ARCHIVE_STATE.timerSeconds = Number(sec) || 60;
-    resetPracticeTimer();
-  }
-
-  function startPracticeTimer() {
-    if (ARCHIVE_STATE.timerInterval) return;
-    ARCHIVE_STATE.timerInterval = setInterval(function() {
-      if (ARCHIVE_STATE.timerRemaining <= 0) {
-        pausePracticeTimer();
-        showToast('답변 제한 시간이 종료되었습니다.');
-        return;
-      }
-      ARCHIVE_STATE.timerRemaining -= 1;
-      updateTimerText();
-    }, 1000);
-  }
-
-  function pausePracticeTimer() {
-    if (ARCHIVE_STATE.timerInterval) {
-      clearInterval(ARCHIVE_STATE.timerInterval);
-      ARCHIVE_STATE.timerInterval = null;
-    }
-  }
-
-  function resetPracticeTimer() {
-    pausePracticeTimer();
-    ARCHIVE_STATE.timerRemaining = ARCHIVE_STATE.timerSeconds || 60;
-    updateTimerText();
-  }
-
-  function updateTimerText() {
-    var el = document.getElementById('practiceTimerDisplay');
-    if (!el) return;
-    var rem = ARCHIVE_STATE.timerRemaining;
-    var m = Math.floor(rem / 60);
-    var s = rem % 60;
-    el.textContent = ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2);
-    if (rem <= 15) el.classList.add('warn');
-    else el.classList.remove('warn');
-  }
-
-  /* 9. 탭 5: 참고자료 · 공식 기출 (대학별 선행학습영향평가 + 공유 드라이브 자동 로드) */
-  function renderResourcesTab() {
-    var container = document.getElementById('tab-resources');
-    var html = '<div class="review-card" style="margin-bottom:18px;">';
-    html += '  <h3 style="margin:0 0 8px;font-size:18px;">공식 입시 자료 및 선행학습영향평가 보고서 안내</h3>';
-    html += '  <p style="font-size:14px;color:var(--muted);margin:0 0 14px;">대학별 면접 기출 문항과 출제 의도는 매년 3월 말 각 대학 입학처 홈페이지에 공개되는 <strong>선행학습영향평가 결과보고서</strong>에서 가장 정확하게 확인할 수 있습니다.</p>';
-    html += '  <div style="display:flex;gap:10px;flex-wrap:wrap;">';
-    html += '    <a href="https://www.adiga.kr" target="_blank" rel="noopener" class="btn-primary btn-sm" style="text-decoration:none;">대입정보포털 어디가 ↗</a>';
-    html += '    <a href="https://www.kcue.or.kr" target="_blank" rel="noopener" class="btn-outline btn-sm" style="text-decoration:none;">한국대학교육협의회 ↗</a>';
-    html += '  </div>';
-    html += '</div>';
-    html += '<div class="review-card">';
-    html += '  <h4 style="margin:0 0 6px;">학교 진학부 공식 기출 · 면접 가이드 자료실</h4>';
-    html += '  <p style="font-size:13.5px;color:var(--muted);margin:0;">실시간 공유 드라이브 폴더 열람 및 교사 일정 등록·업로드는 <strong>온무실 NEXT 교사 포털</strong>에서 이용하실 수 있으며, 학생용 포털은 최신 선배 복기·일정·제시문·전국 기출 데이터를 제공합니다.</p>';
-    html += '</div>';
-    container.innerHTML = html;
-  }
   </script>
 </body>
 </html>
