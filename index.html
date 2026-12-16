@@ -664,20 +664,33 @@ var gCurrentTab = 'ARCHIVE';
     // =========================================================================
     // 3. 상단 요약 통계 & 히어로 D-Day 카드 & 탭 전환
     // =========================================================================
-    function updateTopSummaryStats() {
+  function updateTopSummaryStats() {
       var univSet = {};
       var qCnt = 0;
       ARCHIVE_DATA.forEach(function(item) {
-        if (item.university) univSet[item.university] = true;
+        if (item.university) univSet[item.university.trim()] = true;
         if (item.q1) qCnt++;
         if (item.q2) qCnt++;
         if (item.q3) qCnt++;
       });
+      if (Array.isArray(EXTERNAL_ARCHIVE_DATA)) {
+        EXTERNAL_ARCHIVE_DATA.forEach(function(item) {
+          if (item.univ) univSet[item.univ.trim()] = true;
+        });
+      }
+      if (Array.isArray(PASSAGE_ARCHIVE_DATA)) {
+        PASSAGE_ARCHIVE_DATA.forEach(function(item) {
+          if (item.univ) univSet[item.univ.trim()] = true;
+        });
+      }
       var myQuests = loadJsonList(STORAGE_KEY_QUEST);
+      var totalArchiveCnt = ARCHIVE_DATA.length +
+        (Array.isArray(EXTERNAL_ARCHIVE_DATA) ? EXTERNAL_ARCHIVE_DATA.length : 0) +
+        (Array.isArray(PASSAGE_ARCHIVE_DATA) ? PASSAGE_ARCHIVE_DATA.length : 0);
 
       document.getElementById('statUnivCnt').textContent = Object.keys(univSet).length;
       document.getElementById('statQuestionCnt').textContent = qCnt;
-      document.getElementById('statReviewCnt').textContent = ARCHIVE_DATA.length;
+      document.getElementById('statReviewCnt').textContent = totalArchiveCnt;
       document.getElementById('statMyQuestCnt').textContent = myQuests.length;
     }
 
