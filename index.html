@@ -217,11 +217,13 @@
         </div>
       </div>
       <nav class="nav-tabs">
-        <button type="button" class="nav-btn active" data-tab="ARCHIVE" onclick="switchTab('ARCHIVE')">🎓 대학별·선배 후기</button>
+        <button type="button" class="nav-btn active" data-tab="ARCHIVE" onclick="switchTab('ARCHIVE')">🏫 선화여고 선배 복기</button>
+        <button type="button" class="nav-btn" data-tab="EXTERNAL" onclick="switchTab('EXTERNAL')">📚 전국 대학 후기</button>
+        <button type="button" class="nav-btn" data-tab="PASSAGE" onclick="switchTab('PASSAGE')">📝 제시문 기출·모의</button>
         <button type="button" class="nav-btn" data-tab="SCHEDULE" onclick="switchTab('SCHEDULE')">📅 면접 일정 · 내 일정표</button>
         <button type="button" class="nav-btn" data-tab="GUIDE" onclick="switchTab('GUIDE')">📘 유형별·계열별 가이드</button>
         <button type="button" class="nav-btn" data-tab="PRACTICE" onclick="switchTab('PRACTICE')">⏱️ 실전 연습실 · ★질문모음</button>
-        <button type="button" class="nav-btn" data-tab="RESOURCES" onclick="switchTab('RESOURCES')">📚 참고자료 · 공식 기출</button>
+        <button type="button" class="nav-btn" data-tab="RESOURCES" onclick="switchTab('RESOURCES')">📂 참고자료 · 공식 기출</button>
       </nav>
     </div>
   </header>
@@ -598,13 +600,20 @@
     var STORAGE_KEY_SCHED = 'SUNHWA_MY_INTERVIEW_SCHEDULES_V1';
     var STORAGE_KEY_QUEST = 'SUNHWA_MY_SAVED_QUESTIONS_V1';
 
-    var gCurrentTab = 'ARCHIVE';
+var gCurrentTab = 'ARCHIVE';
     var gSelectedCategory = '전체';
     var gSelectedGuideType = '학생부';
     var gPracticeTimerId = null;
     var gPracticeDurationSec = 60;
     var gPracticeRemainSec = 60;
     var gPracticeCurrentQuestion = null;
+
+    // 외부 자료집 지연 로딩 및 페이지네이션 상태
+    var EXTERNAL_ARCHIVE_DATA = [];
+    var PASSAGE_ARCHIVE_DATA = [];
+    var gExternalDataLoaded = false;
+    var gExternalPageSize = 30;
+    var gSelectedRegion = 'ALL';
 
     function escHtml(str) {
       return String(str == null ? '' : str)
@@ -719,6 +728,30 @@
         }).join('');
     }
 
+ function ensureExternalDataLoaded(callback) {
+      if (gExternalDataLoaded) {
+        callback();
+        return;
+      }
+      var container = document.getElementById('archiveListContainer');
+      if (container) {
+        container.innerHTML = '<div class="panel-card" style="text-align:center; padding:36px; color:#64748b;">📚 전국 대학 면접후기 및 제시문 기출 데이터를 불러오는 중입니다...</div>';
+      }
+      var script = document.createElement('script');
+      script.src = './interview_external_data.js?v=' + ACTIVE_ADM_YEAR + '_1';
+      script.onload = function() {
+        gExternalDataLoaded = true;
+        updateTopSummaryStats();
+        callback();
+      };
+      script.onerror = function() {
+        if (container) {
+          container.innerHTML = '<div class="panel-card" style="text-align:center; padding:36px; color:#dc2626;">데이터 파일(<code>interview_external_data.js</code>)을 찾을 수 없습니다. GitHub 저장소에 함께 업로드해 주세요.</div>';
+        }
+      };
+      document.body.appendChild(script);
+    }
+
     function switchTab(tabKey) {
       stopPracticeTimer();
       gCurrentTab = tabKey || 'ARCHIVE';
@@ -727,14 +760,23 @@
         btn.classList.toggle('active', btn.getAttribute('data-tab') === gCurrentTab);
       });
 
+      var isListTab = (gCurrentTab === 'ARCHIVE' || gCurrentTab === 'EXTERNAL' || gCurrentTab === 'PASSAGE');
       ['ARCHIVE', 'SCHEDULE', 'GUIDE', 'PRACTICE', 'RESOURCES'].forEach(function(t) {
         var el = document.getElementById('view-' + t);
-        if (el) el.style.display = (t === gCurrentTab) ? 'block' : 'none';
+        if (!el) return;
+        if (t === 'ARCHIVE') el.style.display = isListTab ? 'block' : 'none';
+        else el.style.display = (t === gCurrentTab) ? 'block' : 'none';
       });
 
       if (gCurrentTab === 'ARCHIVE') {
         renderCategoryChips();
         renderArchiveList();
+      } else if (gCurrentTab === 'EXTERNAL' || gCurrentTab === 'PASSAGE') {
+        gExternalPageSize = 30;
+        ensureExternalDataLoaded(function() {
+          renderCategoryChips();
+          renderArchiveList();
+        });
       } else if (gCurrentTab === 'SCHEDULE') {
         renderMyPersonalSchedules();
         renderPublicSchedules();
@@ -750,9 +792,32 @@
     // =========================================================================
     // 4. 탭 1: 대학별·선배 후기 목록 및 ★ 질문 담기
     // =========================================================================
+    function togglePassageCardAnswer(idx) {
+      var box = document.getElementById('ghPassageAns_' + idx);
+      if (!box) return;
+      box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+    }
+
     function renderCategoryChips() {
       var wrap = document.getElementById('categoryChipWrap');
       if (!wrap) return;
+
+      if (gCurrentTab === 'PASSAGE') {
+        wrap.innerHTML = '<span style="font-size:0.8rem; font-weight:800; color:#0f766e;">📝 자연계 · 공통 제시문 구술 면접 기출 및 모의문제 (' + PASSAGE_ARCHIVE_DATA.length + '세트)</span>';
+        return;
+      }
+
+      if (gCurrentTab === 'EXTERNAL') {
+        var regions = ['ALL', '대구·경북', '수도권', '거점국립·교대'];
+        var rLabels = { 'ALL': '전체 권역', '대구·경북': '대구·경북권', '수도권': '수도권', '거점국립·교대': '거점국립·교대' };
+        wrap.innerHTML = '<span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:2px;">권역별 필터:</span>' +
+          regions.map(function(rg) {
+            var active = (gSelectedRegion === rg);
+            return '<button type="button" class="chip-btn ' + (active ? 'active' : '') + '" onclick="gSelectedRegion=\'' + rg + '\'; gExternalPageSize=30; renderCategoryChips(); renderArchiveList();">' +
+              rLabels[rg] + '</button>';
+          }).join('');
+        return;
+      }
 
       var counts = { '전체': ARCHIVE_DATA.length, '학생부': 0, '교과': 0, '제시문': 0, 'MMI': 0 };
       ARCHIVE_DATA.forEach(function(item) {
@@ -776,6 +841,178 @@
             '<span>' + t.label + ' (' + (counts[t.key] || 0) + ')</span>' +
           '</button>';
         }).join('');
+    }
+
+    function resetArchiveFilters() {
+      gSelectedCategory = '전체';
+      gSelectedRegion = 'ALL';
+      gExternalPageSize = 30;
+      document.getElementById('filterYear').value = 'ALL';
+      document.getElementById('filterAdmissionType').value = 'ALL';
+      document.getElementById('filterResult').value = 'ALL';
+      document.getElementById('filterKeyword').value = '';
+      renderCategoryChips();
+      renderArchiveList();
+    }
+
+    function renderArchiveList() {
+      var container = document.getElementById('archiveListContainer');
+      if (!container) return;
+
+      var yrF = document.getElementById('filterYear').value;
+      var typeF = document.getElementById('filterAdmissionType').value;
+      var resF = document.getElementById('filterResult').value;
+      var kwF = (document.getElementById('filterKeyword').value || '').trim().toLowerCase();
+
+      // [탭 C] 제시문 기출·모의문제 렌더링
+      if (gCurrentTab === 'PASSAGE') {
+        var pList = PASSAGE_ARCHIVE_DATA.filter(function(p) {
+          if (kwF) {
+            var blob = [p.univ, p.track, p.source, p.passage, p.questions, p.keywords].join(' ').toLowerCase();
+            if (blob.indexOf(kwF) === -1) return false;
+          }
+          return true;
+        });
+        if (!pList.length) {
+          container.innerHTML = '<div class="panel-card" style="text-align:center; padding:34px 20px; color:#94a3b8;">조건에 해당하는 제시문 기출 문항이 없습니다.</div>';
+          return;
+        }
+        container.innerHTML = pList.map(function(p, idx) {
+          return '<div class="panel-card">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+              '<div>' +
+                '<span style="background:#fef3c7; color:#b45309; padding:2px 8px; border-radius:5px; font-size:0.74rem; font-weight:800; margin-right:6px;">' + escHtml(p.type || '기출문제') + '</span>' +
+                '<strong style="font-size:1.05rem; color:#0f172a;">' + escHtml(p.univ + ' · ' + p.track) + '</strong>' +
+                '<span style="font-size:0.76rem; color:#64748b; margin-left:8px;">(' + escHtml(p.source) + ')</span>' +
+              '</div>' +
+              '<button type="button" onclick="togglePassageCardAnswer(' + idx + ')" style="padding:5px 11px; border:1px solid #0f766e; background:#f0fdfa; color:#0f766e; border-radius:7px; font-size:0.78rem; font-weight:700; cursor:pointer;">💡 핵심 키워드 · 모범답안 펼치기</button>' +
+            '</div>' +
+            '<div class="pre-wrap" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:11px 13px; font-size:0.83rem; color:#334155; margin-bottom:9px;"><strong>[제시문 요약]</strong>\n' + escHtml(p.passage) + '</div>' +
+            '<div class="pre-wrap" style="background:#ffffff; border-left:3px solid #0f766e; padding:8px 12px; font-size:0.86rem; font-weight:700; color:#0f172a;">' + escHtml(p.questions) + '</div>' +
+            '<div id="ghPassageAns_' + idx + '" style="display:none; margin-top:10px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:11px 13px; font-size:0.82rem; color:#78350f;">' +
+              '<div style="margin-bottom:6px;"><strong>🔑 핵심 키워드:</strong> ' + escHtml(p.keywords) + '</div>' +
+              '<div class="pre-wrap"><strong>✅ 풀이과정 및 모범답안 요지:</strong>\n' + escHtml(p.modelAnswer) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      // [탭 B] 경북진학지원센터 전국 자료집 렌더링 (30건 페이지네이션)
+      if (gCurrentTab === 'EXTERNAL') {
+        var eList = EXTERNAL_ARCHIVE_DATA.filter(function(item) {
+          if (gSelectedRegion !== 'ALL' && item.region !== gSelectedRegion) return false;
+          if (yrF !== 'ALL' && item.year !== yrF) return false;
+          if (typeF !== 'ALL' && item.admissionType.indexOf(typeF) === -1) return false;
+          if (kwF) {
+            var blob = [item.region, item.univ, item.major, item.admissionType, item.qaText, item.advice].join(' ').toLowerCase();
+            if (blob.indexOf(kwF) === -1) return false;
+          }
+          return true;
+        });
+        if (!eList.length) {
+          container.innerHTML = '<div class="panel-card" style="text-align:center; padding:34px 20px; color:#94a3b8;">조건에 해당하는 전국 자료집 데이터가 없습니다.</div>';
+          return;
+        }
+        var shown = eList.slice(0, gExternalPageSize);
+        var html = shown.map(function(item) {
+          return '<div class="panel-card">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; border-bottom:1px solid #f1f5f9; padding-bottom:9px; margin-bottom:9px;">' +
+              '<div>' +
+                '<span style="background:#e0f2fe; color:#0369a1; padding:2px 7px; border-radius:5px; font-size:0.73rem; font-weight:700; margin-right:5px;">' + escHtml(item.region) + '</span>' +
+                '<strong style="font-size:1.05rem; color:#0f172a;">' + escHtml(item.univ + ' · ' + item.major) + '</strong>' +
+                '<span style="background:#f1f5f9; color:#334155; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700; margin-left:6px;">' + escHtml(item.admissionType) + '</span>' +
+                '<div style="font-size:0.75rem; color:#64748b; margin-top:3px;">' + escHtml(item.year) + '학년도 · ' + escHtml(item.metaInfo) + ' · 경북진학지원센터 자료집</div>' +
+              '</div>' +
+              '<span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:5px; font-size:0.73rem; font-weight:800;">' + escHtml(item.category) + '면접</span>' +
+            '</div>' +
+            (item.procedure ? '<div class="pre-wrap" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:7px 10px; font-size:0.79rem; color:#475569; margin-bottom:8px;"><strong>📋 진행절차·유의사항:</strong> ' + escHtml(item.procedure) + '</div>' : '') +
+            '<div class="pre-wrap" style="background:#f8fafc; border-left:3px solid #0f766e; border-radius:7px; padding:10px 12px; font-size:0.84rem; color:#1e293b; margin-bottom:8px;">' + escHtml(item.qaText) + '</div>' +
+            (item.advice ? '<div class="pre-wrap" style="background:#fffbeb; padding:7px 11px; border-radius:7px; border:1px solid #fde68a; color:#92400e; font-size:0.8rem;"><strong>💡 후배 당부 팁:</strong> ' + escHtml(item.advice) + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        if (eList.length > gExternalPageSize) {
+          html += '<div style="text-align:center; margin-top:12px;">' +
+            '<button type="button" onclick="gExternalPageSize+=30; renderArchiveList();" style="padding:9px 20px; border:1px solid #0f766e; background:#ffffff; color:#0f766e; border-radius:999px; font-size:0.83rem; font-weight:800; cursor:pointer;">' +
+            '더 보기 (' + shown.length + ' / ' + eList.length + '건) ▼</button></div>';
+        }
+        container.innerHTML = html;
+        return;
+      }
+
+      // [탭 A] 기본: 선화여고 졸업생 복기 렌더링 (기존 로직 유지)
+      var filtered = ARCHIVE_DATA.filter(function(item) {
+        if (yrF !== 'ALL' && item.year !== yrF) return false;
+        if (gSelectedCategory !== '전체' && item.interviewCategory !== gSelectedCategory) return false;
+        if (typeF !== 'ALL' && item.admissionType !== typeF) return false;
+        if (resF !== 'ALL' && item.result !== resF) return false;
+        if (kwF) {
+          var blob = [item.university, item.department, item.admissionType, item.admissionDetail, item.formatDesc, item.q1, item.q2, item.q3, item.answerNote, item.atmosphere, item.adviceTip].join(' ').toLowerCase();
+          if (blob.indexOf(kwF) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="panel-card" style="text-align:center; padding:34px 20px; color:#94a3b8;">조건에 해당하는 면접 후기가 없습니다.</div>';
+        return;
+      }
+
+      var catColors = {
+        '학생부': { bg: '#dbeafe', col: '#1d4ed8', bd: '#93c5fd' },
+        '교과':   { bg: '#d1fae5', col: '#047857', bd: '#6ee7b7' },
+        '제시문': { bg: '#fef3c7', col: '#b45309', bd: '#fcd34d' },
+        'MMI':    { bg: '#fee2e2', col: '#b91c1c', bd: '#fca5a5' }
+      };
+
+      var resColors = {
+        '최종합격': { bg: '#dcfce7', col: '#15803d' },
+        '1차합격': { bg: '#f3e8ff', col: '#7e22ce' },
+        '예비합격': { bg: '#e0f2fe', col: '#0369a1' },
+        '진행중':   { bg: '#fef3c7', col: '#b45309' }
+      };
+
+      container.innerHTML = filtered.map(function(item) {
+        var cc = catColors[item.interviewCategory] || catColors['학생부'];
+        var rc = resColors[item.result] || resColors['진행중'];
+        var qs = [item.q1, item.q2, item.q3].filter(Boolean);
+
+        var qHtml = qs.length > 0
+          ? '<div style="background:#f8fafc; border-left:3px solid #0f766e; border-radius:7px; padding:10px 12px; font-size:0.85rem; color:#1e293b; margin-bottom:9px;">' +
+              qs.map(function(qText, idx) {
+                var safeQ = escHtml(qText);
+                var safeTag = escHtml(item.university + ' ' + item.department);
+                return '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;' + (idx < qs.length - 1 ? ' margin-bottom:7px; padding-bottom:7px; border-bottom:1px dashed #e2e8f0;' : '') + '">' +
+                  '<div class="pre-wrap"><strong style="color:#0f766e;">Q' + (idx + 1) + '.</strong> ' + safeQ + '</div>' +
+                  '<button type="button" onclick="saveQuestionToMyCollection(this.getAttribute(\'data-q\'), this.getAttribute(\'data-tag\'))" data-q="' + safeQ + '" data-tag="' + safeTag + '" style="padding:2px 8px; border:1px solid #fcd34d; background:#fffbeb; color:#b45309; border-radius:6px; font-size:0.73rem; font-weight:700; cursor:pointer; white-space:nowrap;">★ 담기</button>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        return '<div class="panel-card">' +
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; border-bottom:1px solid #f1f5f9; padding-bottom:10px; margin-bottom:10px;">' +
+            '<div>' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                '<span style="background:#0f766e; color:#fff; padding:2px 7px; border-radius:5px; font-size:0.73rem; font-weight:700;">' + escHtml(item.year) + '학년도</span>' +
+                '<span style="background:' + cc.bg + '; color:' + cc.col + '; border:1px solid ' + cc.bd + '; padding:2px 8px; border-radius:5px; font-size:0.73rem; font-weight:800;">' + escHtml(item.interviewCategory) + '면접</span>' +
+                '<strong style="font-size:1.05rem; color:#0f172a;">' + escHtml(item.university) + ' · ' + escHtml(item.department) + '</strong>' +
+                '<span style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700;">' + escHtml(item.admissionType + (item.admissionDetail ? ' (' + item.admissionDetail + ')' : '')) + '</span>' +
+              '</div>' +
+              '<div style="font-size:0.77rem; color:#64748b; margin-top:4px;">📅 면접일: <strong>' + escHtml(item.interviewDate || '미기재') + '</strong></div>' +
+            '</div>' +
+            '<span style="padding:3px 10px; border-radius:999px; background:' + rc.bg + '; color:' + rc.col + '; font-size:0.76rem; font-weight:800;">' + escHtml(item.result) + '</span>' +
+          '</div>' +
+          (item.formatDesc ? '<div style="background:#f0fdfa; border:1px solid #ccfbf1; border-radius:7px; padding:7px 11px; font-size:0.81rem; color:#115e59; margin-bottom:9px;"><strong>📋 전형 및 면접 방식:</strong> ' + escHtml(item.formatDesc) + '</div>' : '') +
+          qHtml +
+          (item.answerNote ? '<div class="pre-wrap" style="font-size:0.82rem; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:8px 11px; margin-bottom:8px;"><strong>💬 답변 요지 및 꼬리질문 복기:</strong>\n' + escHtml(item.answerNote) + '</div>' : '') +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.8rem;">' +
+            (item.atmosphere ? '<div style="background:#f8fafc; padding:6px 10px; border-radius:7px; border:1px solid #e2e8f0; color:#475569;"><strong>👀 현장 분위기:</strong> ' + escHtml(item.atmosphere) + '</div>' : '') +
+            (item.adviceTip ? '<div class="pre-wrap" style="background:#fffbeb; padding:7px 11px; border-radius:7px; border:1px solid #fde68a; color:#92400e; flex:1; min-width:240px;"><strong>💡 후배 조언 팁:</strong> ' + escHtml(item.adviceTip) + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
     }
 
     function resetArchiveFilters() {
