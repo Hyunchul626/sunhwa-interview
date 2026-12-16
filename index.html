@@ -451,6 +451,15 @@
       font-size: 12px;
       color: var(--muted);
     }
+    .record-summary {
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
     .pagination {
       padding: 16px 20px 22px;
@@ -611,80 +620,81 @@
       font-size: 12.5px;
       color: var(--muted);
     }
-    /* =========================================================
-   [모바일 & 태블릿 반응형 레이아웃 보정]
-   ========================================================= */
-@media (max-width: 900px) {
-  .topbar {
-    height: auto !important;
-    min-height: auto !important;
-    position: sticky !important;
-  }
-  .topbar-inner {
-    height: auto !important;
-    min-height: auto !important;
-    flex-wrap: wrap !important;
-    padding: 10px 14px !important;
-    gap: 8px !important;
-  }
-  .brand, .brand * {
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-  }
-  .topbar nav, .topbar-nav, .nav-links, .nav-menu {
-    order: 3 !important;
-    width: 100% !important;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 6px !important;
-    padding-top: 8px !important;
-    border-top: 1px solid #f1f3f5 !important;
-    scrollbar-width: none;
-  }
-  .topbar nav::-webkit-scrollbar, .topbar-nav::-webkit-scrollbar {
-    display: none;
-  }
-  .topbar nav a, .topbar nav button, .topbar-nav a, .topbar-nav button {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-    font-size: 13px !important;
-    padding: 6px 11px !important;
-  }
-  .hero, .hero-section {
-    padding-top: 24px !important;
-  }
-  .hero h1, .hero-title {
-    font-size: 24px !important;
-    line-height: 1.35 !important;
-    word-break: keep-all !important;
-  }
-  .search-box, .hero-search {
-    flex-direction: column !important;
-    padding: 10px !important;
-    gap: 8px !important;
-  }
-  .search-box input, .hero-search input {
-    width: 100% !important;
-    font-size: 16px !important;
-  }
-  .search-box button, .hero-search button {
-    width: 100% !important;
-    padding: 12px !important;
-  }
-}
 
-@media (min-width: 600px) and (max-width: 900px) {
-  .search-box, .hero-search {
-    flex-direction: row !important;
-  }
-  .search-box button, .hero-search button {
-    width: auto !important;
-    white-space: nowrap !important;
-  }
-}
+    /* =========================================================
+       [모바일 & 태블릿 반응형 레이아웃 보정]
+       ========================================================= */
+    @media (max-width: 900px) {
+      .topbar {
+        height: auto !important;
+        min-height: auto !important;
+        position: sticky !important;
+      }
+      .topbar-inner {
+        height: auto !important;
+        min-height: auto !important;
+        flex-wrap: wrap !important;
+        padding: 10px 14px !important;
+        gap: 8px !important;
+      }
+      .brand, .brand * {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+      }
+      .topbar nav, .topbar-nav, .nav-links, .nav-menu {
+        order: 3 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 6px !important;
+        padding-top: 8px !important;
+        border-top: 1px solid #f1f3f5 !important;
+        scrollbar-width: none;
+      }
+      .topbar nav::-webkit-scrollbar, .topbar-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .topbar nav a, .topbar nav button, .topbar-nav a, .topbar-nav button {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        font-size: 13px !important;
+        padding: 6px 11px !important;
+      }
+      .hero, .hero-section {
+        padding-top: 24px !important;
+      }
+      .hero h1, .hero-title {
+        font-size: 24px !important;
+        line-height: 1.35 !important;
+        word-break: keep-all !important;
+      }
+      .search-box, .hero-search {
+        flex-direction: column !important;
+        padding: 10px !important;
+        gap: 8px !important;
+      }
+      .search-box input, .hero-search input {
+        width: 100% !important;
+        font-size: 16px !important;
+      }
+      .search-box button, .hero-search button {
+        width: 100% !important;
+        padding: 12px !important;
+      }
+    }
+
+    @media (min-width: 600px) and (max-width: 900px) {
+      .search-box, .hero-search {
+        flex-direction: row !important;
+      }
+      .search-box button, .hero-search button {
+        width: auto !important;
+        white-space: nowrap !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -855,12 +865,12 @@
       </div>
     </section>
 
-    <!-- 5. 통합 아카이브 탐색기 (경량 인덱스 즉시 렌더링 + 상세 지연 로딩) -->
+    <!-- 5. 통합 아카이브 탐색기 (경량 인덱스 즉시 렌더링 + 상세 온디맨드 지연 로딩) -->
     <section class="section" id="explorerSection">
       <div class="section-head">
         <div>
           <h2 class="section-title">🗂️ 면접 데이터 통합 탐색기</h2>
-          <p class="section-desc" id="explorerSubtitle">목록은 즉시 표시되며, 카드를 클릭하면 전체 질문과 답변 복기가 열립니다.</p>
+          <p class="section-desc" id="explorerSubtitle">목록은 즉시 표시되며, 카드를 클릭하면 해당 권역·유형 상세 본문만 즉시 불러옵니다.</p>
         </div>
       </div>
 
@@ -873,6 +883,15 @@
         </div>
 
         <div class="filter-bar">
+          <select class="filter-select" id="filterRegion" onchange="applyFilters()" style="display:none;">
+            <option value="">전체 권역</option>
+            <option value="대구·경북">대구·경북</option>
+            <option value="수도권">수도권</option>
+            <option value="충청·강원">충청·강원</option>
+            <option value="부산·울산·경남">부산·울산·경남</option>
+            <option value="호남·제주">호남·제주</option>
+            <option value="교대·특수대">교대·특수대</option>
+          </select>
           <select class="filter-select" id="filterYear" onchange="applyFilters()">
             <option value="">전체 연도</option>
           </select>
@@ -976,81 +995,84 @@
     </div>
   </div>
 
-  <!-- 1단계: 초경량 인덱스 우선 동기 로드 (1초 이내 화면 렌더링) -->
+  <!-- 1단계: 초경량 인덱스 우선 로드 (0.1초 이내 화면 렌더링) -->
   <script src="interview_index.js"></script>
 
   <script>
-    // ================= 전역 상태 및 지연 로딩 관리 =================
+    // ================= 전역 상태 및 분할 JS 온디맨드 지연 로더 =================
+    window.INTERVIEW_EXT_CHUNKS = window.INTERVIEW_EXT_CHUNKS || {};
+    window.INTERVIEW_PASSAGE_DETAILS = window.INTERVIEW_PASSAGE_DETAILS || {};
+
     const STATE = {
       currentTab: 'archive',
       currentPage: 1,
       pageSize: 12,
-      fullDataLoaded: false,
-      fullDataLoading: false,
-      fullDataCallbacks: []
+      loadedChunks: new Set()
     };
 
-    // 2단계: 상세 데이터(interview_external_data.js) 비동기 지연 로딩 함수
-    function ensureFullDataLoaded(callback) {
-      if (STATE.fullDataLoaded && window.ARCHIVE_DATA) {
-        if (callback) callback();
-        return;
-      }
-      if (callback) STATE.fullDataCallbacks.push(callback);
-      if (STATE.fullDataLoading) return;
-
-      STATE.fullDataLoading = true;
-      const script = document.createElement('script');
-      script.src = 'interview_external_data.js?v=' + Date.now();
-      script.onload = function () {
-        STATE.fullDataLoaded = true;
-        STATE.fullDataLoading = false;
-        while (STATE.fullDataCallbacks.length > 0) {
-          const cb = STATE.fullDataCallbacks.shift();
-          try { cb(); } catch (e) { console.error(e); }
-        }
-        // 상세 데이터가 로드되면 현재 화면도 최신 데이터 기준으로 갱신
-        renderCurrentList();
-      };
-      script.onerror = function () {
-        STATE.fullDataLoading = false;
-        console.warn('상세 데이터 파일 로드 실패');
-      };
-      document.body.appendChild(script);
+    // 분할된 상세 JS 파일(interview_ext_dk.js, interview_ext_su.js, interview_ext_etc.js, interview_passage.js) 필요 시 1회 로드
+    function loadChunkScript(fileName) {
+      if (STATE.loadedChunks.has(fileName)) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const ver = encodeURIComponent((window.INTERVIEW_INDEX && window.INTERVIEW_INDEX.updatedAt) || Date.now());
+        const s = document.createElement('script');
+        s.src = `./${fileName}?v=${ver}`;
+        s.onload = () => {
+          STATE.loadedChunks.add(fileName);
+          resolve();
+        };
+        s.onerror = () => reject(new Error(fileName + ' 로드 실패'));
+        document.body.appendChild(s);
+      });
     }
 
-    // 초기 부팅: 경량 인덱스만으로 즉시 UI 렌더링 후 백그라운드 프리로드
+    // 인덱스 데이터 정규화 헬퍼 (구/신 필드명 양방향 호환)
+    function getInternalList() {
+      const idx = window.INTERVIEW_INDEX || {};
+      return idx.internalReviews || idx.archiveMeta || window.ARCHIVE_DATA || [];
+    }
+
+    function getExternalIndexList() {
+      const idx = window.INTERVIEW_INDEX || {};
+      return idx.externalIndex || idx.externalMeta || window.EXTERNAL_ARCHIVE_DATA || [];
+    }
+
+    function getPassageIndexList() {
+      const idx = window.INTERVIEW_INDEX || {};
+      return idx.passageIndex || idx.passageMeta || window.PASSAGE_ARCHIVE_DATA || [];
+    }
+
+    function getScheduleList() {
+      const idx = window.INTERVIEW_INDEX || {};
+      return idx.schedules || window.PUBLIC_SCHEDULES || [];
+    }
+
+    // 초기 부팅: 경량 인덱스만으로 즉시 UI 렌더링 (추가 대용량 다운로드 없음)
     window.addEventListener('DOMContentLoaded', function () {
       const idx = window.INTERVIEW_INDEX;
       if (idx) {
+        const internalCnt = idx.counts?.internal ?? idx.counts?.archive ?? getInternalList().length;
+        const externalCnt = idx.counts?.external ?? getExternalIndexList().length;
+        const passageCnt  = idx.counts?.passage  ?? idx.counts?.passages ?? getPassageIndexList().length;
+        const schedCnt    = idx.counts?.schedule ?? idx.counts?.schedules ?? getScheduleList().length;
+
         document.getElementById('syncStatusText').textContent = '최근 동기화: ' + (idx.updatedAt || '완료');
-        document.getElementById('cntArchive').textContent = idx.counts?.archive ?? 0;
-        document.getElementById('cntExternal').textContent = idx.counts?.external ?? 0;
-        document.getElementById('cntPassages').textContent = idx.counts?.passages ?? 0;
-        document.getElementById('cntSchedules').textContent = idx.counts?.schedules ?? 0;
+        document.getElementById('cntArchive').textContent = internalCnt;
+        document.getElementById('cntExternal').textContent = externalCnt;
+        document.getElementById('cntPassages').textContent = passageCnt;
+        document.getElementById('cntSchedules').textContent = schedCnt;
+
         populateYearFilter();
         renderCurrentList();
-        // 초기 화면 표시 0.5초 후 상세 데이터를 조용히 백그라운드 로딩
-        setTimeout(() => ensureFullDataLoaded(), 500);
       } else {
-        // 인덱스 파일이 아직 없을 경우 기존 데이터 파일 직접 로드
-        ensureFullDataLoaded(function () {
-          document.getElementById('syncStatusText').textContent = '데이터 로드 완료';
-          document.getElementById('cntArchive').textContent = (window.ARCHIVE_DATA || []).length;
-          document.getElementById('cntExternal').textContent = (window.EXTERNAL_ARCHIVE_DATA || []).length;
-          document.getElementById('cntPassages').textContent = (window.PASSAGE_ARCHIVE_DATA || []).length;
-          document.getElementById('cntSchedules').textContent = (window.PUBLIC_SCHEDULES || []).length;
-          populateYearFilter();
-          renderCurrentList();
-        });
+        document.getElementById('syncStatusText').textContent = '인덱스 대기 중';
       }
     });
 
     function populateYearFilter() {
-      const idx = window.INTERVIEW_INDEX;
       const years = new Set();
-      (idx?.archiveMeta || window.ARCHIVE_DATA || []).forEach(x => x.year && years.add(String(x.year)));
-      (idx?.externalMeta || window.EXTERNAL_ARCHIVE_DATA || []).forEach(x => x.year && years.add(String(x.year)));
+      getInternalList().forEach(x => x.year && years.add(String(x.year)));
+      getExternalIndexList().forEach(x => x.year && years.add(String(x.year)));
       const sel = document.getElementById('filterYear');
       Array.from(years).sort((a, b) => b.localeCompare(a)).forEach(y => {
         const opt = document.createElement('option');
@@ -1073,12 +1095,13 @@
       const activeBtn = document.getElementById('tab-' + tabName);
       if (activeBtn) activeBtn.classList.add('active');
 
-      // 제시문 탭은 상세 데이터에 본문이 있으므로 즉시 로드 보장
-      if (tabName === 'passages' && !STATE.fullDataLoaded) {
-        ensureFullDataLoaded(() => renderCurrentList());
-      } else {
-        renderCurrentList();
+      // 전국 대학 기출·후기 탭에서만 권역 필터 표시
+      const regionSel = document.getElementById('filterRegion');
+      if (regionSel) {
+        regionSel.style.display = (tabName === 'external') ? 'inline-block' : 'none';
       }
+
+      renderCurrentList();
     }
 
     function switchTabAndScroll(tabName) {
@@ -1088,16 +1111,32 @@
 
     function filterByCategory(cat) {
       document.getElementById('filterCategory').value = cat;
-      switchTabAndScroll('archive');
+      // 제시문 유형 클릭 시 제시문 탭이 아닌 경우 외부기출/복기에서 검색, 제시문이 많으면 외부기출로도 전환 가능
+      if (cat === '제시문' && getInternalList().filter(x => (x.interviewType || x.category || '').includes('제시문')).length === 0) {
+        switchTabAndScroll('passages');
+      } else {
+        switchTabAndScroll('archive');
+      }
     }
 
     function runHeroSearch() {
       const q = document.getElementById('heroSearchInput').value.trim();
       document.getElementById('filterKeyword').value = q;
+      // 선화여고 복기에 검색 결과가 0건이고 전국 대학 기출에 결과가 있으면 자동으로 전국 탭으로 이동
+      if (q) {
+        const kw = q.toLowerCase();
+        const hitInternal = getInternalList().some(item => JSON.stringify(item).toLowerCase().includes(kw));
+        const hitExternal = getExternalIndexList().some(item => JSON.stringify(item).toLowerCase().includes(kw));
+        if (!hitInternal && hitExternal) {
+          switchTabAndScroll('external');
+          return;
+        }
+      }
       switchTabAndScroll('archive');
     }
 
     function resetFilters() {
+      document.getElementById('filterRegion').value = '';
       document.getElementById('filterYear').value = '';
       document.getElementById('filterCategory').value = '';
       document.getElementById('filterKeyword').value = '';
@@ -1117,31 +1156,24 @@
 
     // ================= 목록 필터링 & 페이지네이션 렌더링 =================
     function getActiveDataset() {
-      const idx = window.INTERVIEW_INDEX;
-      if (STATE.currentTab === 'archive') {
-        return STATE.fullDataLoaded && window.ARCHIVE_DATA ? window.ARCHIVE_DATA : (idx?.archiveMeta || []);
-      }
-      if (STATE.currentTab === 'external') {
-        return STATE.fullDataLoaded && window.EXTERNAL_ARCHIVE_DATA ? window.EXTERNAL_ARCHIVE_DATA : (idx?.externalMeta || []);
-      }
-      if (STATE.currentTab === 'passages') {
-        return window.PASSAGE_ARCHIVE_DATA || [];
-      }
-      if (STATE.currentTab === 'schedules') {
-        return window.PUBLIC_SCHEDULES || idx?.schedules || [];
-      }
+      if (STATE.currentTab === 'archive') return getInternalList();
+      if (STATE.currentTab === 'external') return getExternalIndexList();
+      if (STATE.currentTab === 'passages') return getPassageIndexList();
+      if (STATE.currentTab === 'schedules') return getScheduleList();
       return [];
     }
 
     function renderCurrentList() {
       const rawList = getActiveDataset();
+      const regionVal = document.getElementById('filterRegion').value;
       const yearVal = document.getElementById('filterYear').value;
       const catVal = document.getElementById('filterCategory').value;
       const kwVal = document.getElementById('filterKeyword').value.trim().toLowerCase();
 
       const filtered = rawList.filter(item => {
+        if (STATE.currentTab === 'external' && regionVal && String(item.region || '').indexOf(regionVal) === -1) return false;
         if (yearVal && String(item.year || '') !== yearVal) return false;
-        const itemCat = item.category || item.type || '';
+        const itemCat = item.interviewType || item.category || item.type || '';
         if (catVal && itemCat.indexOf(catVal) === -1) return false;
         if (kwVal) {
           const hay = JSON.stringify(item).toLowerCase();
@@ -1158,7 +1190,7 @@
       const area = document.getElementById('recordListArea');
       if (slice.length === 0) {
         area.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--muted);">
-          조건에 일치하는 면접 자료가 없습니다. 검색어나 필터를 초기화해 보세요.
+          조건에 일치하는 면접 자료가 없습니다. 상단 탭(선화여고 복기 / 전국 대학 기출·후기 / 제시문)을 전환하거나 필터를 초기화해 보세요.
         </div>`;
         document.getElementById('paginationArea').innerHTML = '';
         return;
@@ -1170,49 +1202,64 @@
 
     function renderCardHtml(item) {
       if (STATE.currentTab === 'archive') {
+        const major = item.dept || item.major || '';
+        const adm = item.admType || item.admissionType || '';
+        const sub = item.subType || item.detailType || '';
+        const cat = item.interviewType || item.category || '학생부';
+        const sName = item.name || item.studentName || '선화졸업생';
         return `
           <div class="record-card" onclick="openDetailModal('archive', '${escapeAttr(item.id)}')">
             <div class="record-top">
               <div class="badge-row">
                 <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
-                <span class="badge badge-navy">${escapeHtml(item.category || '학생부')}</span>
+                <span class="badge badge-navy">${escapeHtml(cat)}</span>
                 ${item.result ? `<span class="badge badge-green">${escapeHtml(item.result)}</span>` : ''}
               </div>
-              <span class="record-meta">${escapeHtml(item.studentName || '선화졸업생')}</span>
+              <span class="record-meta">${escapeHtml(sName)}</span>
             </div>
-            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '')}</div>
-            <div class="record-meta">${escapeHtml(item.admissionType || '')} ${item.detailType ? '(' + escapeHtml(item.detailType) + ')' : ''}</div>
+            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+            <div class="record-meta">${escapeHtml(adm)} ${sub ? '(' + escapeHtml(sub) + ')' : ''}</div>
+            ${item.q1 ? `<div class="record-summary">Q. ${escapeHtml(item.q1)}</div>` : ''}
           </div>`;
       }
       if (STATE.currentTab === 'external') {
+        const major = item.dept || item.major || '';
+        const adm = item.admType || item.admissionType || '';
+        const cat = item.interviewType || item.category || '학생부';
         return `
           <div class="record-card" onclick="openDetailModal('external', '${escapeAttr(item.id)}')">
             <div class="record-top">
               <div class="badge-row">
                 <span class="badge badge-blue">${escapeHtml(item.region || '전국')}</span>
                 <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
-                <span class="badge badge-navy">${escapeHtml(item.category || '학생부')}</span>
+                <span class="badge badge-navy">${escapeHtml(cat)}</span>
               </div>
             </div>
-            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '')}</div>
-            <div class="record-meta">${escapeHtml(item.admissionType || '')}</div>
+            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+            <div class="record-meta">${escapeHtml(adm)}</div>
+            ${item.summary ? `<div class="record-summary">${escapeHtml(item.summary)}</div>` : ''}
           </div>`;
       }
       if (STATE.currentTab === 'passages') {
+        const gubun = item.gubun || item.type || '기출문제';
+        const preview = item.summary || (item.passage || '').slice(0, 80);
         return `
           <div class="record-card" onclick="openDetailModal('passages', '${escapeAttr(item.id)}')">
             <div class="record-top">
               <div class="badge-row">
-                <span class="badge badge-orange">${escapeHtml(item.type || '기출문제')}</span>
+                <span class="badge badge-orange">${escapeHtml(gubun)}</span>
                 <span class="badge badge-navy">${escapeHtml(item.track || '공통')}</span>
               </div>
               <span class="record-meta">${escapeHtml(item.source || '')}</span>
             </div>
             <div class="record-univ">${escapeHtml(item.univ)} 제시문 세트</div>
-            <div class="record-meta">${escapeHtml((item.passage || '').slice(0, 75))}...</div>
+            <div class="record-summary">${escapeHtml(preview)}...</div>
           </div>`;
       }
       // schedules
+      const major = item.dept || item.major || '전 모집단위';
+      const adm = item.type || item.admissionType || '';
+      const dateStr = item.date || item.interviewDate || '일정미정';
       const dDayBadge = item.dDay === null || item.dDay === undefined
         ? ''
         : (item.dDay === 0 ? 'D-Day' : (item.dDay > 0 ? 'D-' + item.dDay : '종료'));
@@ -1220,13 +1267,13 @@
         <div class="record-card">
           <div class="record-top">
             <div class="badge-row">
-              <span class="badge badge-orange">${escapeHtml(item.interviewDate || '일정미정')}</span>
+              <span class="badge badge-orange">${escapeHtml(dateStr)}</span>
               ${dDayBadge ? `<span class="badge badge-green">${dDayBadge}</span>` : ''}
               <span class="badge badge-navy">${escapeHtml(item.category || '면접')}</span>
             </div>
           </div>
-          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(item.major || '전 모집단위')}</div>
-          <div class="record-meta">${escapeHtml(item.admissionType || '')} ${item.note ? '· ' + escapeHtml(item.note) : ''}</div>
+          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+          <div class="record-meta">${escapeHtml(adm)} ${item.time ? '· ' + escapeHtml(item.time) : ''} ${item.place ? '· ' + escapeHtml(item.place) : ''} ${item.note ? '· ' + escapeHtml(item.note) : ''}</div>
         </div>`;
     }
 
@@ -1249,55 +1296,99 @@
       document.getElementById('explorerSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ================= 상세 보기 모달 (필요 시 즉시 상세 JS 로드) =================
-    function openDetailModal(type, id) {
-      document.getElementById('detailModalTitle').textContent = '상세 자료 불러오는 중...';
-      document.getElementById('detailModalBody').innerHTML = '<div style="padding:30px; text-align:center;">상세 복기 데이터를 불러오고 있습니다...</div>';
-      document.getElementById('detailModal').classList.add('open');
+    // ================= 상세 보기 모달 (분할된 권역/유형 JS 온디맨드 로드) =================
+    async function openDetailModal(type, id) {
+      const modal = document.getElementById('detailModal');
+      const titleEl = document.getElementById('detailModalTitle');
+      const bodyEl = document.getElementById('detailModalBody');
 
-      ensureFullDataLoaded(function () {
+      titleEl.textContent = '상세 자료 불러오는 중...';
+      bodyEl.innerHTML = '<div style="padding:30px; text-align:center; color:var(--muted);">해당 대학 면접 복기 본문을 불러오고 있습니다...</div>';
+      modal.classList.add('open');
+
+      try {
         if (type === 'archive') {
-          const item = (window.ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
+          const item = getInternalList().find(x => String(x.id) === String(id));
           if (!item) return;
-          document.getElementById('detailModalTitle').textContent = `${item.univ} · ${item.major} (${item.year}학년도)`;
-          document.getElementById('detailModalBody').innerHTML = `
+          const major = item.dept || item.major || '';
+          const adm = item.admType || item.admissionType || '';
+          const sub = item.subType || item.detailType || '';
+          const cat = item.interviewType || item.category || '학생부';
+          const sName = item.name || item.studentName || '선화졸업생';
+          const method = item.format || item.method || '';
+          const ans = item.answer || item.answerSummary || '';
+          const mood = item.mood || item.atmosphere || '';
+          const tip = item.tip || item.advice || '';
+
+          titleEl.textContent = `${item.univ} · ${major} (${item.year}학년도)`;
+          bodyEl.innerHTML = `
             <div class="detail-block">
               <span class="detail-label">📌 기본 정보</span>
-              전형: ${escapeHtml(item.admissionType)} ${item.detailType ? '(' + escapeHtml(item.detailType) + ')' : ''} | 유형: ${escapeHtml(item.category)} | 복기자: ${escapeHtml(item.studentName)} | 결과: ${escapeHtml(item.result || '-')}
+              전형: ${escapeHtml(adm)} ${sub ? '(' + escapeHtml(sub) + ')' : ''} | 유형: ${escapeHtml(cat)} | 복기자: ${escapeHtml(sName)} | 결과: ${escapeHtml(item.result || '-')}
             </div>
-            ${item.method ? `<div class="detail-block"><span class="detail-label">🕒 면접 진행 방식</span>${escapeHtml(item.method)}</div>` : ''}
+            ${method ? `<div class="detail-block"><span class="detail-label">🕒 면접 진행 방식</span>${escapeHtml(method)}</div>` : ''}
             ${item.q1 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 1</span>${escapeHtml(item.q1)}</div>` : ''}
             ${item.q2 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 2</span>${escapeHtml(item.q2)}</div>` : ''}
             ${item.q3 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 3</span>${escapeHtml(item.q3)}</div>` : ''}
-            ${item.answerSummary ? `<div class="detail-block"><span class="detail-label">💡 선배 답변 요지 및 복기</span>${escapeHtml(item.answerSummary)}</div>` : ''}
-            ${item.atmosphere ? `<div class="detail-block"><span class="detail-label">👀 면접관 반응 및 분위기</span>${escapeHtml(item.atmosphere)}</div>` : ''}
-            ${item.advice ? `<div class="detail-block"><span class="detail-label">🧡 후배를 위한 조언</span>${escapeHtml(item.advice)}</div>` : ''}
+            ${ans ? `<div class="detail-block"><span class="detail-label">💡 선배 답변 요지 및 복기</span>${escapeHtml(ans)}</div>` : ''}
+            ${mood ? `<div class="detail-block"><span class="detail-label">👀 면접관 반응 및 분위기</span>${escapeHtml(mood)}</div>` : ''}
+            ${tip ? `<div class="detail-block"><span class="detail-label">🧡 후배를 위한 조언</span>${escapeHtml(tip)}</div>` : ''}
           `;
         } else if (type === 'external') {
-          const item = (window.EXTERNAL_ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
-          if (!item) return;
-          document.getElementById('detailModalTitle').textContent = `${item.univ} · ${item.major} (${item.year}학년도)`;
-          document.getElementById('detailModalBody').innerHTML = `
+          const meta = getExternalIndexList().find(x => String(x.id) === String(id));
+          if (!meta) return;
+
+          // 해당 권역 분할 JS가 아직 메모리에 없으면 즉시 로드
+          if (!window.INTERVIEW_EXT_CHUNKS[id]) {
+            const chunkFile = meta.chunk === 'dk' ? 'interview_ext_dk.js'
+                            : meta.chunk === 'su' ? 'interview_ext_su.js'
+                            : 'interview_ext_etc.js';
+            await loadChunkScript(chunkFile);
+          }
+
+          const detail = window.INTERVIEW_EXT_CHUNKS[id] || meta;
+          const major = meta.dept || meta.major || '';
+          const adm = meta.admType || meta.admissionType || '';
+          const cat = meta.interviewType || meta.category || '학생부';
+          const timeComm = detail.timeComm || meta.metaInfo || '';
+          const proc = detail.proc || detail.procedure || '';
+          const qa = detail.qa || detail.qaText || meta.summary || '';
+          const tip = detail.tip || detail.advice || '';
+
+          titleEl.textContent = `${meta.univ} · ${major} (${meta.year}학년도)`;
+          bodyEl.innerHTML = `
             <div class="detail-block">
               <span class="detail-label">📌 전형 정보</span>
-              권역: ${escapeHtml(item.region)} | 전형: ${escapeHtml(item.admissionType)} | 유형: ${escapeHtml(item.category)} | ${escapeHtml(item.metaInfo || '')}
+              권역: ${escapeHtml(meta.region)} | 전형: ${escapeHtml(adm)} | 유형: ${escapeHtml(cat)} ${timeComm ? '| ' + escapeHtml(timeComm) : ''}
             </div>
-            ${item.procedure ? `<div class="detail-block"><span class="detail-label">📋 진행 절차 및 유의사항</span>${escapeHtml(item.procedure)}</div>` : ''}
-            <div class="detail-block"><span class="detail-label">💬 질문 및 답변 복기</span>${escapeHtml(item.qaText)}</div>
-            ${item.advice ? `<div class="detail-block"><span class="detail-label">💡 후배 당부 팁</span>${escapeHtml(item.advice)}</div>` : ''}
+            ${proc ? `<div class="detail-block"><span class="detail-label">📋 진행 절차 및 유의사항</span>${escapeHtml(proc)}</div>` : ''}
+            <div class="detail-block"><span class="detail-label">💬 질문 및 답변 복기</span>${escapeHtml(qa)}</div>
+            ${tip ? `<div class="detail-block"><span class="detail-label">💡 후배 당부 팁</span>${escapeHtml(tip)}</div>` : ''}
           `;
         } else if (type === 'passages') {
-          const item = (window.PASSAGE_ARCHIVE_DATA || []).find(x => String(x.id) === String(id));
-          if (!item) return;
-          document.getElementById('detailModalTitle').textContent = `${item.univ} 제시문 기출·모의 (${item.track})`;
-          document.getElementById('detailModalBody').innerHTML = `
-            <div class="detail-block"><span class="detail-label">📖 제시문</span>${escapeHtml(item.passage)}</div>
-            <div class="detail-block"><span class="detail-label">❓ 논제 및 질문</span>${escapeHtml(item.questions)}</div>
-            ${item.keywords ? `<div class="detail-block"><span class="detail-label">🔑 핵심 키워드</span>${escapeHtml(item.keywords)}</div>` : ''}
-            ${item.modelAnswer ? `<div class="detail-block"><span class="detail-label">✅ 모범 답안 요지</span>${escapeHtml(item.modelAnswer)}</div>` : ''}
+          const meta = getPassageIndexList().find(x => String(x.id) === String(id));
+          if (!meta) return;
+
+          if (!window.INTERVIEW_PASSAGE_DETAILS[id]) {
+            await loadChunkScript('interview_passage.js');
+          }
+
+          const detail = window.INTERVIEW_PASSAGE_DETAILS[id] || meta;
+          const passage = detail.passage || meta.passage || '';
+          const questions = detail.questions || meta.questions || '';
+          const answer = detail.answer || detail.modelAnswer || meta.modelAnswer || '';
+
+          titleEl.textContent = `${meta.univ} 제시문 기출·모의 (${meta.track})`;
+          bodyEl.innerHTML = `
+            <div class="detail-block"><span class="detail-label">📖 제시문</span>${escapeHtml(passage)}</div>
+            <div class="detail-block"><span class="detail-label">❓ 논제 및 질문</span>${escapeHtml(questions)}</div>
+            ${meta.keywords ? `<div class="detail-block"><span class="detail-label">🔑 핵심 키워드</span>${escapeHtml(meta.keywords)}</div>` : ''}
+            ${answer ? `<div class="detail-block"><span class="detail-label">✅ 모범 답안 요지</span>${escapeHtml(answer)}</div>` : ''}
           `;
         }
-      });
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="detail-block" style="color:#B91C1C;">데이터를 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br>(${escapeHtml(err.message)})</div>`;
+      }
     }
 
     function openFieldGuide(field) {
@@ -1334,13 +1425,12 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // ================= 실전 연습실 타이머 & 랜덤 질문 =================
+    // ================= 실전 연습실 타이머 & 랜덤 질문 (인덱스 기반 즉시 출제) =================
     let timerSeconds = 300;
     let timerInterval = null;
 
     function openSimulatorModal() {
       document.getElementById('simulatorModal').classList.add('open');
-      ensureFullDataLoaded();
     }
 
     function setTimerSeconds(sec) {
@@ -1384,22 +1474,22 @@
     }
 
     function pickRandomQuestion() {
-      ensureFullDataLoaded(function () {
-        const pool = [];
-        (window.ARCHIVE_DATA || []).forEach(r => {
-          if (r.q1) pool.push(`[${r.univ} · ${r.major}] ${r.q1}`);
-          if (r.q2) pool.push(`[${r.univ} · ${r.major}] ${r.q2}`);
-        });
-        (window.EXTERNAL_ARCHIVE_DATA || []).forEach(e => {
-          if (e.qaText) pool.push(`[${e.univ} · ${e.major}] ${e.qaText.split('\n')[0]}`);
-        });
-        if (pool.length === 0) {
-          document.getElementById('randomQuestionText').textContent = '등록된 질문 데이터가 없습니다.';
-          return;
-        }
-        const picked = pool[Math.floor(Math.random() * pool.length)];
-        document.getElementById('randomQuestionText').textContent = picked;
+      const pool = [];
+      getInternalList().forEach(r => {
+        const major = r.dept || r.major || '';
+        if (r.q1) pool.push(`[${r.univ} · ${major}] ${r.q1}`);
+        if (r.q2) pool.push(`[${r.univ} · ${major}] ${r.q2}`);
       });
+      getExternalIndexList().forEach(e => {
+        const major = e.dept || e.major || '';
+        if (e.summary) pool.push(`[${e.univ} · ${major}] ${e.summary}`);
+      });
+      if (pool.length === 0) {
+        document.getElementById('randomQuestionText').textContent = '등록된 질문 데이터가 없습니다.';
+        return;
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('randomQuestionText').textContent = picked;
     }
 
     function escapeHtml(str) {
