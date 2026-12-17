@@ -1473,23 +1473,66 @@
       document.getElementById('timerDisplay').textContent = `${m}:${s}`;
     }
 
-    function pickRandomQuestion() {
-      const pool = [];
+    async function pickRandomQuestion() {
+      const boxText = document.getElementById('randomQuestionText');
+      const candidates = [];
+
       getInternalList().forEach(r => {
         const major = r.dept || r.major || '';
-        if (r.q1) pool.push(`[${r.univ} · ${major}] ${r.q1}`);
-        if (r.q2) pool.push(`[${r.univ} · ${major}] ${r.q2}`);
+        if (r.q1) candidates.push({ type: 'archive', label: `[${r.univ} · ${major}]`, text: r.q1 });
+        if (r.q2) candidates.push({ type: 'archive', label: `[${r.univ} · ${major}]`, text: r.q2 });
       });
       getExternalIndexList().forEach(e => {
-        const major = e.dept || e.major || '';
-        if (e.summary) pool.push(`[${e.univ} · ${major}] ${e.summary}`);
+        candidates.push({ type: 'external', meta: e });
       });
-      if (pool.length === 0) {
-        document.getElementById('randomQuestionText').textContent = '등록된 질문 데이터가 없습니다.';
+
+      if (candidates.length === 0) {
+        boxText.textContent = '등록된 질문 데이터가 없습니다.';
         return;
       }
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById('randomQuestionText').textContent = picked;
+
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+
+      // 1) 선화여고 자체 복기인 경우
+      if (pick.type === 'archive') {
+        const cleanQ = String(pick.text).replace(/\\n/g, '\n').trim();
+        boxText.style.whiteSpace = 'pre-line';
+        boxText.textContent = `${pick.label} ${cleanQ}`;
+        return;
+      }
+
+      // 2) 외부기출인 경우: 해당 권역 상세 JS에서 잘리지 않은 원문 질문 추출
+      const meta = pick.meta;
+      const major = meta.dept || meta.major || '';
+      boxText.textContent = '질문을 불러오는 중...';
+
+      try {
+        if (!window.INTERVIEW_EXT_CHUNKS[meta.id]) {
+          const chunkFile = meta.chunk === 'dk' ? 'interview_ext_dk.js'
+                          : meta.chunk === 'su' ? 'interview_ext_su.js'
+                          : 'interview_ext_etc.js';
+          await loadChunkScript(chunkFile);
+        }
+        const detail = window.INTERVIEW_EXT_CHUNKS[meta.id] || {};
+        const rawQa = String(detail.qa || detail.qaText || meta.summary || '').replace(/\\n/g, '\n');
+
+        // Q. 또는 Q: 로 시작하는 질문 줄만 추출 (답변 A: 제외)
+        const qLines = rawQa
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(l => /^Q[\.\:\s]/.test(l) || /^질문[\.\:\s]/.test(l));
+
+        const finalQ = qLines.length > 0
+          ? qLines[Math.floor(Math.random() * qLines.length)]
+          : rawQa.split(/\r?\n/)[0].trim();
+
+        boxText.style.whiteSpace = 'pre-line';
+        boxText.textContent = `[${meta.univ} · ${major}] ${finalQ}`;
+      } catch (err) {
+        const fallback = String(meta.summary || '').replace(/\\n/g, '\n').trim();
+        boxText.style.whiteSpace = 'pre-line';
+        boxText.textContent = `[${meta.univ} · ${major}] ${fallback}`;
+      }
     }
 
     function escapeHtml(str) {
