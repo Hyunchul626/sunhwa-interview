@@ -1171,7 +1171,27 @@
           <input type="text" class="filter-input" id="filterKeyword" placeholder="대학명, 학과명, 질문 키워드 검색..." onkeyup="applyFilters()" />
           <button class="reset-btn" onclick="resetFilters()">초기화</button>
         </div>
+<!-- 내 면접 일정표 직접 등록 영역 (대학별 면접 일정 탭 전용) -->
+        <div id="myScheduleBox" style="display:none; padding:18px 20px; border-bottom:1px solid var(--border); background:#FFFBF7;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:15px; font-weight:800; color:var(--navy);">📅 내 면접 일정표 (이 기기에 자동 저장)</div>
+              <div style="font-size:12px; color:var(--muted);">지원한 대학·면접 날짜를 추가하면 D-Day가 자동으로 계산됩니다.</div>
+            </div>
+            <button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="clearMySchedules()">내 일정 전체 비우기</button>
+          </div>
 
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; margin-bottom:14px;">
+            <input type="text" class="filter-input" id="mySchedUniv" placeholder="대학명 (예: 동국대)" style="min-width:0;" />
+            <input type="text" class="filter-input" id="mySchedDept" placeholder="학과 (예: 간호학과)" style="min-width:0;" />
+            <input type="text" class="filter-input" id="mySchedType" placeholder="전형/유형 (예: 학생부)" style="min-width:0;" />
+            <input type="date" class="filter-input" id="mySchedDate" style="min-width:0;" />
+            <input type="text" class="filter-input" id="mySchedTime" placeholder="시간·장소 (선택)" style="min-width:0;" />
+            <button type="button" class="btn-primary" style="padding:8px 14px;" onclick="addMySchedule()">+ 일정 추가</button>
+          </div>
+
+          <div id="myScheduleList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;"></div>
+        </div>
         <div class="list-area" id="recordListArea"></div>
         <div class="pagination" id="paginationArea"></div>
       </div>
@@ -1512,13 +1532,18 @@
       resetFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function switchTab(tabName) {
+   function switchTab(tabName) {
       STATE.currentTab = tabName;
       STATE.currentPage = 1;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById('tab-' + tabName);
       if (activeBtn) activeBtn.classList.add('active');
       document.getElementById('filterRegion').style.display = (tabName === 'external') ? 'inline-block' : 'none';
+      const mySchedBox = document.getElementById('myScheduleBox');
+      if (mySchedBox) {
+        mySchedBox.style.display = (tabName === 'schedules') ? 'block' : 'none';
+        if (tabName === 'schedules') renderMySchedules();
+      }
       renderCurrentList();
     }
     function switchTabAndScroll(tabName) {
@@ -2006,6 +2031,91 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
+    }
+    // ================= 내 면접 일정표 (브라우저 localStorage 저장) =================
+    function getMySchedules() {
+      try { return JSON.parse(localStorage.getItem('sunhwa_my_schedules') || '[]'); } catch (e) { return []; }
+    }
+
+    function setMySchedules(list) {
+      localStorage.setItem('sunhwa_my_schedules', JSON.stringify(list));
+    }
+
+    function calcMyDDay(dateStr) {
+      if (!dateStr) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      if (isNaN(target.getTime())) return null;
+      return Math.round((target - today) / 86400000);
+    }
+
+    function addMySchedule() {
+      const univ = document.getElementById('mySchedUniv').value.trim();
+      const dept = document.getElementById('mySchedDept').value.trim();
+      const type = document.getElementById('mySchedType').value.trim() || '면접';
+      const date = document.getElementById('mySchedDate').value;
+      const time = document.getElementById('mySchedTime').value.trim();
+
+      if (!univ || !date) {
+        showToast('대학명과 면접 날짜를 입력해 주세요.');
+        return;
+      }
+
+      const list = getMySchedules();
+      list.push({ id: Date.now(), univ, dept, type, date, time });
+      list.sort((a, b) => a.date.localeCompare(b.date));
+      setMySchedules(list);
+
+      document.getElementById('mySchedUniv').value = '';
+      document.getElementById('mySchedDept').value = '';
+      document.getElementById('mySchedType').value = '';
+      document.getElementById('mySchedDate').value = '';
+      document.getElementById('mySchedTime').value = '';
+
+      renderMySchedules();
+      showToast('내 면접 일정표에 추가되었습니다.');
+    }
+
+    function removeMySchedule(id) {
+      const list = getMySchedules().filter(item => item.id !== id);
+      setMySchedules(list);
+      renderMySchedules();
+      showToast('일정을 삭제했습니다.');
+    }
+
+    function clearMySchedules() {
+      setMySchedules([]);
+      renderMySchedules();
+      showToast('내 면접 일정표를 비웠습니다.');
+    }
+
+    function renderMySchedules() {
+      const area = document.getElementById('myScheduleList');
+      if (!area) return;
+      const list = getMySchedules();
+      if (list.length === 0) {
+        area.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:var(--muted); padding:10px 0;">아직 등록한 내 면접 일정이 없습니다. 위 칸에 지원 대학과 날짜를 입력해 보세요.</div>`;
+        return;
+      }
+      area.innerHTML = list.map(item => {
+        const d = calcMyDDay(item.date);
+        const badge = d === null ? '' : (d === 0 ? 'D-Day' : (d > 0 ? 'D-' + d : '종료'));
+        return `
+          <div style="background:#fff; border:1px solid var(--primary-border); border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="badge badge-orange">${escapeHtml(item.date)}</span>
+                ${badge ? `<span class="badge badge-green">${badge}</span>` : ''}
+                <span class="badge badge-navy">${escapeHtml(item.type)}</span>
+              </div>
+              <div style="font-size:14.5px; font-weight:800; color:var(--navy);">${escapeHtml(item.univ)}${item.dept ? ' · ' + escapeHtml(item.dept) : ''}</div>
+              ${item.time ? `<div style="font-size:12px; color:var(--muted); margin-top:2px;">${escapeHtml(item.time)}</div>` : ''}
+            </div>
+            <button type="button" class="btn-outline" style="padding:4px 9px; font-size:11.5px; flex-shrink:0;" onclick="removeMySchedule(${item.id})">삭제</button>
+          </div>
+        `;
+      }).join('');
     }
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
