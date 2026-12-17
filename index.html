@@ -112,7 +112,7 @@
       background: var(--primary-light);
       color: var(--primary);
     }
-  .nav-dropdown {
+    .nav-dropdown {
       position: absolute;
       top: 100%;
       left: 0;
@@ -128,7 +128,6 @@
       gap: 2px;
       z-index: 150;
     }
-    /* 버튼과 드롭다운 사이의 빈 틈을 메워주는 투명 영역 */
     .nav-dropdown::before {
       content: '';
       position: absolute;
@@ -495,6 +494,285 @@
     }
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+    /* ================= 실전 연습실 (4탭 + 우측 타이머 복원) ================= */
+    .practice-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .practice-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .practice-tabs { grid-template-columns: 1fr; } }
+
+    .practice-tab-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .practice-tab-card:hover {
+      border-color: var(--primary-border);
+      background: #FFFDFB;
+    }
+    .practice-tab-card.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+    }
+    .pt-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .practice-tab-card.active .pt-icon {
+      background: #fff;
+    }
+    .pt-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pt-count {
+      font-size: 11px;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: var(--slate);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .pt-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .practice-layout { grid-template-columns: 1fr; } }
+
+    .practice-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .step-num-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .practice-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .q-display-box {
+      background: #FFFBF7;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .q-display-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 8px;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .q-display-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .q-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .answer-order-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .answer-order-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ao-card {
+      background: #FFFBF7;
+      border: 1px solid #FDE6D2;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .ao-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .ao-desc {
+      font-size: 11.5px;
+      color: var(--slate);
+    }
+
+    .timer-side-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 84px;
+    }
+    .timer-side-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .timer-display {
+      font-size: 46px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary);
+      margin: 10px 0 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .timer-preset-btn {
+      padding: 7px 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--navy);
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .timer-preset-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      box-shadow: inset 0 1px 3px rgba(232, 93, 4, 0.2);
+    }
+    .timer-main-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 42px;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .timer-auto-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+    .timer-tip {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      line-height: 1.5;
+    }
+
+    .saved-q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+    }
+    .checklist-item.checked {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: #166534;
+    }
+    .checklist-item input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+    .gen-textarea {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+      resize: vertical;
+    }
+    .gen-result-card {
+      background: #FFFBF7;
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
     /* ================= 하단 5단계 준비 일정 ================= */
     .steps-grid {
       display: grid;
@@ -504,7 +782,7 @@
     @media (max-width: 960px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 540px) { .steps-grid { grid-template-columns: 1fr; } }
 
- .step-card {
+    .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -512,6 +790,9 @@
       position: relative;
       cursor: pointer;
       transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .step-card:hover {
       border-color: var(--primary);
@@ -527,6 +808,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 8px;
+      width: fit-content;
     }
     .step-card h4 {
       font-size: 15px;
@@ -536,9 +818,10 @@
     .step-card p {
       font-size: 12.5px;
       color: var(--slate);
+      margin-bottom: 12px;
     }
 
-    /* ================= 상세 보기 모달 & 실전 타이머 모달 ================= */
+    /* ================= 상세 보기 모달 ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -597,21 +880,6 @@
       display: block;
     }
 
-    .timer-display {
-      font-size: 48px;
-      font-weight: 800;
-      text-align: center;
-      color: var(--primary);
-      margin: 18px 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
     .btn-primary {
       background: var(--primary);
       color: #fff;
@@ -619,7 +887,9 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
+      transition: 0.15s;
     }
+    .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline {
       border: 1px solid var(--border);
       background: #fff;
@@ -628,13 +898,10 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
+      transition: 0.15s;
     }
-     .timer-preset-btn.active {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border-color: var(--primary);
-      box-shadow: inset 0 1px 3px rgba(232, 93, 4, 0.2);
-    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
     footer {
       text-align: center;
       padding: 28px 20px;
@@ -644,27 +911,29 @@
       color: var(--muted);
     }
 
-    /* =========================================================
-       [모바일 & 태블릿 반응형 레이아웃 보정]
-       ========================================================= */
+    /* 토스트 알림 */
+    #toastMsg {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 41, 59, 0.94);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ================= 모바일 & 태블릿 반응형 레이아웃 보정 ================= */
     @media (max-width: 900px) {
-      .topbar {
-        height: auto !important;
-        min-height: auto !important;
-        position: sticky !important;
-      }
-      .topbar-inner {
-        height: auto !important;
-        min-height: auto !important;
-        flex-wrap: wrap !important;
-        padding: 10px 14px !important;
-        gap: 8px !important;
-      }
-      .brand, .brand * {
-        white-space: nowrap !important;
-        word-break: keep-all !important;
-      }
-      .topbar nav, .topbar-nav, .nav-links, .nav-menu {
+      .topbar { height: auto !important; min-height: auto !important; position: sticky !important; }
+      .topbar-inner { height: auto !important; min-height: auto !important; flex-wrap: wrap !important; padding: 10px 14px !important; gap: 8px !important; }
+      .brand, .brand * { white-space: nowrap !important; word-break: keep-all !important; }
+      .topbar nav, .nav-groups {
         order: 3 !important;
         width: 100% !important;
         display: flex !important;
@@ -676,47 +945,19 @@
         border-top: 1px solid #f1f3f5 !important;
         scrollbar-width: none;
       }
-      .topbar nav::-webkit-scrollbar, .topbar-nav::-webkit-scrollbar {
-        display: none;
-      }
-      .topbar nav a, .topbar nav button, .topbar-nav a, .topbar-nav button {
-        flex: 0 0 auto !important;
-        white-space: nowrap !important;
-        word-break: keep-all !important;
-        font-size: 13px !important;
-        padding: 6px 11px !important;
-      }
-      .hero, .hero-section {
-        padding-top: 24px !important;
-      }
-      .hero h1, .hero-title {
-        font-size: 24px !important;
-        line-height: 1.35 !important;
-        word-break: keep-all !important;
-      }
-      .search-box, .hero-search {
-        flex-direction: column !important;
-        padding: 10px !important;
-        gap: 8px !important;
-      }
-      .search-box input, .hero-search input {
-        width: 100% !important;
-        font-size: 16px !important;
-      }
-      .search-box button, .hero-search button {
-        width: 100% !important;
-        padding: 12px !important;
-      }
+      .topbar nav::-webkit-scrollbar { display: none; }
+      .nav-group-btn { flex: 0 0 auto !important; white-space: nowrap !important; font-size: 13px !important; padding: 6px 11px !important; }
+      .nav-dropdown { display: none !important; }
+      .hero { padding-top: 24px !important; }
+      .hero h1 { font-size: 24px !important; line-height: 1.35 !important; word-break: keep-all !important; }
+      .search-box { flex-direction: column !important; padding: 10px !important; gap: 8px !important; }
+      .search-box input { width: 100% !important; font-size: 16px !important; }
+      .search-box button { width: 100% !important; padding: 12px !important; }
+      .filter-input, .filter-select, .gen-textarea { font-size: 16px !important; }
     }
-
     @media (min-width: 600px) and (max-width: 900px) {
-      .search-box, .hero-search {
-        flex-direction: row !important;
-      }
-      .search-box button, .hero-search button {
-        width: auto !important;
-        white-space: nowrap !important;
-      }
+      .search-box { flex-direction: row !important; }
+      .search-box button { width: auto !important; white-space: nowrap !important; }
     }
   </style>
 </head>
@@ -754,10 +995,12 @@
         </div>
 
         <div class="nav-group">
-          <button class="nav-group-btn" onclick="openSimulatorModal()">⏱️ 실전 연습실</button>
+          <button class="nav-group-btn" onclick="goPracticeTab('random')">⏱️ 실전 연습실</button>
           <div class="nav-dropdown">
-            <button onclick="openSimulatorModal()">실전 면접 타이머·랜덤 질문</button>
-            <button onclick="switchTabAndScroll('passages')">제시문 기출·모의 세트</button>
+            <button onclick="goPracticeTab('random')">질문 뽑아 답하기 (타이머)</button>
+            <button onclick="goPracticeTab('generator')">내 학생부로 질문 만들기</button>
+            <button onclick="goPracticeTab('saved')">내 질문 모음</button>
+            <button onclick="goPracticeTab('checklist')">면접 전 점검표</button>
           </div>
         </div>
 
@@ -888,12 +1131,12 @@
       </div>
     </section>
 
-    <!-- 5. 통합 아카이브 탐색기 (경량 인덱스 즉시 렌더링 + 상세 온디맨드 지연 로딩) -->
+    <!-- 5. 통합 아카이브 탐색기 -->
     <section class="section" id="explorerSection">
       <div class="section-head">
         <div>
           <h2 class="section-title">🗂️ 면접 데이터 통합 탐색기</h2>
-          <p class="section-desc" id="explorerSubtitle">목록은 즉시 표시되며, 카드를 클릭하면 해당 권역·유형 상세 본문만 즉시 불러옵니다.</p>
+          <p class="section-desc">목록은 즉시 표시되며, 카드를 클릭하면 해당 권역·유형 상세 본문만 즉시 불러옵니다.</p>
         </div>
       </div>
 
@@ -929,54 +1172,196 @@
           <button class="reset-btn" onclick="resetFilters()">초기화</button>
         </div>
 
-        <div class="list-area" id="recordListArea">
-          <!-- JS로 렌더링 -->
-        </div>
-
+        <div class="list-area" id="recordListArea"></div>
         <div class="pagination" id="paginationArea"></div>
       </div>
     </section>
 
-    <!-- 6. 하단 5단계 준비 일정 로드맵 -->
+    <!-- 6. 실전 연습실 (온무실 4탭 + 우측 타이머 복원) -->
+    <section class="section" id="practiceSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">⏱️ 실전 연습실</h2>
+          <p class="section-desc">질문을 고르고, 시간을 재며 소리 내어 답하고, 막힌 질문은 모아 다시 연습하세요.</p>
+        </div>
+      </div>
+
+      <div class="practice-tabs">
+        <div class="practice-tab-card active" id="ptab-random" onclick="switchPracticeTab('random')">
+          <div class="pt-icon">💬</div>
+          <div>
+            <div class="pt-title">질문 뽑아 답하기</div>
+            <div class="pt-sub">질문을 뽑아 시간 재며 답해요</div>
+          </div>
+        </div>
+        <div class="practice-tab-card" id="ptab-generator" onclick="switchPracticeTab('generator')">
+          <div class="pt-icon">📝</div>
+          <div>
+            <div class="pt-title">내 학생부로 질문 만들기</div>
+            <div class="pt-sub">내 활동으로 예상 질문 만들기</div>
+          </div>
+        </div>
+        <div class="practice-tab-card" id="ptab-saved" onclick="switchPracticeTab('saved')">
+          <div class="pt-icon">⭐</div>
+          <div>
+            <div class="pt-title">내 질문 모음 <span class="pt-count" id="savedQCount">0</span></div>
+            <div class="pt-sub">★ 표시한 질문 다시 보기</div>
+          </div>
+        </div>
+        <div class="practice-tab-card" id="ptab-checklist" onclick="switchPracticeTab('checklist')">
+          <div class="pt-icon">✅</div>
+          <div>
+            <div class="pt-title">면접 전 점검표 <span class="pt-count" id="checklistProgress">0/12</span></div>
+            <div class="pt-sub">D-7부터 당일까지 확인할 것</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <!-- 좌측 메인 연습 패널 -->
+        <div class="practice-panel">
+          <!-- 탭 1: 질문 뽑아 답하기 -->
+          <div id="pview-random">
+            <div class="step-badge-row"><span class="step-num-circle">1</span> 어떤 질문으로 연습할까요?</div>
+            <div class="practice-filter-row">
+              <select class="filter-select" id="practiceSource">
+                <option value="all">전체 질문</option>
+                <option value="archive">선화여고 선배 복기</option>
+                <option value="external">전국 대학 기출·후기</option>
+                <option value="common">공통 필수 질문</option>
+              </select>
+              <select class="filter-select" id="practiceUniv">
+                <option value="">모든 대학</option>
+              </select>
+              <input type="text" class="filter-input" id="practiceKeyword" placeholder="학과·키워드 (선택)" style="min-width:160px;" />
+            </div>
+
+            <div class="step-badge-row"><span class="step-num-circle">2</span> 질문을 읽고 소리 내어 답하세요</div>
+            <div class="q-display-box">
+              <div class="q-display-text" id="practiceQuestionText">우리 대학과 해당 학과에 지원하게 된 구체적인 동기와 입학 후 학업 계획을 말씀해 주세요.</div>
+              <div class="q-display-meta" id="practiceQuestionMeta">공통 · 전 계열 (필수)</div>
+              <div class="q-action-row">
+                <button class="btn-primary" onclick="pickPracticeQuestion()">새 질문 뽑기</button>
+                <button class="btn-outline" onclick="saveCurrentQuestion()">★ 내 질문 모음에 담기</button>
+              </div>
+            </div>
+
+            <div class="step-badge-row"><span class="step-num-circle">3</span> 답변은 이 순서로</div>
+            <div class="answer-order-grid">
+              <div class="ao-card"><div class="ao-title">① 결론 먼저</div><div class="ao-desc">답을 한 문장으로</div></div>
+              <div class="ao-card"><div class="ao-title">② 근거·경험</div><div class="ao-desc">학생부 속 장면 하나</div></div>
+              <div class="ao-card"><div class="ao-title">③ 배운 점</div><div class="ao-desc">생각·행동의 변화</div></div>
+              <div class="ao-card"><div class="ao-title">④ 연결</div><div class="ao-desc">전공·앞으로의 계획</div></div>
+            </div>
+          </div>
+
+          <!-- 탭 2: 내 학생부로 질문 만들기 -->
+          <div id="pview-generator" style="display:none;">
+            <div class="step-badge-row"><span class="step-num-circle">1</span> 내 학생부 활동 문장을 붙여넣으세요</div>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+              세특·창체·동아리 중 핵심 활동 2~3문장을 넣으면 기본 예상 질문과 2단계 꼬리질문을 자동으로 만들어 줍니다. (브라우저에서만 처리되며 서버에 저장되지 않습니다.)
+            </p>
+            <textarea class="gen-textarea" id="studentRecordInput" placeholder="예: 생명과학 실험 중 효소 반응 속도에 미치는 온도와 pH의 영향을 탐구하고, 최적 조건을 그래프로 분석하여 보고서를 작성함."></textarea>
+            <div style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="generateCustomQuestions()">예상 질문·꼬리질문 생성</button>
+              <button class="btn-outline" onclick="document.getElementById('studentRecordInput').value=''; document.getElementById('generatedQuestionsArea').innerHTML='';">지우기</button>
+            </div>
+            <div id="generatedQuestionsArea"></div>
+          </div>
+
+          <!-- 탭 3: 내 질문 모음 -->
+          <div id="pview-saved" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div class="step-badge-row" style="margin:0;">⭐ 저장한 질문 모음</div>
+              <button class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="clearSavedQuestions()">전체 비우기</button>
+            </div>
+            <div id="savedQuestionsList"></div>
+          </div>
+
+          <!-- 탭 4: 면접 전 점검표 -->
+          <div id="pview-checklist" style="display:none;">
+            <div class="step-badge-row">✅ 면접 전 D-7 ~ 당일 점검표 (자동 저장)</div>
+            <div id="checklistContainer"></div>
+          </div>
+        </div>
+
+        <!-- 우측 고정 타이머 카드 -->
+        <aside class="timer-side-card">
+          <div class="timer-side-label">타이머</div>
+          <div class="timer-display" id="timerDisplay">03:00</div>
+          <div class="timer-presets">
+            <button class="timer-preset-btn" data-sec="30" onclick="setTimerSeconds(30)">30초</button>
+            <button class="timer-preset-btn" data-sec="60" onclick="setTimerSeconds(60)">1분</button>
+            <button class="timer-preset-btn" data-sec="90" onclick="setTimerSeconds(90)">1분 30초</button>
+            <button class="timer-preset-btn" data-sec="120" onclick="setTimerSeconds(120)">2분</button>
+          </div>
+          <div class="timer-main-btns">
+            <button class="btn-primary" id="timerStartBtn" onclick="startTimer()">시작</button>
+            <button class="btn-outline" onclick="stopTimer()">멈춤</button>
+            <button class="btn-outline" style="padding:0;" title="초기화" onclick="resetTimer()">↻</button>
+          </div>
+          <label class="timer-auto-check">
+            <input type="checkbox" id="autoStartTimerCheck" />
+            질문을 뽑으면 바로 시작
+          </label>
+          <div class="timer-tip">
+            학생부·교과 면접 답변은 보통 <strong>1분 안팎</strong>이에요.<br>
+            제시문·MMI는 대학이 정한 시간에 맞춰 연습하세요.<br>
+            휴대폰으로 녹음해 다시 들으면 말버릇이 보여요.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. 하단 5단계 준비 일정 로드맵 -->
     <section class="section" id="stepsSection">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🗓️ 선화여고 면접 5단계 준비 로드맵</h2>
-          <p class="section-desc">1단계 서류 점검부터 5단계 파이널 실전 시뮬레이션까지 체계적으로 대비하세요.</p>
+          <h2 class="section-title">🗓️ 준비 일정 로드맵</h2>
+          <p class="section-desc">원서 접수부터 면접 당일까지, 시기별로 할 일입니다.</p>
         </div>
       </div>
-   <div class="steps-grid">
-        <div class="step-card" onclick="openStepDetail(1)">
-          <span class="step-num">STEP 01 · D-30</span>
-          <h4>학생부 형광펜 분석</h4>
-          <p>3년간 세특·창체·행특에서 탐구 동기, 과정, 결과가 드러난 핵심 활동 10개를 추출합니다.</p>
-          <span class="card-link" style="margin-top:10px;">체크리스트 보기 →</span>
+      <div class="steps-grid">
+        <div class="step-card" onclick="switchTabAndScroll('schedules')">
+          <div>
+            <span class="step-num">원서 접수 직후</span>
+            <h4>대학별 면접 일정 확인</h4>
+            <p>지원 대학별 면접 유무·유형·날짜를 한눈에 확인해요.</p>
+          </div>
+          <span class="card-link">면접 일정표 →</span>
         </div>
-        <div class="step-card" onclick="openStepDetail(2)">
-          <span class="step-num">STEP 02 · D-21</span>
-          <h4>대학별 기출·복기 탐색</h4>
-          <p>선화여고 선배 복기와 대학별 선행학습영향평가 보고서로 출제 경향을 파악합니다.</p>
-          <span class="card-link" style="margin-top:10px;">자료 바로가기 →</span>
+        <div class="step-card" onclick="switchTabAndScroll('external')">
+          <div>
+            <span class="step-num">D-30</span>
+            <h4>유형 확인·자료 읽기</h4>
+            <p>대학 페이지에서 전형별 면접 방식과 기출을 확인해요.</p>
+          </div>
+          <span class="card-link">대학별 찾기 →</span>
         </div>
-        <div class="step-card" onclick="openStepDetail(3)">
-          <span class="step-num">STEP 03 · D-14</span>
-          <h4>예상 질문·꼬리질문 설계</h4>
-          <p>기본 질문 15개와 각 답변에 이어질 심화 꼬리질문 2단계까지 두괄식 구조로 정리합니다.</p>
-          <span class="card-link" style="margin-top:10px;">질문 설계 팁 →</span>
+        <div class="step-card" onclick="goPracticeTab('generator')">
+          <div>
+            <span class="step-num">D-20</span>
+            <h4>예상 질문 직접 만들기</h4>
+            <p>학생부 문장으로 질문을 만들고 답변 틀을 짜요.</p>
+          </div>
+          <span class="card-link">연습실 →</span>
         </div>
-        <div class="step-card" onclick="openStepDetail(4)">
-          <span class="step-num">STEP 04 · D-7</span>
-          <h4>모의면접 & 영상 피드백</h4>
-          <p>담임·교과 선생님과의 모의면접을 촬영하여 시선, 말속도, 논리 비약을 교정합니다.</p>
-          <span class="card-link" style="margin-top:10px;">점검 항목 보기 →</span>
+        <div class="step-card" onclick="switchTabAndScroll('archive')">
+          <div>
+            <span class="step-num">D-14 · D-7</span>
+            <h4>모의면접 두 번</h4>
+            <p>선배 후기의 꼬리질문으로 실전처럼 연습해요.</p>
+          </div>
+          <span class="card-link">선배 후기 →</span>
         </div>
-        <div class="step-card" onclick="openStepDetail(5)">
-          <span class="step-num">STEP 05 · D-1</span>
-          <h4>실전 타이머 최종 점검</h4>
-          <p>면접 당일 제한 시간(3분·5분·10분)에 맞춘 핵심 요약 답변과 입퇴실 태도를 점검합니다.</p>
-          <span class="card-link" style="margin-top:10px;">연습실 열기 →</span>
+        <div class="step-card" onclick="goPracticeTab('checklist')">
+          <div>
+            <span class="step-num">D-7부터</span>
+            <h4>점검표만 보기</h4>
+            <p>새 내용보다 복장·준비물·블라인드 수칙을 점검해요.</p>
+          </div>
+          <span class="card-link">면접 전 점검표 →</span>
         </div>
-      </div>
       </div>
     </section>
   </main>
@@ -984,6 +1369,8 @@
   <footer>
     동국대학교사범대학부속선화여자고등학교 진학진로부 · 학생 개인정보 보호를 위해 성명은 마스킹 처리됩니다.
   </footer>
+
+  <div id="toastMsg"></div>
 
   <!-- 상세 보기 모달 -->
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
@@ -996,39 +1383,11 @@
     </div>
   </div>
 
-  <!-- 실전 연습실 타이머 & 랜덤 질문 모달 -->
-  <div class="modal-backdrop" id="simulatorModal" onclick="if(event.target===this) closeModal('simulatorModal')">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>⏱️ 실전 면접 연습실 (타이머 & 랜덤 기출)</h3>
-        <button class="modal-close" onclick="closeModal('simulatorModal')">✕</button>
-      </div>
-      <div class="modal-body">
-        <div style="text-align:center; font-size:13px; color:var(--muted);">실제 면접과 동일한 제한 시간을 설정하고 랜덤 기출 질문에 답해보세요.</div>
-        <div class="timer-display" id="timerDisplay">05:00</div>
-        <div class="timer-controls">
-          <button class="btn-outline timer-preset-btn" data-sec="180" onclick="setTimerSeconds(180)">3분 설정</button>
-          <button class="btn-outline timer-preset-btn active" data-sec="300" onclick="setTimerSeconds(300)">5분 설정</button>
-          <button class="btn-outline timer-preset-btn" data-sec="600" onclick="setTimerSeconds(600)">10분 설정</button>
-          <button class="btn-primary" id="timerToggleBtn" onclick="toggleTimer()">시작</button>
-          <button class="btn-outline" onclick="resetTimer()">초기화</button>
-        </div>
-        <div class="detail-block" id="randomQuestionBox">
-          <span class="detail-label">🎲 랜덤 기출 질문 연습</span>
-          <div id="randomQuestionText">아래 [새 질문 뽑기] 버튼을 누르면 선화여고 복기 및 전국 기출에서 랜덤 질문이 출제됩니다.</div>
-        </div>
-        <div style="text-align:center;">
-          <button class="btn-primary" onclick="pickRandomQuestion()">🎲 새 기출 질문 뽑기</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 1단계: 초경량 인덱스 우선 로드 (0.1초 이내 화면 렌더링) -->
+  <!-- 1단계: 초경량 인덱스 우선 로드 -->
   <script src="interview_index.js"></script>
 
   <script>
-    // ================= 전역 상태 및 분할 JS 온디맨드 지연 로더 =================
+    // ================= 전역 상태 및 분할 JS 온디맨드 로더 =================
     window.INTERVIEW_EXT_CHUNKS = window.INTERVIEW_EXT_CHUNKS || {};
     window.INTERVIEW_PASSAGE_DETAILS = window.INTERVIEW_PASSAGE_DETAILS || {};
 
@@ -1036,66 +1395,90 @@
       currentTab: 'archive',
       currentPage: 1,
       pageSize: 12,
-      loadedChunks: new Set()
+      loadedChunks: new Set(),
+      currentPracticeQ: {
+        text: '우리 대학과 해당 학과에 지원하게 된 구체적인 동기와 입학 후 학업 계획을 말씀해 주세요.',
+        meta: '공통 · 전 계열 (필수)'
+      }
     };
 
-    // 분할된 상세 JS 파일(interview_ext_dk.js, interview_ext_su.js, interview_ext_etc.js, interview_passage.js) 필요 시 1회 로드
+    const COMMON_QUESTIONS = [
+      { text: '우리 대학과 해당 학과에 지원하게 된 구체적인 동기와 입학 후 학업 계획을 말씀해 주세요.', meta: '공통 · 전 계열 (필수)' },
+      { text: '고등학교 3년 중 가장 열정적으로 참여했던 탐구 활동과 그 과정을 설명해 주세요.', meta: '공통 · 학업역량' },
+      { text: '모둠 활동이나 동아리에서 갈등이 발생했을 때 본인이 어떻게 해결했는지 말해 주세요.', meta: '공통 · 공동체역량' },
+      { text: '자신의 가장 큰 장점과 단점을 말하고, 단점을 극복하기 위해 노력한 사례를 들어주세요.', meta: '공통 · 인성' },
+      { text: '전공 분야에서 최근 가장 관심 있게 본 사회 이슈나 시사 뉴스가 있다면 의견을 말해 주세요.', meta: '공통 · 진로역량' },
+      { text: '마지막으로 꼭 하고 싶은 말이나 미처 하지 못한 이야기가 있다면 30초 내외로 말씀해 주세요.', meta: '공통 · 마무리' }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      '수험표와 신분증(학생증·주민등록증·여권 중) 챙기기',
+      '블라인드 면접 수칙 확인 (교복·학교명·부모님 직업·본인 이름 언급 금지)',
+      '면접장 위치 및 교통편, 입실 완료 시각 사전 확인',
+      '제출 서류 기반 핵심 활동 10가지 키워드 최종 복습',
+      '지원 동기·학업 계획·마지막 한마디 30~40초 버전 소리 내어 연습',
+      '휴대전화·스마트워치 등 전자기기 전원 끄기 및 보관 방법 확인',
+      '단정한 복장 및 머리 정리 (편안하고 깔끔한 인사 자세)',
+      '면접관 입장·퇴장 시 인사 각도와 시선 처리 점검',
+      '모르는 질문이 나왔을 때 당황하지 않고 답변하는 멘트 준비',
+      '전날 충분한 수면과 가벼운 스트레칭',
+      '따뜻한 물과 간단한 필기구, 출력한 요약 노트 준비',
+      '고사실 대기 중 긴장 완화 호흡(4초 들숨·4초 날숨) 연습'
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
     function loadChunkScript(fileName) {
       if (STATE.loadedChunks.has(fileName)) return Promise.resolve();
       return new Promise((resolve, reject) => {
         const ver = encodeURIComponent((window.INTERVIEW_INDEX && window.INTERVIEW_INDEX.updatedAt) || Date.now());
         const s = document.createElement('script');
         s.src = `./${fileName}?v=${ver}`;
-        s.onload = () => {
-          STATE.loadedChunks.add(fileName);
-          resolve();
-        };
+        s.onload = () => { STATE.loadedChunks.add(fileName); resolve(); };
         s.onerror = () => reject(new Error(fileName + ' 로드 실패'));
         document.body.appendChild(s);
       });
     }
 
-    // 인덱스 데이터 정규화 헬퍼 (구/신 필드명 양방향 호환)
     function getInternalList() {
       const idx = window.INTERVIEW_INDEX || {};
       return idx.internalReviews || idx.archiveMeta || window.ARCHIVE_DATA || [];
     }
-
     function getExternalIndexList() {
       const idx = window.INTERVIEW_INDEX || {};
       return idx.externalIndex || idx.externalMeta || window.EXTERNAL_ARCHIVE_DATA || [];
     }
-
     function getPassageIndexList() {
       const idx = window.INTERVIEW_INDEX || {};
       return idx.passageIndex || idx.passageMeta || window.PASSAGE_ARCHIVE_DATA || [];
     }
-
     function getScheduleList() {
       const idx = window.INTERVIEW_INDEX || {};
       return idx.schedules || window.PUBLIC_SCHEDULES || [];
     }
 
-    // 초기 부팅: 경량 인덱스만으로 즉시 UI 렌더링 (추가 대용량 다운로드 없음)
     window.addEventListener('DOMContentLoaded', function () {
       const idx = window.INTERVIEW_INDEX;
       if (idx) {
-        const internalCnt = idx.counts?.internal ?? idx.counts?.archive ?? getInternalList().length;
-        const externalCnt = idx.counts?.external ?? getExternalIndexList().length;
-        const passageCnt  = idx.counts?.passage  ?? idx.counts?.passages ?? getPassageIndexList().length;
-        const schedCnt    = idx.counts?.schedule ?? idx.counts?.schedules ?? getScheduleList().length;
-
         document.getElementById('syncStatusText').textContent = '최근 동기화: ' + (idx.updatedAt || '완료');
-        document.getElementById('cntArchive').textContent = internalCnt;
-        document.getElementById('cntExternal').textContent = externalCnt;
-        document.getElementById('cntPassages').textContent = passageCnt;
-        document.getElementById('cntSchedules').textContent = schedCnt;
-
+        document.getElementById('cntArchive').textContent = idx.counts?.internal ?? idx.counts?.archive ?? getInternalList().length;
+        document.getElementById('cntExternal').textContent = idx.counts?.external ?? getExternalIndexList().length;
+        document.getElementById('cntPassages').textContent = idx.counts?.passage ?? idx.counts?.passages ?? getPassageIndexList().length;
+        document.getElementById('cntSchedules').textContent = idx.counts?.schedule ?? idx.counts?.schedules ?? getScheduleList().length;
         populateYearFilter();
+        populatePracticeUnivFilter();
         renderCurrentList();
       } else {
         document.getElementById('syncStatusText').textContent = '인덱스 대기 중';
       }
+      renderSavedQuestions();
+      renderChecklist();
     });
 
     function populateYearFilter() {
@@ -1111,47 +1494,48 @@
       });
     }
 
-    // ================= 내비게이션 & 검색 제어 =================
+    function populatePracticeUnivFilter() {
+      const univs = new Set();
+      getInternalList().forEach(x => x.univ && univs.add(String(x.univ).trim()));
+      getExternalIndexList().forEach(x => x.univ && univs.add(String(x.univ).trim()));
+      const sel = document.getElementById('practiceUniv');
+      Array.from(univs).sort((a, b) => a.localeCompare(b, 'ko')).forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        sel.appendChild(opt);
+      });
+    }
+
+    // ================= 내비게이션 & 탐색기 제어 =================
     function resetToHome() {
       resetFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function switchTab(tabName) {
       STATE.currentTab = tabName;
       STATE.currentPage = 1;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById('tab-' + tabName);
       if (activeBtn) activeBtn.classList.add('active');
-
-      // 전국 대학 기출·후기 탭에서만 권역 필터 표시
-      const regionSel = document.getElementById('filterRegion');
-      if (regionSel) {
-        regionSel.style.display = (tabName === 'external') ? 'inline-block' : 'none';
-      }
-
+      document.getElementById('filterRegion').style.display = (tabName === 'external') ? 'inline-block' : 'none';
       renderCurrentList();
     }
-
     function switchTabAndScroll(tabName) {
       switchTab(tabName);
       document.getElementById('explorerSection').scrollIntoView({ behavior: 'smooth' });
     }
-
     function filterByCategory(cat) {
       document.getElementById('filterCategory').value = cat;
-      // 제시문 유형 클릭 시 제시문 탭이 아닌 경우 외부기출/복기에서 검색, 제시문이 많으면 외부기출로도 전환 가능
       if (cat === '제시문' && getInternalList().filter(x => (x.interviewType || x.category || '').includes('제시문')).length === 0) {
         switchTabAndScroll('passages');
       } else {
         switchTabAndScroll('archive');
       }
     }
-
     function runHeroSearch() {
       const q = document.getElementById('heroSearchInput').value.trim();
       document.getElementById('filterKeyword').value = q;
-      // 선화여고 복기에 검색 결과가 0건이고 전국 대학 기출에 결과가 있으면 자동으로 전국 탭으로 이동
       if (q) {
         const kw = q.toLowerCase();
         const hitInternal = getInternalList().some(item => JSON.stringify(item).toLowerCase().includes(kw));
@@ -1163,7 +1547,6 @@
       }
       switchTabAndScroll('archive');
     }
-
     function resetFilters() {
       document.getElementById('filterRegion').value = '';
       document.getElementById('filterYear').value = '';
@@ -1173,17 +1556,14 @@
       STATE.currentPage = 1;
       renderCurrentList();
     }
-
     function applyFilters() {
       STATE.currentPage = 1;
       renderCurrentList();
     }
-
     function scrollToSteps() {
       document.getElementById('stepsSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ================= 목록 필터링 & 페이지네이션 렌더링 =================
     function getActiveDataset() {
       if (STATE.currentTab === 'archive') return getInternalList();
       if (STATE.currentTab === 'external') return getExternalIndexList();
@@ -1204,10 +1584,7 @@
         if (yearVal && String(item.year || '') !== yearVal) return false;
         const itemCat = item.interviewType || item.category || item.type || '';
         if (catVal && itemCat.indexOf(catVal) === -1) return false;
-        if (kwVal) {
-          const hay = JSON.stringify(item).toLowerCase();
-          if (hay.indexOf(kwVal) === -1) return false;
-        }
+        if (kwVal && JSON.stringify(item).toLowerCase().indexOf(kwVal) === -1) return false;
         return true;
       });
 
@@ -1218,13 +1595,10 @@
 
       const area = document.getElementById('recordListArea');
       if (slice.length === 0) {
-        area.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--muted);">
-          조건에 일치하는 면접 자료가 없습니다. 상단 탭(선화여고 복기 / 전국 대학 기출·후기 / 제시문)을 전환하거나 필터를 초기화해 보세요.
-        </div>`;
+        area.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--muted);">조건에 일치하는 면접 자료가 없습니다. 상단 탭을 전환하거나 필터를 초기화해 보세요.</div>`;
         document.getElementById('paginationArea').innerHTML = '';
         return;
       }
-
       area.innerHTML = slice.map(item => renderCardHtml(item)).join('');
       renderPagination(totalPages);
     }
@@ -1236,74 +1610,57 @@
         const sub = item.subType || item.detailType || '';
         const cat = item.interviewType || item.category || '학생부';
         const sName = item.name || item.studentName || '선화졸업생';
-        return `
-          <div class="record-card" onclick="openDetailModal('archive', '${escapeAttr(item.id)}')">
-            <div class="record-top">
-              <div class="badge-row">
-                <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
-                <span class="badge badge-navy">${escapeHtml(cat)}</span>
-                ${item.result ? `<span class="badge badge-green">${escapeHtml(item.result)}</span>` : ''}
-              </div>
-              <span class="record-meta">${escapeHtml(sName)}</span>
-            </div>
-            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
-            <div class="record-meta">${escapeHtml(adm)} ${sub ? '(' + escapeHtml(sub) + ')' : ''}</div>
-            ${item.q1 ? `<div class="record-summary">Q. ${escapeHtml(item.q1)}</div>` : ''}
-          </div>`;
+        return `<div class="record-card" onclick="openDetailModal('archive', '${escapeAttr(item.id)}')">
+          <div class="record-top"><div class="badge-row">
+            <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
+            <span class="badge badge-navy">${escapeHtml(cat)}</span>
+            ${item.result ? `<span class="badge badge-green">${escapeHtml(item.result)}</span>` : ''}
+          </div><span class="record-meta">${escapeHtml(sName)}</span></div>
+          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+          <div class="record-meta">${escapeHtml(adm)} ${sub ? '(' + escapeHtml(sub) + ')' : ''}</div>
+          ${item.q1 ? `<div class="record-summary">Q. ${escapeHtml(String(item.q1).replace(/\\n/g, ' '))}</div>` : ''}
+        </div>`;
       }
       if (STATE.currentTab === 'external') {
         const major = item.dept || item.major || '';
         const adm = item.admType || item.admissionType || '';
         const cat = item.interviewType || item.category || '학생부';
-        return `
-          <div class="record-card" onclick="openDetailModal('external', '${escapeAttr(item.id)}')">
-            <div class="record-top">
-              <div class="badge-row">
-                <span class="badge badge-blue">${escapeHtml(item.region || '전국')}</span>
-                <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
-                <span class="badge badge-navy">${escapeHtml(cat)}</span>
-              </div>
-            </div>
-            <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
-            <div class="record-meta">${escapeHtml(adm)}</div>
-            ${item.summary ? `<div class="record-summary">${escapeHtml(item.summary)}</div>` : ''}
-          </div>`;
+        return `<div class="record-card" onclick="openDetailModal('external', '${escapeAttr(item.id)}')">
+          <div class="record-top"><div class="badge-row">
+            <span class="badge badge-blue">${escapeHtml(item.region || '전국')}</span>
+            <span class="badge badge-orange">${escapeHtml(item.year || '2026')}학년도</span>
+            <span class="badge badge-navy">${escapeHtml(cat)}</span>
+          </div></div>
+          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+          <div class="record-meta">${escapeHtml(adm)}</div>
+          ${item.summary ? `<div class="record-summary">${escapeHtml(String(item.summary).replace(/\\n/g, ' '))}</div>` : ''}
+        </div>`;
       }
       if (STATE.currentTab === 'passages') {
         const gubun = item.gubun || item.type || '기출문제';
         const preview = item.summary || (item.passage || '').slice(0, 80);
-        return `
-          <div class="record-card" onclick="openDetailModal('passages', '${escapeAttr(item.id)}')">
-            <div class="record-top">
-              <div class="badge-row">
-                <span class="badge badge-orange">${escapeHtml(gubun)}</span>
-                <span class="badge badge-navy">${escapeHtml(item.track || '공통')}</span>
-              </div>
-              <span class="record-meta">${escapeHtml(item.source || '')}</span>
-            </div>
-            <div class="record-univ">${escapeHtml(item.univ)} 제시문 세트</div>
-            <div class="record-summary">${escapeHtml(preview)}...</div>
-          </div>`;
+        return `<div class="record-card" onclick="openDetailModal('passages', '${escapeAttr(item.id)}')">
+          <div class="record-top"><div class="badge-row">
+            <span class="badge badge-orange">${escapeHtml(gubun)}</span>
+            <span class="badge badge-navy">${escapeHtml(item.track || '공통')}</span>
+          </div><span class="record-meta">${escapeHtml(item.source || '')}</span></div>
+          <div class="record-univ">${escapeHtml(item.univ)} 제시문 세트</div>
+          <div class="record-summary">${escapeHtml(preview)}...</div>
+        </div>`;
       }
-      // schedules
       const major = item.dept || item.major || '전 모집단위';
       const adm = item.type || item.admissionType || '';
       const dateStr = item.date || item.interviewDate || '일정미정';
-      const dDayBadge = item.dDay === null || item.dDay === undefined
-        ? ''
-        : (item.dDay === 0 ? 'D-Day' : (item.dDay > 0 ? 'D-' + item.dDay : '종료'));
-      return `
-        <div class="record-card">
-          <div class="record-top">
-            <div class="badge-row">
-              <span class="badge badge-orange">${escapeHtml(dateStr)}</span>
-              ${dDayBadge ? `<span class="badge badge-green">${dDayBadge}</span>` : ''}
-              <span class="badge badge-navy">${escapeHtml(item.category || '면접')}</span>
-            </div>
-          </div>
-          <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
-          <div class="record-meta">${escapeHtml(adm)} ${item.time ? '· ' + escapeHtml(item.time) : ''} ${item.place ? '· ' + escapeHtml(item.place) : ''} ${item.note ? '· ' + escapeHtml(item.note) : ''}</div>
-        </div>`;
+      const dDayBadge = (item.dDay === null || item.dDay === undefined) ? '' : (item.dDay === 0 ? 'D-Day' : (item.dDay > 0 ? 'D-' + item.dDay : '종료'));
+      return `<div class="record-card">
+        <div class="record-top"><div class="badge-row">
+          <span class="badge badge-orange">${escapeHtml(dateStr)}</span>
+          ${dDayBadge ? `<span class="badge badge-green">${dDayBadge}</span>` : ''}
+          <span class="badge badge-navy">${escapeHtml(item.category || '면접')}</span>
+        </div></div>
+        <div class="record-univ">${escapeHtml(item.univ)} · ${escapeHtml(major)}</div>
+        <div class="record-meta">${escapeHtml(adm)} ${item.time ? '· ' + escapeHtml(item.time) : ''} ${item.place ? '· ' + escapeHtml(item.place) : ''} ${item.note ? '· ' + escapeHtml(item.note) : ''}</div>
+      </div>`;
     }
 
     function renderPagination(totalPages) {
@@ -1325,7 +1682,255 @@
       document.getElementById('explorerSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ================= 상세 보기 모달 (분할된 권역/유형 JS 온디맨드 로드) =================
+    // ================= 실전 연습실 (4탭 & 타이머) =================
+    function switchPracticeTab(tab) {
+      ['random', 'generator', 'saved', 'checklist'].forEach(t => {
+        document.getElementById('ptab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('pview-' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+      if (tab === 'saved') renderSavedQuestions();
+      if (tab === 'checklist') renderChecklist();
+    }
+
+    function goPracticeTab(tab) {
+      switchPracticeTab(tab);
+      document.getElementById('practiceSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function pickPracticeQuestion(retryCount = 0) {
+      const src = document.getElementById('practiceSource').value;
+      const univFilter = document.getElementById('practiceUniv').value;
+      const kw = document.getElementById('practiceKeyword').value.trim().toLowerCase();
+      const qEl = document.getElementById('practiceQuestionText');
+      const mEl = document.getElementById('practiceQuestionMeta');
+
+      if (src === 'common') {
+        const picked = COMMON_QUESTIONS[Math.floor(Math.random() * COMMON_QUESTIONS.length)];
+        STATE.currentPracticeQ = picked;
+        qEl.textContent = picked.text;
+        mEl.textContent = picked.meta;
+        if (document.getElementById('autoStartTimerCheck').checked) { resetTimer(); startTimer(); }
+        return;
+      }
+
+      const pool = [];
+      if (src === 'all' || src === 'archive') {
+        getInternalList().forEach(r => {
+          if (univFilter && String(r.univ) !== univFilter) return;
+          const major = r.dept || r.major || '';
+          const hay = `${r.univ} ${major} ${r.q1 || ''} ${r.q2 || ''}`.toLowerCase();
+          if (kw && !hay.includes(kw)) return;
+          [r.q1, r.q2, r.q3].forEach(q => {
+            const cleaned = String(q || '').replace(/\\n/g, '\n').trim();
+            if (cleaned.length >= 5) pool.push({ type: 'archive', text: cleaned, meta: `선화여고 복기 · ${r.univ} ${major}` });
+          });
+        });
+      }
+      if (src === 'all' || src === 'external') {
+        getExternalIndexList().forEach(e => {
+          if (univFilter && String(e.univ) !== univFilter) return;
+          const major = e.dept || e.major || '';
+          const hay = `${e.univ} ${major} ${e.summary || ''}`.toLowerCase();
+          if (kw && !hay.includes(kw)) return;
+          pool.push({ type: 'external', meta: e });
+        });
+      }
+      if (src === 'all' && !univFilter && !kw) {
+        COMMON_QUESTIONS.forEach(c => pool.push({ type: 'common', text: c.text, meta: c.meta }));
+      }
+
+      if (pool.length === 0) {
+        const fallback = COMMON_QUESTIONS[Math.floor(Math.random() * COMMON_QUESTIONS.length)];
+        STATE.currentPracticeQ = fallback;
+        qEl.textContent = fallback.text;
+        mEl.textContent = '조건에 맞는 기출이 없어 공통 필수 질문을 출제했습니다.';
+        return;
+      }
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick.type !== 'external') {
+        STATE.currentPracticeQ = { text: pick.text, meta: pick.meta };
+        qEl.textContent = pick.text;
+        mEl.textContent = pick.meta;
+        if (document.getElementById('autoStartTimerCheck').checked) { resetTimer(); startTimer(); }
+        return;
+      }
+
+      const meta = pick.meta;
+      const major = meta.dept || meta.major || '';
+      if (retryCount === 0) qEl.textContent = '질문을 불러오는 중...';
+
+      try {
+        if (!window.INTERVIEW_EXT_CHUNKS[meta.id]) {
+          const chunkFile = meta.chunk === 'dk' ? 'interview_ext_dk.js'
+                          : meta.chunk === 'su' ? 'interview_ext_su.js'
+                          : 'interview_ext_etc.js';
+          await loadChunkScript(chunkFile);
+        }
+        const detail = window.INTERVIEW_EXT_CHUNKS[meta.id] || {};
+        const rawQa = String(detail.qa || detail.qaText || meta.summary || '').replace(/\\n/g, '\n').trim();
+        const lines = rawQa.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+        const qLines = lines.filter(l => /^(Q|질문)[\.\:\-\s]/i.test(l) && l.replace(/^(Q|질문)[\.\:\-\s]*/i, '').trim().length >= 5);
+        const finalQ = qLines.length > 0
+          ? qLines[Math.floor(Math.random() * qLines.length)]
+          : (lines.find(l => l.length >= 6) || '');
+
+        if (!finalQ && retryCount < 15) return pickPracticeQuestion(retryCount + 1);
+        const finalTxt = finalQ || COMMON_QUESTIONS[0].text;
+        const finalMeta = finalQ ? `전국 기출 · ${meta.univ} ${major}` : COMMON_QUESTIONS[0].meta;
+        STATE.currentPracticeQ = { text: finalTxt, meta: finalMeta };
+        qEl.textContent = finalTxt;
+        mEl.textContent = finalMeta;
+        if (document.getElementById('autoStartTimerCheck').checked) { resetTimer(); startTimer(); }
+      } catch (e) {
+        const fb = String(meta.summary || '').replace(/\\n/g, '\n').trim() || COMMON_QUESTIONS[0].text;
+        STATE.currentPracticeQ = { text: fb, meta: `전국 기출 · ${meta.univ} ${major}` };
+        qEl.textContent = fb;
+        mEl.textContent = `전국 기출 · ${meta.univ} ${major}`;
+      }
+    }
+
+    // 내 학생부로 질문 만들기
+    function generateCustomQuestions() {
+      const txt = document.getElementById('studentRecordInput').value.trim();
+      const area = document.getElementById('generatedQuestionsArea');
+      if (txt.length < 10) {
+        showToast('학생부 활동 문장을 10자 이상 입력해 주세요.');
+        return;
+      }
+      const snippet = txt.length > 55 ? txt.slice(0, 55) + '...' : txt;
+      const generated = [
+        { q: `"${snippet}" 활동을 시작하게 된 구체적인 계기는 무엇인가요?`, tag: '기본 · 동기 확인' },
+        { q: '이 활동에서 본인이 직접 맡았던 역할과 가장 어려웠던 점, 그리고 해결 과정을 말해 주세요.', tag: '기본 · 역할/과정' },
+        { q: '이 탐구의 결과를 검증할 때 활용한 과학적·논리적 원리나 근거는 무엇이었나요?', tag: '꼬리질문 1단계 · 원리 검증' },
+        { q: '만약 이 활동을 다시 진행한다면 보완하거나 확장해 보고 싶은 후속 탐구 주제는 무엇인가요?', tag: '꼬리질문 2단계 · 심화 확장' },
+        { q: '이 경험이 본인이 지원하는 학과의 전공 공부나 진로에 어떤 영향을 주었다고 생각하나요?', tag: '꼬리질문 · 전공 연결' }
+      ];
+      area.innerHTML = generated.map((g, i) => `
+        <div class="gen-result-card">
+          <div style="font-size:11.5px; font-weight:800; color:var(--primary); margin-bottom:4px;">${g.tag}</div>
+          <div style="font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:8px;">Q${i + 1}. ${escapeHtml(g.q)}</div>
+          <button class="btn-outline" style="padding:5px 10px; font-size:12px;" onclick="saveCustomQuestion('${escapeAttr(g.q)}', '내 학생부 예상 질문')">★ 내 질문 모음에 담기</button>
+        </div>
+      `).join('');
+    }
+
+    // 내 질문 모음 (localStorage)
+    function getSavedQuestions() {
+      try { return JSON.parse(localStorage.getItem('sunhwa_saved_qs') || '[]'); } catch (e) { return []; }
+    }
+    function setSavedQuestions(arr) {
+      localStorage.setItem('sunhwa_saved_qs', JSON.stringify(arr));
+      document.getElementById('savedQCount').textContent = arr.length;
+    }
+    function saveCurrentQuestion() {
+      saveCustomQuestion(STATE.currentPracticeQ.text, STATE.currentPracticeQ.meta);
+    }
+    function saveCustomQuestion(text, meta) {
+      const list = getSavedQuestions();
+      if (list.some(x => x.text === text)) {
+        showToast('이미 내 질문 모음에 담겨 있는 질문입니다.');
+        return;
+      }
+      list.unshift({ text, meta, savedAt: new Date().toISOString().slice(0, 10) });
+      setSavedQuestions(list);
+      showToast('내 질문 모음에 담았습니다.');
+    }
+    function removeSavedQuestion(idx) {
+      const list = getSavedQuestions();
+      list.splice(idx, 1);
+      setSavedQuestions(list);
+      renderSavedQuestions();
+    }
+    function clearSavedQuestions() {
+      setSavedQuestions([]);
+      renderSavedQuestions();
+      showToast('내 질문 모음을 비웠습니다.');
+    }
+    function renderSavedQuestions() {
+      const list = getSavedQuestions();
+      document.getElementById('savedQCount').textContent = list.length;
+      const box = document.getElementById('savedQuestionsList');
+      if (list.length === 0) {
+        box.innerHTML = `<div style="text-align:center; padding:32px; color:var(--muted); font-size:13.5px;">아직 담아둔 질문이 없습니다.<br>질문 뽑아 답하기 또는 내 학생부로 질문 만들기에서 ★ 버튼을 눌러 모아보세요.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((item, i) => `
+        <div class="saved-q-item">
+          <div>
+            <div style="font-size:14px; font-weight:700; color:var(--navy); margin-bottom:4px;">${escapeHtml(item.text)}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(item.meta)} · ${escapeHtml(item.savedAt || '')}</div>
+          </div>
+          <button class="btn-outline" style="padding:5px 10px; font-size:11.5px; flex-shrink:0;" onclick="removeSavedQuestion(${i})">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    // 면접 전 점검표 (localStorage)
+    function getChecklistState() {
+      try { return JSON.parse(localStorage.getItem('sunhwa_checklist') || '{}'); } catch (e) { return {}; }
+    }
+    function toggleChecklistItem(i) {
+      const st = getChecklistState();
+      st[i] = !st[i];
+      localStorage.setItem('sunhwa_checklist', JSON.stringify(st));
+      renderChecklist();
+    }
+    function renderChecklist() {
+      const st = getChecklistState();
+      let done = 0;
+      const html = CHECKLIST_ITEMS.map((txt, i) => {
+        const checked = !!st[i];
+        if (checked) done++;
+        return `<label class="checklist-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem(${i})" />
+          <span style="font-size:13.5px; font-weight:600;">${escapeHtml(txt)}</span>
+        </label>`;
+      }).join('');
+      document.getElementById('checklistContainer').innerHTML = html;
+      document.getElementById('checklistProgress').textContent = `${done}/${CHECKLIST_ITEMS.length}`;
+    }
+
+    // 타이머 제어
+    let timerSeconds = 180;
+    let timerDefaultSeconds = 180;
+    let timerInterval = null;
+    function setTimerSeconds(sec) {
+      stopTimer();
+      timerSeconds = sec;
+      timerDefaultSeconds = sec;
+      updateTimerDisplay();
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === sec);
+      });
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          showToast('설정한 시간이 종료되었습니다.');
+        }
+      }, 1000);
+    }
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+    function resetTimer() {
+      stopTimer();
+      timerSeconds = timerDefaultSeconds;
+      updateTimerDisplay();
+    }
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    // ================= 상세 보기 모달 =================
     async function openDetailModal(type, id) {
       const modal = document.getElementById('detailModal');
       const titleEl = document.getElementById('detailModalTitle');
@@ -1339,139 +1944,58 @@
         if (type === 'archive') {
           const item = getInternalList().find(x => String(x.id) === String(id));
           if (!item) return;
-          const major = item.dept || item.major || '';
-          const adm = item.admType || item.admissionType || '';
-          const sub = item.subType || item.detailType || '';
-          const cat = item.interviewType || item.category || '학생부';
-          const sName = item.name || item.studentName || '선화졸업생';
-          const method = item.format || item.method || '';
-          const ans = item.answer || item.answerSummary || '';
-          const mood = item.mood || item.atmosphere || '';
-          const tip = item.tip || item.advice || '';
-
-          titleEl.textContent = `${item.univ} · ${major} (${item.year}학년도)`;
+          titleEl.textContent = `${item.univ} · ${item.dept || item.major || ''} (${item.year}학년도)`;
           bodyEl.innerHTML = `
-            <div class="detail-block">
-              <span class="detail-label">📌 기본 정보</span>
-              전형: ${escapeHtml(adm)} ${sub ? '(' + escapeHtml(sub) + ')' : ''} | 유형: ${escapeHtml(cat)} | 복기자: ${escapeHtml(sName)} | 결과: ${escapeHtml(item.result || '-')}
-            </div>
-            ${method ? `<div class="detail-block"><span class="detail-label">🕒 면접 진행 방식</span>${escapeHtml(method)}</div>` : ''}
+            <div class="detail-block"><span class="detail-label">📌 기본 정보</span>전형: ${escapeHtml(item.admType || item.admissionType || '')} | 유형: ${escapeHtml(item.interviewType || item.category || '학생부')} | 복기자: ${escapeHtml(item.name || item.studentName || '선화졸업생')} | 결과: ${escapeHtml(item.result || '-')}</div>
+            ${item.format || item.method ? `<div class="detail-block"><span class="detail-label">🕒 면접 진행 방식</span>${escapeHtml(item.format || item.method)}</div>` : ''}
             ${item.q1 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 1</span>${escapeHtml(item.q1)}</div>` : ''}
             ${item.q2 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 2</span>${escapeHtml(item.q2)}</div>` : ''}
             ${item.q3 ? `<div class="detail-block"><span class="detail-label">❓ 기출 질문 3</span>${escapeHtml(item.q3)}</div>` : ''}
-            ${ans ? `<div class="detail-block"><span class="detail-label">💡 선배 답변 요지 및 복기</span>${escapeHtml(ans)}</div>` : ''}
-            ${mood ? `<div class="detail-block"><span class="detail-label">👀 면접관 반응 및 분위기</span>${escapeHtml(mood)}</div>` : ''}
-            ${tip ? `<div class="detail-block"><span class="detail-label">🧡 후배를 위한 조언</span>${escapeHtml(tip)}</div>` : ''}
+            ${item.answer || item.answerSummary ? `<div class="detail-block"><span class="detail-label">💡 선배 답변 요지 및 복기</span>${escapeHtml(item.answer || item.answerSummary)}</div>` : ''}
+            ${item.mood || item.atmosphere ? `<div class="detail-block"><span class="detail-label">👀 면접관 반응 및 분위기</span>${escapeHtml(item.mood || item.atmosphere)}</div>` : ''}
+            ${item.tip || item.advice ? `<div class="detail-block"><span class="detail-label">🧡 후배를 위한 조언</span>${escapeHtml(item.tip || item.advice)}</div>` : ''}
           `;
         } else if (type === 'external') {
           const meta = getExternalIndexList().find(x => String(x.id) === String(id));
           if (!meta) return;
-
-          // 해당 권역 분할 JS가 아직 메모리에 없으면 즉시 로드
           if (!window.INTERVIEW_EXT_CHUNKS[id]) {
             const chunkFile = meta.chunk === 'dk' ? 'interview_ext_dk.js'
                             : meta.chunk === 'su' ? 'interview_ext_su.js'
                             : 'interview_ext_etc.js';
             await loadChunkScript(chunkFile);
           }
-
           const detail = window.INTERVIEW_EXT_CHUNKS[id] || meta;
-          const major = meta.dept || meta.major || '';
-          const adm = meta.admType || meta.admissionType || '';
-          const cat = meta.interviewType || meta.category || '학생부';
-          const timeComm = detail.timeComm || meta.metaInfo || '';
-          const proc = detail.proc || detail.procedure || '';
-          const qa = detail.qa || detail.qaText || meta.summary || '';
-          const tip = detail.tip || detail.advice || '';
-
-          titleEl.textContent = `${meta.univ} · ${major} (${meta.year}학년도)`;
+          titleEl.textContent = `${meta.univ} · ${meta.dept || meta.major || ''} (${meta.year}학년도)`;
           bodyEl.innerHTML = `
-            <div class="detail-block">
-              <span class="detail-label">📌 전형 정보</span>
-              권역: ${escapeHtml(meta.region)} | 전형: ${escapeHtml(adm)} | 유형: ${escapeHtml(cat)} ${timeComm ? '| ' + escapeHtml(timeComm) : ''}
-            </div>
-            ${proc ? `<div class="detail-block"><span class="detail-label">📋 진행 절차 및 유의사항</span>${escapeHtml(proc)}</div>` : ''}
-            <div class="detail-block"><span class="detail-label">💬 질문 및 답변 복기</span>${escapeHtml(qa)}</div>
-            ${tip ? `<div class="detail-block"><span class="detail-label">💡 후배 당부 팁</span>${escapeHtml(tip)}</div>` : ''}
+            <div class="detail-block"><span class="detail-label">📌 전형 정보</span>권역: ${escapeHtml(meta.region)} | 전형: ${escapeHtml(meta.admType || meta.admissionType || '')} | 유형: ${escapeHtml(meta.interviewType || meta.category || '학생부')}</div>
+            ${detail.proc || detail.procedure ? `<div class="detail-block"><span class="detail-label">📋 진행 절차 및 유의사항</span>${escapeHtml(detail.proc || detail.procedure)}</div>` : ''}
+            <div class="detail-block"><span class="detail-label">💬 질문 및 답변 복기</span>${escapeHtml(String(detail.qa || detail.qaText || meta.summary || '').replace(/\\n/g, '\n'))}</div>
+            ${detail.tip || detail.advice ? `<div class="detail-block"><span class="detail-label">💡 후배 당부 팁</span>${escapeHtml(detail.tip || detail.advice)}</div>` : ''}
           `;
         } else if (type === 'passages') {
           const meta = getPassageIndexList().find(x => String(x.id) === String(id));
           if (!meta) return;
-
-          if (!window.INTERVIEW_PASSAGE_DETAILS[id]) {
-            await loadChunkScript('interview_passage.js');
-          }
-
+          if (!window.INTERVIEW_PASSAGE_DETAILS[id]) await loadChunkScript('interview_passage.js');
           const detail = window.INTERVIEW_PASSAGE_DETAILS[id] || meta;
-          const passage = detail.passage || meta.passage || '';
-          const questions = detail.questions || meta.questions || '';
-          const answer = detail.answer || detail.modelAnswer || meta.modelAnswer || '';
-
           titleEl.textContent = `${meta.univ} 제시문 기출·모의 (${meta.track})`;
           bodyEl.innerHTML = `
-            <div class="detail-block"><span class="detail-label">📖 제시문</span>${escapeHtml(passage)}</div>
-            <div class="detail-block"><span class="detail-label">❓ 논제 및 질문</span>${escapeHtml(questions)}</div>
+            <div class="detail-block"><span class="detail-label">📖 제시문</span>${escapeHtml(detail.passage || meta.passage || '')}</div>
+            <div class="detail-block"><span class="detail-label">❓ 논제 및 질문</span>${escapeHtml(detail.questions || meta.questions || '')}</div>
             ${meta.keywords ? `<div class="detail-block"><span class="detail-label">🔑 핵심 키워드</span>${escapeHtml(meta.keywords)}</div>` : ''}
-            ${answer ? `<div class="detail-block"><span class="detail-label">✅ 모범 답안 요지</span>${escapeHtml(answer)}</div>` : ''}
+            ${detail.answer || detail.modelAnswer ? `<div class="detail-block"><span class="detail-label">✅ 모범 답안 요지</span>${escapeHtml(detail.answer || detail.modelAnswer)}</div>` : ''}
           `;
         }
       } catch (err) {
-        bodyEl.innerHTML = `<div class="detail-block" style="color:#B91C1C;">데이터를 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br>(${escapeHtml(err.message)})</div>`;
+        bodyEl.innerHTML = `<div class="detail-block" style="color:#B91C1C;">데이터를 불러오는 중 오류가 발생했습니다. (${escapeHtml(err.message)})</div>`;
       }
     }
-function openStepDetail(step) {
-      if (step === 2) {
-        switchTabAndScroll('external');
-        return;
-      }
-      if (step === 5) {
-        openSimulatorModal();
-        return;
-      }
-      const details = {
-        1: {
-          title: 'STEP 01 · D-30 학생부 형광펜 분석 체크리스트',
-          body: `<div class="detail-block"><span class="detail-label">📌 색깔별 표시 기준</span>• 노란색: 진로·전공과 직접 연결된 핵심 탐구 활동\n• 초록색: 갈등 해결, 협업, 리더십이 드러난 공동체 활동\n• 분홍색: 면접관이 진위 여부를 확인하거나 개념을 물을 만한 어려운 용어·실험</div>
-                 <div class="detail-block"><span class="detail-label">💡 핵심 정리 공식</span>각 활동마다 <strong>[동기 → 내 역할/과정 → 결과 → 배운 점/후속 탐구]</strong> 4줄로 요약해 두세요.</div>`
-        },
-        3: {
-          title: 'STEP 03 · D-14 예상 질문·꼬리질문 설계 팁',
-          body: `<div class="detail-block"><span class="detail-label">🎯 필수 기본 질문</span>• 지원 동기 및 학업 계획 (학교 인재상·교육과정 연결)\n• 가장 기억에 남는 탐구 활동 및 어려웠던 점\n• 본인의 장점과 단점(극복 사례)\n• 마지막으로 하고 싶은 말 (30초 이내)</div>
-                 <div class="detail-block"><span class="detail-label">🔄 꼬리질문 2단계 대비</span>답변 속에 등장하는 <strong>개념의 정의</strong>와 <strong>실생활·전공 적용 사례</strong>를 각각 1개씩 준비해 두면 압박 질문에도 흔들리지 않습니다.</div>`
-        },
-        4: {
-          title: 'STEP 04 · D-7 모의면접 & 영상 피드백 점검표',
-          body: `<div class="detail-block"><span class="detail-label">🎥 영상 촬영 시 체크할 항목</span>• 첫 3초 시선 처리와 밝은 인사, 허리 펴진 바른 자세\n• "음...", "그...", 말끝 흐리기 등 불필요한 습관어\n• 질문의 핵심을 두괄식으로 먼저 답하고 있는지 여부\n• 한 답변이 30초~1분 이내로 간결하게 끝나는지 여부</div>`
-        }
-      };
-      const d = details[step];
-      if (!d) return;
-      document.getElementById('detailModalTitle').textContent = d.title;
-      document.getElementById('detailModalBody').innerHTML = d.body;
-      document.getElementById('detailModal').classList.add('open');
-    }
+
     function openFieldGuide(field) {
       const guides = {
-        '의약학': {
-          title: '⚕️ 의약학 계열 면접 핵심 가이드',
-          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 생명윤리 딜레마(연명의료, AI 진단 책임, 유전자 편집 등)에 대한 균형 잡힌 시각\n• 다중미니면접(MMI) 상황 제시형 문항에서 환자·보호자·동료 의료진 간 갈등 조율 능력\n• 생명과학·화학 세특 탐구 내용의 과학적 원리 검증</div>
-                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>찬반 한쪽만 단정 짓기보다 양측의 가치를 모두 짚은 뒤, 환자의 안전과 의료 윤리 원칙에 근거해 최선의 대안을 제시하세요.</div>`
-        },
-        '간호보건': {
-          title: '🏥 간호·보건 계열 면접 핵심 가이드',
-          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 간호·보건 전문직으로서의 소명 의식, 공감 능력, 팀워크(협업 태도)\n• 임상 현장의 우선순위 판단(응급도·환자 권리·감염 예방 원칙)\n• 보건의료 정책 및 최신 의료 기술 변화에 대한 관심</div>
-                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>학교생활 중 봉사·동아리·모둠 활동에서 타인을 배려하고 갈등을 해결했던 구체적 경험을 연결하면 설득력이 높아집니다.</div>`
-        },
-        '교대사범': {
-          title: '🍎 교대·사범 계열 면접 핵심 가이드',
-          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 예비 교사로서의 교육관, 학생의 다양성과 성장 가능성에 대한 신뢰\n• 교실 내 갈등(학업 부진, 교우 관계, 디지털 기기 사용, AI 활용 윤리) 지도 방안\n• 교과 전문성과 수업 설계 역량</div>
-                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>학생을 처벌·통제 대상으로 보지 않고, 원인 진단 → 공감적 대화 → 맞춤형 지원 → 학급 공동체 회복의 단계로 답변하세요.</div>`
-        },
-        '사관경찰군': {
-          title: '🎖️ 사관·경찰·군 관련 계열 면접 핵심 가이드',
-          body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 확고한 국가관·안보관·헌법 가치 및 공직자로서의 청렴성과 책임감\n• 위기 상황에서의 결단력, 희생정신, 조직 내 소통과 리더십\n• 지원 동기의 진정성과 일관성</div>
-                 <div class="detail-block"><span class="detail-label">2. 답변 전략</span>시사·안보 이슈에 대해 감정적 표현을 자제하고, 헌법적 원칙과 공동체 안전이라는 명확한 기준을 세워 간결하게 답변하세요.</div>`
-        }
+        '의약학': { title: '⚕️ 의약학 계열 면접 핵심 가이드', body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 생명윤리 딜레마에 대한 균형 잡힌 시각\n• MMI 상황 제시형 문항에서 갈등 조율 능력\n• 생명과학·화학 세특 탐구 내용의 과학적 원리 검증</div><div class="detail-block"><span class="detail-label">2. 답변 전략</span>찬반 한쪽만 단정 짓기보다 양측의 가치를 짚은 뒤, 환자의 안전과 의료 윤리 원칙에 근거해 대안을 제시하세요.</div>` },
+        '간호보건': { title: '🏥 간호·보건 계열 면접 핵심 가이드', body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 전문직 소명 의식, 공감 능력, 팀워크\n• 임상 현장의 우선순위 판단\n• 보건의료 정책 및 최신 의료 기술 변화에 대한 관심</div><div class="detail-block"><span class="detail-label">2. 답변 전략</span>봉사·동아리·모둠 활동에서 타인을 배려하고 갈등을 해결했던 구체적 경험을 연결하세요.</div>` },
+        '교대사범': { title: '🍎 교대·사범 계열 면접 핵심 가이드', body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 예비 교사로서의 교육관과 학생 성장 가능성에 대한 신뢰\n• 교실 내 갈등 지도 방안 및 미래 교육 이슈\n• 교과 전문성과 수업 설계 역량</div><div class="detail-block"><span class="detail-label">2. 답변 전략</span>원인 진단 → 공감적 대화 → 맞춤형 지원 → 학급 공동체 회복의 단계로 답변하세요.</div>` },
+        '사관경찰군': { title: '🎖️ 사관·경찰·군 관련 계열 면접 핵심 가이드', body: `<div class="detail-block"><span class="detail-label">1. 핵심 평가 역량</span>• 국가관·안보관·헌법 가치 및 청렴성과 책임감\n• 위기 상황 결단력, 희생정신, 조직 내 소통과 리더십\n• 지원 동기의 진정성과 일관성</div><div class="detail-block"><span class="detail-label">2. 답변 전략</span>헌법적 원칙과 공동체 안전이라는 명확한 기준을 세워 간결하게 답변하세요.</div>` }
       };
       const g = guides[field];
       if (!g) return;
@@ -1483,155 +2007,8 @@ function openStepDetail(step) {
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
-
-    // ================= 실전 연습실 타이머 & 랜덤 질문 (인덱스 기반 즉시 출제) =================
-    let timerSeconds = 300;
-    let timerInterval = null;
-
-    function openSimulatorModal() {
-      document.getElementById('simulatorModal').classList.add('open');
-    }
-
-   function setTimerSeconds(sec) {
-      stopTimer();
-      timerSeconds = sec;
-      updateTimerDisplay();
-      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.sec) === sec);
-      });
-    }
-
-    function toggleTimer() {
-      if (timerInterval) {
-        stopTimer();
-      } else {
-        document.getElementById('timerToggleBtn').textContent = '일시정지';
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            updateTimerDisplay();
-          } else {
-            stopTimer();
-          }
-        }, 1000);
-      }
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      document.getElementById('timerToggleBtn').textContent = '시작';
-    }
-
-    function resetTimer() {
-      setTimerSeconds(300);
-    }
-
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-async function pickRandomQuestion(retryCount = 0) {
-      const boxText = document.getElementById('randomQuestionText');
-      const candidates = [];
-
-      getInternalList().forEach(r => {
-        const major = r.dept || r.major || '';
-        const q1 = String(r.q1 || '').replace(/\\n/g, '\n').trim();
-        const q2 = String(r.q2 || '').replace(/\\n/g, '\n').trim();
-        if (q1.length >= 4) candidates.push({ type: 'archive', label: `[${r.univ} · ${major}]`, text: q1 });
-        if (q2.length >= 4) candidates.push({ type: 'archive', label: `[${r.univ} · ${major}]`, text: q2 });
-      });
-
-      getExternalIndexList().forEach(e => {
-        candidates.push({ type: 'external', meta: e });
-      });
-
-      if (candidates.length === 0) {
-        boxText.textContent = '등록된 질문 데이터가 없습니다.';
-        return;
-      }
-
-      const pick = candidates[Math.floor(Math.random() * candidates.length)];
-
-      // 1) 선화여고 자체 복기인 경우
-      if (pick.type === 'archive') {
-        boxText.style.whiteSpace = 'pre-line';
-        boxText.textContent = `${pick.label} ${pick.text}`;
-        return;
-      }
-
-      // 2) 외부기출인 경우: 상세 JS 로드 후 질문 추출
-      const meta = pick.meta;
-      const major = meta.dept || meta.major || '';
-      if (retryCount === 0) boxText.textContent = '질문을 불러오는 중...';
-
-      try {
-        if (!window.INTERVIEW_EXT_CHUNKS[meta.id]) {
-          const chunkFile = meta.chunk === 'dk' ? 'interview_ext_dk.js'
-                          : meta.chunk === 'su' ? 'interview_ext_su.js'
-                          : 'interview_ext_etc.js';
-          await loadChunkScript(chunkFile);
-        }
-        const detail = window.INTERVIEW_EXT_CHUNKS[meta.id] || {};
-        const rawQa = String(detail.qa || detail.qaText || meta.summary || '').replace(/\\n/g, '\n').trim();
-
-        const lines = rawQa.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
-        const qLines = lines.filter(l => {
-          const isQ = /^(Q|질문)[\.\:\-\s]/i.test(l);
-          const cleaned = l.replace(/^(Q|질문)[\.\:\-\s]*/i, '').trim();
-          return isQ && cleaned.length >= 4;
-        });
-
-        let finalQ = '';
-        if (qLines.length > 0) {
-          finalQ = qLines[Math.floor(Math.random() * qLines.length)];
-        } else {
-          finalQ = lines.find(l => l.length >= 4) || String(meta.summary || '').replace(/\\n/g, '\n').trim();
-        }
-
-        // 그래도 비어 있으면 최대 20번까지 자동 재시도
-        if (!finalQ && retryCount < 20) {
-          return pickRandomQuestion(retryCount + 1);
-        }
-
-        // 20번 모두 비어 있으면 선화여고 자체 복기에서 강제 추출
-        if (!finalQ) {
-          const fallbackList = getInternalList().filter(r => r.q1 || r.q2);
-          if (fallbackList.length > 0) {
-            const f = fallbackList[Math.floor(Math.random() * fallbackList.length)];
-            const fq = String(f.q1 || f.q2).replace(/\\n/g, '\n').trim();
-            boxText.style.whiteSpace = 'pre-line';
-            boxText.textContent = `[${f.univ} · ${f.dept || f.major || ''}] ${fq}`;
-            return;
-          }
-        }
-
-        boxText.style.whiteSpace = 'pre-line';
-        boxText.textContent = finalQ
-          ? `[${meta.univ} · ${major}] ${finalQ}`
-          : '등록된 질문 내용을 불러오지 못했습니다. 다시 눌러주세요.';
-      } catch (err) {
-        const fallback = String(meta.summary || '').replace(/\\n/g, '\n').trim();
-        if (!fallback && retryCount < 20) {
-          return pickRandomQuestion(retryCount + 1);
-        }
-        boxText.style.whiteSpace = 'pre-line';
-        boxText.textContent = fallback
-          ? `[${meta.univ} · ${major}] ${fallback}`
-          : '질문을 불러오는 중 오류가 발생했습니다. 다시 시도해 주세요.';
-      }
-    }
-
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function escapeAttr(str) {
       return String(str || '').replace(/'/g, "\\'");
