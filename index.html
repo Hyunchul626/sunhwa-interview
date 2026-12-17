@@ -1178,7 +1178,12 @@
               <div style="font-size:15px; font-weight:800; color:var(--navy);">📅 내 면접 일정표 (이 기기에 자동 저장)</div>
               <div style="font-size:12px; color:var(--muted);">지원한 대학·면접 날짜를 추가하면 D-Day가 자동으로 계산됩니다.</div>
             </div>
-            <button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="clearMySchedules()">내 일정 전체 비우기</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="exportMyDataJson()">💾 JSON 백업</button>
+              <button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="document.getElementById('importMyDataFile').click()">📂 불러오기</button>
+              <input type="file" id="importMyDataFile" accept=".json,application/json" style="display:none;" onchange="importMyDataJson(event)" />
+              <button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="clearMySchedules()">내 일정 전체 비우기</button>
+            </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; margin-bottom:14px;">
@@ -2116,6 +2121,58 @@
           </div>
         `;
       }).join('');
+    }
+    // ================= 개인 데이터(일정·질문모음·점검표) JSON 백업 및 불러오기 =================
+    function exportMyDataJson() {
+      const backupData = {
+        app: 'sunhwa-interview',
+        exportedAt: new Date().toISOString(),
+        mySchedules: getMySchedules(),
+        savedQuestions: getSavedQuestions(),
+        checklist: getChecklistState()
+      };
+      const jsonStr = JSON.stringify(backupData, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `선화여고_내면접데이터_${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.');
+    }
+
+    function importMyDataJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.mySchedules)) {
+            setMySchedules(parsed.mySchedules);
+            renderMySchedules();
+          }
+          if (Array.isArray(parsed.savedQuestions)) {
+            setSavedQuestions(parsed.savedQuestions);
+            renderSavedQuestions();
+          }
+          if (parsed.checklist && typeof parsed.checklist === 'object') {
+            localStorage.setItem('sunhwa_checklist', JSON.stringify(parsed.checklist));
+            renderChecklist();
+          }
+          showToast('백업 데이터를 모두 불러왔습니다.');
+        } catch (err) {
+          showToast('올바른 JSON 백업 파일이 아닙니다.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
     }
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
