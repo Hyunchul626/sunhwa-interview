@@ -367,22 +367,32 @@
       display: flex;
       flex-wrap: wrap;
       background: #F1F5F9;
-      border-bottom: 1px solid var(--border);
-      padding: 6px 6px 0;
-      gap: 4px;
+      border-bottom: 1px solid #CBD5E1;
+      padding: 10px;
+      gap: 8px;
+      align-items: center;
     }
     .tab-btn {
-      padding: 11px 18px;
-      font-size: 14px;
+      padding: 9px 16px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--slate);
-      border-radius: 10px 10px 0 0;
-      transition: 0.15s;
+      color: #1E293B;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #C2410C;
     }
     .tab-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
+      background: #EA580C;
+      border-color: #EA580C;
+      color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
     }
     .filter-bar {
       padding: 16px 20px;
@@ -1171,7 +1181,8 @@
           <input type="text" class="filter-input" id="filterKeyword" placeholder="대학명, 학과명, 질문 키워드 검색..." onkeyup="applyFilters()" />
           <button class="reset-btn" onclick="resetFilters()">초기화</button>
         </div>
-<!-- 내 면접 일정표 직접 등록 영역 (대학별 면접 일정 탭 전용) -->
+
+        <!-- 내 면접 일정표 직접 등록 영역 (대학별 면접 일정 탭 전용) -->
         <div id="myScheduleBox" style="display:none; padding:18px 20px; border-bottom:1px solid var(--border); background:#FFFBF7;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <div>
@@ -1197,6 +1208,7 @@
 
           <div id="myScheduleList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;"></div>
         </div>
+
         <div class="list-area" id="recordListArea"></div>
         <div class="pagination" id="paginationArea"></div>
       </div>
@@ -1282,15 +1294,37 @@
 
           <!-- 탭 2: 내 학생부로 질문 만들기 -->
           <div id="pview-generator" style="display:none;">
-            <div class="step-badge-row"><span class="step-num-circle">1</span> 내 학생부 활동 문장을 붙여넣으세요</div>
-            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-              세특·창체·동아리 중 핵심 활동 2~3문장을 넣으면 기본 예상 질문과 2단계 꼬리질문을 자동으로 만들어 줍니다. (브라우저에서만 처리되며 서버에 저장되지 않습니다.)
-            </p>
-            <textarea class="gen-textarea" id="studentRecordInput" placeholder="예: 생명과학 실험 중 효소 반응 속도에 미치는 온도와 pH의 영향을 탐구하고, 최적 조건을 그래프로 분석하여 보고서를 작성함."></textarea>
-            <div style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="generateCustomQuestions()">예상 질문·꼬리질문 생성</button>
-              <button class="btn-outline" onclick="document.getElementById('studentRecordInput').value=''; document.getElementById('generatedQuestionsArea').innerHTML='';">지우기</button>
+            <div style="display:grid; grid-template-columns:1fr 250px; gap:16px; align-items:start;">
+              <div>
+                <div class="step-badge-row"><span class="step-num-circle">1</span> 학생부 문장을 한 줄에 하나씩 붙여 넣으세요</div>
+                <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">
+                  세특·창체·동아리 기록 중 면접에서 물어볼 만한 문장을 고르세요. 입력한 글은 이 기기에만 남습니다.
+                </p>
+                <textarea class="gen-textarea" id="studentRecordInput" style="min-height:115px;" placeholder="2학년 화학Ⅱ 시간에 뇌부종 치료에 고장액을 쓰는 이유를 삼투압 개념으로 정리하여 발표함.&#10;수학Ⅰ 시간에 인슐린 농도 변화를 지수함수와 로그함수로 모델링하는 탐구를 수행함.&#10;동아리에서 교내 급식 잔반 문제를 설문조사로 분석하고 개선 캠페인을 기획함."></textarea>
+
+                <div class="step-badge-row" style="margin-top:4px;"><span class="step-num-circle">2</span> 지원 학과를 쓰고 질문을 만드세요</div>
+                <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+                  <input type="text" class="filter-input" id="genTargetMajor" placeholder="지원 학과 (예: 간호학과)" style="min-width:180px; flex:1;" />
+                  <button class="btn-primary" onclick="generateCustomQuestions()">예상 질문 만들기</button>
+                  <button class="btn-outline" onclick="clearGeneratorArea()">지우기</button>
+                </div>
+              </div>
+
+              <div style="background:#FFFBF7; border:1px solid var(--primary-border); border-radius:12px; padding:14px; font-size:12px; line-height:1.65; color:var(--slate);">
+                <div style="font-weight:800; color:var(--primary-dark); font-size:13px; margin-bottom:6px;">질문이 만들어지는 방식</div>
+                <p style="margin-bottom:8px;">면접관은 학생부 한 줄을 보고 이 순서로 묻습니다. 넣은 문장마다 여섯 종류의 질문을 만들어요.</p>
+                <div style="color:var(--navy); font-weight:600;">
+                  1. <strong>계기</strong> — 왜 이 주제를?<br>
+                  2. <strong>개념</strong> — 핵심 개념을 내 말로<br>
+                  3. <strong>과정·역할</strong> — 내가 한 일과 어려움<br>
+                  4. <strong>한계·개선</strong> — 다시 한다면?<br>
+                  5. <strong>전공 연결</strong> — 전공과 어떻게 이어지나<br>
+                  6. <strong>확장</strong> — 다른 상황에 적용하면?
+                </div>
+                <p style="margin-top:8px; font-size:11.5px; color:var(--muted);">자동으로 만든 질문이라 어색할 수 있어요. 내 활동에 맞게 고쳐 쓰고, 답이 막히는 질문부터 연습하세요.</p>
+              </div>
             </div>
+
             <div id="generatedQuestionsArea"></div>
           </div>
 
@@ -1537,7 +1571,7 @@
       resetFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-   function switchTab(tabName) {
+    function switchTab(tabName) {
       STATE.currentTab = tabName;
       STATE.currentPage = 1;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1820,29 +1854,118 @@
       }
     }
 
-    // 내 학생부로 질문 만들기
+    // 내 학생부로 질문 만들기 (한 줄당 6종 질문 생성)
+    window._lastGeneratedQs = [];
+
+    function extractKeyConcept_(sentence) {
+      const m = sentence.match(/([가-힣A-Za-z0-9]{2,8})(?:\s*개념|\s*원리|\s*현상|\s*모형|\s*모델|\s*법칙|\s*이론|\s*문제|\s*함수|\s*반응)/);
+      if (m && m[1]) return m[1];
+      const words = sentence.split(/\s+/).map(w => w.replace(/[^가-힣A-Za-z0-9]/g, '')).filter(w => w.length >= 2 && w.length <= 7);
+      const stop = ['시간에', '활동에서', '통해', '위해', '대해', '과정에서', '내용을', '이유를', '자신의', '함께', '직접', '수행함', '발표함', '작성함', '정리하여', '분석하고'];
+      return words.find(w => !stop.includes(w)) || '';
+    }
+
+    function clearGeneratorArea() {
+      document.getElementById('studentRecordInput').value = '';
+      const maj = document.getElementById('genTargetMajor');
+      if (maj) maj.value = '';
+      document.getElementById('generatedQuestionsArea').innerHTML = '';
+      window._lastGeneratedQs = [];
+    }
+
     function generateCustomQuestions() {
-      const txt = document.getElementById('studentRecordInput').value.trim();
+      const raw = document.getElementById('studentRecordInput').value;
+      const major = (document.getElementById('genTargetMajor')?.value || '').trim() || '지원 전공';
       const area = document.getElementById('generatedQuestionsArea');
-      if (txt.length < 10) {
-        showToast('학생부 활동 문장을 10자 이상 입력해 주세요.');
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 5);
+
+      if (lines.length === 0) {
+        showToast('학생부 활동 문장을 한 줄 이상 입력해 주세요.');
         return;
       }
-      const snippet = txt.length > 55 ? txt.slice(0, 55) + '...' : txt;
-      const generated = [
-        { q: `"${snippet}" 활동을 시작하게 된 구체적인 계기는 무엇인가요?`, tag: '기본 · 동기 확인' },
-        { q: '이 활동에서 본인이 직접 맡았던 역할과 가장 어려웠던 점, 그리고 해결 과정을 말해 주세요.', tag: '기본 · 역할/과정' },
-        { q: '이 탐구의 결과를 검증할 때 활용한 과학적·논리적 원리나 근거는 무엇이었나요?', tag: '꼬리질문 1단계 · 원리 검증' },
-        { q: '만약 이 활동을 다시 진행한다면 보완하거나 확장해 보고 싶은 후속 탐구 주제는 무엇인가요?', tag: '꼬리질문 2단계 · 심화 확장' },
-        { q: '이 경험이 본인이 지원하는 학과의 전공 공부나 진로에 어떤 영향을 주었다고 생각하나요?', tag: '꼬리질문 · 전공 연결' }
-      ];
-      area.innerHTML = generated.map((g, i) => `
-        <div class="gen-result-card">
-          <div style="font-size:11.5px; font-weight:800; color:var(--primary); margin-bottom:4px;">${g.tag}</div>
-          <div style="font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:8px;">Q${i + 1}. ${escapeHtml(g.q)}</div>
-          <button class="btn-outline" style="padding:5px 10px; font-size:12px;" onclick="saveCustomQuestion('${escapeAttr(g.q)}', '내 학생부 예상 질문')">★ 내 질문 모음에 담기</button>
+
+      const allQs = [];
+      const cardsHtml = lines.map((line, idx) => {
+        const kw = extractKeyConcept_(line);
+        const items = [
+          { tag: '계기', q: '이 주제를 고른 계기는 무엇인가요? 왜 하필 이 활동이었나요?' },
+          { tag: '개념', q: kw ? `'${kw}'이(가) 무엇인지, 처음 듣는 친구에게 설명하듯 말해 보세요.` : '이 활동에서 다룬 핵심 개념이 무엇인지 처음 듣는 친구에게 설명하듯 말해 보세요.' },
+          { tag: '과정·역할', q: '이 탐구 과정에서 본인이 직접 맡은 역할과 가장 어려웠던 점은 무엇이었나요?' },
+          { tag: '한계·개선', q: '이 활동에서 아쉬웠던 한계점은 무엇이며, 다시 탐구한다면 어떻게 보완하겠습니까?' },
+          { tag: '전공 연결', q: `이 탐구 경험이 ${major}에서 배우는 내용과 어떻게 연결된다고 생각하나요?` },
+          { tag: '확장', q: '이 활동에서 얻은 원리나 결과를 다른 상황이나 사회 문제에 적용한다면 어떤 사례가 있을까요?' }
+        ];
+        items.forEach(it => allQs.push({ text: it.q, meta: `활동 ${idx + 1} · ${it.tag}` }));
+
+        const qHtml = items.map(it => `
+          <div style="background:#FFFBF7; border:1px solid #FDE6D2; border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div style="font-size:13px; color:var(--navy); line-height:1.45;">
+              <span style="display:inline-block; background:var(--primary-light); color:var(--primary-dark); font-size:11px; font-weight:800; padding:2px 7px; border-radius:6px; margin-right:5px;">${it.tag}</span>
+              ${escapeHtml(it.q)}
+            </div>
+            <button type="button" class="btn-outline" style="padding:3px 7px; font-size:12px; flex-shrink:0;" title="내 질문 모음에 담기" onclick="saveCustomQuestion('${escapeAttr(it.q)}', '활동 ${idx + 1} · ${it.tag}')">☆</button>
+          </div>
+        `).join('');
+
+        return `
+          <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="font-size:14px; font-weight:800; color:var(--navy); margin-bottom:4px;">활동 ${idx + 1} 예상 질문</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(line)}</div>
+            ${qHtml}
+          </div>
+        `;
+      }).join('');
+
+      window._lastGeneratedQs = allQs;
+
+      area.innerHTML = `
+        <div class="step-badge-row" style="margin-top:6px;"><span class="step-num-circle">3</span> 활동 ${lines.length}개에서 예상 질문 ${allQs.length}개를 만들었어요</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn-primary" onclick="practiceGeneratedFirst()">이 질문들로 타이머 연습하기 →</button>
+          <button type="button" class="btn-outline" onclick="saveAllGeneratedQuestions()">★ 모두 내 질문 모음에 담기</button>
+          <button type="button" class="btn-outline" onclick="copyAllGeneratedQuestions()">복사하기</button>
         </div>
-      `).join('');
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function saveAllGeneratedQuestions() {
+      const list = window._lastGeneratedQs || [];
+      if (list.length === 0) return;
+      const saved = getSavedQuestions();
+      let added = 0;
+      list.slice().reverse().forEach(item => {
+        if (!saved.some(x => x.text === item.text)) {
+          saved.unshift({ text: item.text, meta: item.meta, savedAt: new Date().toISOString().slice(0, 10) });
+          added++;
+        }
+      });
+      setSavedQuestions(saved);
+      showToast(`내 질문 모음에 ${added}개를 담았습니다.`);
+    }
+
+    function copyAllGeneratedQuestions() {
+      const list = window._lastGeneratedQs || [];
+      if (list.length === 0) return;
+      const text = list.map((x, i) => `${i + 1}. [${x.meta}] ${x.text}`).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('예상 질문을 클립보드에 복사했습니다.'));
+      } else {
+        showToast('복사를 지원하지 않는 브라우저입니다.');
+      }
+    }
+
+    function practiceGeneratedFirst() {
+      const list = window._lastGeneratedQs || [];
+      if (list.length === 0) return;
+      STATE.currentPracticeQ = { text: list[0].text, meta: list[0].meta };
+      document.getElementById('practiceQuestionText').textContent = list[0].text;
+      document.getElementById('practiceQuestionMeta').textContent = list[0].meta;
+      switchPracticeTab('random');
+      resetTimer();
+      startTimer();
     }
 
     // 내 질문 모음 (localStorage)
@@ -2037,6 +2160,7 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
+
     // ================= 내 면접 일정표 (브라우저 localStorage 저장) =================
     function getMySchedules() {
       try { return JSON.parse(localStorage.getItem('sunhwa_my_schedules') || '[]'); } catch (e) { return []; }
@@ -2122,6 +2246,7 @@
         `;
       }).join('');
     }
+
     // ================= 개인 데이터(일정·질문모음·점검표) JSON 백업 및 불러오기 =================
     function exportMyDataJson() {
       const backupData = {
@@ -2174,6 +2299,7 @@
       };
       reader.readAsText(file, 'utf-8');
     }
+
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
