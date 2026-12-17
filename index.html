@@ -1438,10 +1438,13 @@
       document.getElementById('simulatorModal').classList.add('open');
     }
 
-    function setTimerSeconds(sec) {
+   function setTimerSeconds(sec) {
       stopTimer();
       timerSeconds = sec;
       updateTimerDisplay();
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === sec);
+      });
     }
 
     function toggleTimer() {
